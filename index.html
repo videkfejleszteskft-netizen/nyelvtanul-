@@ -288,6 +288,31 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 .wu-dot{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;transition:left .08s linear,background-color .08s linear}
 .wu-q{font-size:1.25rem;font-weight:600;margin:14px 0}
 .wu-a{font-size:1.3rem;font-weight:700;color:#127f8c;margin:10px 0}
+/* V59: Claude-segéd – történet és „Hogyan mondjam?” */
+.ai-out{margin-top:10px}
+.ai-story{font-size:1.08rem;line-height:1.7;background:#f7fafb;border-radius:12px;padding:10px 12px;margin:8px 0}
+.ai-list label{display:flex;gap:8px;align-items:flex-start;padding:6px 2px;border-bottom:1px solid #eef2f5}
+.ai-list label:last-child{border-bottom:0}
+.ai-list .muted{font-size:.88rem}
+.ai-var{border:1px solid #dbe7ec;border-radius:12px;padding:8px 10px;margin:6px 0;background:#fff}
+.ai-var .it{font-size:1.08rem;font-weight:600}
+.ai-box textarea{width:100%;box-sizing:border-box;min-height:80px}
+.ai-row{display:flex;flex-wrap:wrap;gap:8px}.ai-row>label{flex:1 1 150px}
+/* V60: mai lecke, mikorra, heti visszatekintés */
+.pl-card{border:1px solid #d6e6ec;border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.pl-card h4{margin:0 0 6px}
+.pl-lesson{background:linear-gradient(135deg,#eef8fb,#f6fbf2);border-color:#bfe0e8}
+.pl-les{padding:6px 0;border-bottom:1px dashed #d6e6ec}.pl-les:last-of-type{border-bottom:0}
+.pl-les b{color:#0e5470}
+.pl-sent{font-size:.95rem;padding:4px 0;border-bottom:1px solid #eef2f5;display:flex;gap:6px;align-items:flex-start}
+.pl-sent .muted{font-size:.85rem}
+.pl-eta{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline}
+.pl-eta .lv{font-weight:800;color:#0e5470}
+.pl-pos{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0}
+.pl-pos label{flex:1 1 140px}
+.pl-pos select,.pl-pos input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5df;border-radius:8px;font-size:1rem}
+#wkOut{white-space:pre-wrap;line-height:1.5;background:#f7fafb;border-radius:12px;padding:10px;margin-top:8px}
+#wkIn{width:100%;box-sizing:border-box;min-height:80px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -295,7 +320,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 <header class="hero">
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff7a59"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#6b4423" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>IT</b> Italiano</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
- <span class="ver" title="Programverzió">V58</span>
+ <span class="ver" title="Programverzió">V60</span>
 </header>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" data-tab="terv" class="plantab" title="a napi terv"><i class="ti">🗺️</i><span class="tl">IL PIANO</span><span class="ts" id="tbPlan">a mai terv</span></button>
@@ -346,7 +371,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
   <label class="muted">Értékelés <select id="hfRate"><option value="wait">a válasz után vár, amíg koppintok (ajánlott)</option><option value="auto">5 mp-ig vár, utána magától „Jól ment”</option><option value="none">nincs – csak hallgatás, a haladás NEM mentődik</option></select></label></div>
 <details class="help" style="margin-top:10px"><summary>A gyakorlóképernyő használata</summary>
 <ol><li>Nézd meg a kérdést, és <b>mondd ki hangosan</b> a választ – csak utána nyomd meg a „Válasz felfedése” gombot.</li><li>Hasonlítsd össze, és <b>értékelj őszintén</b>: ha gondolkodni kellett, az „Nehéz”.</li></ol>
-<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
+<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
 </section>
 
 <section data-tab="terv" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> A mai teendőid a beállított szinted, célod és időkereted alapján – abban a sorrendben, ahogy a memória a legjobban rögzít. <b>Miért?</b> Nem kell gondolkodnod, mit csinálj: csak haladj fentről lefelé.</p>
@@ -357,9 +382,27 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
  <div class="plan-head"><div class="plan-day" id="planDay"></div><div class="muted" id="planSum"></div></div>
  <div class="plan-prog"><i id="planBar"></i></div>
  <div id="wuCard"><div><b>🌅 Ráhangolódás</b> <span class="muted" id="wuCardTxt">– 2 perc a tanulás elején: légzés, bal–jobb ébresztő, 5 mondat felidézése</span></div><button type="button" id="wuOpen">🌅 Indítom</button></div>
+ <div id="plLesson" class="pl-card pl-lesson"><h4>📅 Mai lecke</h4><div id="plLessonBody" class="muted">Számolom…</div></div>
  <div id="planList"></div>
  <p class="muted" id="planNote"></p>
+ <div id="plEtaBox" class="pl-card"><h4>🎯 Mikorra lesz meg?</h4><div id="plEta" class="muted">Számolom…</div></div>
+ <div id="wkBox" class="pl-card"><h4>📊 Heti visszatekintés a Claude-dal</h4>
+  <p class="muted" style="margin:0 0 6px">Az app összeszedi az elmúlt 7 nap adatait (tanulós napok, új mondatok, jó/rossz arány, makacs mondatok, írásban elrontottak, Bevésés). ① „Kérés másolása” → ② illeszd be egy új Claude-beszélgetésbe → ③ a választ másold vissza → ④ „Feldolgozás”: a javasolt gyakorló mondatokat egy gombbal a Bevésésbe teheted. Hetente egyszer, pl. vasárnap érdemes.</p>
+  <div class="center"><button type="button" id="wkCopy">📋 Kérés másolása</button><button type="button" class="alt" id="wkLast">Az utolsó visszatekintés</button></div>
+  <textarea id="wkIn" placeholder="Ide másold vissza a Claude teljes válaszát…"></textarea>
+  <div class="center"><button type="button" id="wkApply">Feldolgozás</button></div>
+  <p class="muted" id="wkStatus"></p><div id="wkRes"></div>
+ </div>
  <details id="planSet" style="margin-top:10px"><summary>🎯 Célom és időbeosztásom (minden állítható)</summary>
+  <div class="pl-card" style="background:#fffaf2;border-color:#f3d9b0"><b>📍 Hol tartok, és milyen sorrendben haladok?</b>
+   <div class="pl-pos">
+    <label>Sorrend<select id="plOrder"><option value="num">sorszám szerint (01, 02, 03a, 03b, 04, 05, 06a…, aztán T…, B…, C…)</option><option value="curr">a tanmenet csoportjai szerint (B1 · 1., B1 · 2. …)</option></select></label>
+    <label>Ebben a szigetben tartok<select id="plPosIsl"></select></label>
+    <label style="max-width:150px">Ennyi leckéje kész<input id="plPosDone" type="number" min="0" max="30"></label>
+   </div>
+   <div class="center"><button type="button" class="alt" id="plPosSet">📍 Beállítom</button></div>
+   <p class="muted" id="plPosInfo" style="margin:4px 0 0">A sziget leckéi a „# 1.”, „# 2.” … fejezetei. Az előtte lévő szigeteket az app késznek veszi. A leckék innen maguktól lépnek tovább, ahogy tanulsz.</p>
+  </div>
   <div class="plan-grid">
    <label>Most ezen a szinten vagyok<select id="plLevel"><option value="A0">kezdő (A0)</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></label>
    <label>Ezt a szintet akarom elérni<select id="plGoal"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
@@ -470,7 +513,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
  <div class="row">
   <label>Bip a szünetben (figyelmeztet, hogy jön a válasz)<br><select id="mixBip" class="move" style="margin:0;width:100%"><option value="off">nincs bip</option><option value="0.05">a szünet elején – „te jössz”</option><option value="0.65" selected>a szünet 65%-ánál (mint a Sayback-programban)</option><option value="end1">1 mp-cel a válasz előtt</option></select></label>
   <label>Hullámzás az olasz mondatnál (fülhallgatóval)<br><select id="mixWave" class="move" style="margin:0;width:100%"><option value="off">nincs</option><option value="0.5">enyhe</option><option value="0.82" selected>normál (mint a Sayback-programban)</option><option value="strong">erős: bal–jobb oda-vissza</option><option value="random">🎲 kiszámíthatatlan: mindig máshol és máskor mozdul</option></select></label>
-  <label>Magyar hang a térben (fülhallgatóval)<br><select id="mixHuSpace" class="move" style="margin:0;width:100%"><option value="center">középről (mint eddig)</option><option value="orbit">🌀 körbejárás – lassan körbemegy a fejed körül</option></select></label>
+  <label>Magyar hang a térben (fülhallgatóval)<br><select id="mixHuSpace" class="move" style="margin:0;width:100%"><option value="center">középről (mint eddig)</option><option value="orbit">🌀 körbejárás – lassan körbemegy a fejed körül</option><option value="shake">🫨 rázás – egy mondaton belül is gyorsan ide-oda jár a bal és a jobb fül között</option></select></label>
  </div>
  <div class="row">
   <label>Magyar hang sebessége: <strong id="mixHuVal">100%</strong><br><input id="mixHu" type="range" min="0.6" max="1.3" step="0.05" value="1"></label>
@@ -589,6 +632,29 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
  <p id="bzFixInfo" class="muted"></p>
  <ol><li><button id="bzCopy" class="alt">📋 Kérés másolása a Claude-nak</button> – új lapon megnyílik a Claude; illeszd be.</li><li>A Claude teljes válaszát másold be ide:<br><textarea id="bzPaste" placeholder="JAVÍTVA: … || … || …"></textarea></li><li><button id="bzParse">Javítások feldolgozása</button></li></ol>
  <p id="bzFixStatus" class="muted"></p><div id="bzFixList"></div>
+</section>
+<section data-tab="beszelj" class="box ai-box" id="aiStoryBox"><h3>📖 Történet a tanult mondataimból</h3>
+ <p class="muted">A Claude a te szinteden, a te mondataidból ír egy összefüggő olasz történetet – kifejezésekkel, kérdésekkel és mondatpárokkal. ① Állítsd be → ② „Kérés másolása” → ③ illeszd be egy új Claude-beszélgetésbe → ④ a teljes választ másold vissza → ⑤ „Feldolgozás”.</p>
+ <div class="ai-row">
+  <label>Miből?<br><select id="aiSrc" class="move" style="margin:0;width:100%"><option value="new2">A tegnap és ma tanult új mondatok</option><option value="today">A ma átvett mondatok</option><option value="hard">Nehéz mondataim</option><option value="current">A megnyitott sziget</option><option value="none">Egyikből sem – csak a téma alapján</option></select></label>
+  <label>Szint<br><select id="aiLevel" class="move" style="margin:0;width:100%"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select></label>
+  <label>Hossz<br><select id="aiLen" class="move" style="margin:0;width:100%"><option value="150">rövid (~150 szó)</option><option value="250" selected>közepes (~250 szó)</option><option value="400">hosszabb (~400 szó)</option></select></label>
+ </div>
+ <label>Téma (nem kötelező)<br><input id="aiTopic" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #cbd5df;border-radius:10px;font-size:1rem" placeholder="pl. kert, sagra, eltévedünk Toszkánában"></label>
+ <div class="center"><button type="button" id="aiStoryCopy">📋 Kérés másolása</button></div>
+ <textarea id="aiStoryIn" placeholder="Ide másold vissza a Claude teljes válaszát…"></textarea>
+ <div class="center"><button type="button" id="aiStoryApply">Feldolgozás</button><button type="button" class="alt" id="aiStoryLast">Az utolsó történet újra</button></div>
+ <p class="muted" id="aiStoryStatus"></p>
+ <div id="aiStoryOut" class="ai-out"></div>
+</section>
+<section data-tab="beszelj" class="box ai-box" id="aiSayBox"><h3>💬 Hogyan mondjam?</h3>
+ <p class="muted">Ha valamit nem tudsz természetesen olaszul mondani: írd le magyarul → „Kérés másolása” → a Claude 4 változatot ad, mindegyikhez magyarázattal → másold vissza → válaszd ki, ami illik hozzád, és tedd a 📌 Bevésésbe.</p>
+ <textarea id="aiSayHu" placeholder="pl. Ez nem fekete vagy fehér, mindig van valami a kettő között."></textarea>
+ <div class="center"><button type="button" id="aiSayCopy">📋 Kérés másolása</button></div>
+ <textarea id="aiSayIn" placeholder="Ide másold vissza a Claude válaszát…"></textarea>
+ <div class="center"><button type="button" id="aiSayApply">Feldolgozás</button></div>
+ <p class="muted" id="aiSayStatus"></p>
+ <div id="aiSayOut" class="ai-out"></div>
 </section>
 <section data-tab="szavak" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> Szókártyák, amelyeket az app pont akkor kérdez, amikor már kezdenéd elfelejteni (FSRS). Forrás: a szigetek szókincsbővítő mondatai, a szigetből átvett mondatok és a saját szavaid. <b>Miért?</b> Egy mondat gyakran csak egyetlen szón akad el – azt itt célzottan, emlékeztetővel rögzíted.</p>
 <h4>Egyszer kell beállítani</h4><ol><li>„Saját szólista feltöltése”: töltsd be a <b>…Szokincsbovites_osszes_sziget.txt</b> fájlokat (egyszerre többet is).</li><li>„🧠 Emlékeztetők betöltése”: ugyanezeket a fájlokat – így a kártyákhoz emlékeztető is jár.</li><li>Beállítások: célzott emlékezés <b>90%</b> (ajánlott), új kártya naponta 10–20.</li></ol>
@@ -2427,6 +2493,8 @@ function plTasks() {
     for (const g of plGroups()) { for (const it of g.i) { const st = plIslandState(it, map); if (!st.up && st.total - st.seen > 0 && upload.length < 3) upload.push({ it, g }); } if (upload.length >= 3) break; }
     const first = todo.find(x => !x.missing);
     const isl = todo.filter(x => !x.missing).map(x => `${x.it.c} ${x.it.n} (${x.st.seen + 1}–${x.st.seen + x.take}. mondat)`).join(', ');
+    const tl = (typeof plTodayCache !== 'undefined' && plTodayCache && plTodayCache.lessons && plTodayCache.lessons.length) ? plTodayCache.lessons : null;
+    if (tl) { const lf = tl.reduce((a, l) => a + plFresh(l).length, 0); tasks.push({ id: 'new', time: '🕒 Délután · ' + plan.after + ' perc', title: '📅 Mai lecke: ' + tl.map(l => `${l.it.c} · ${l.no}. ${l.t}`).join(' + '), sub: lf ? `${lf} új mondat – a fenti „Mai lecke” kártyán a mondatok is látszanak.` : 'Kész – a lecke minden mondatát megtanultad.', btn: lf ? '📌 Bevéséses tanulás' : '', auto: lf === 0, go: () => plStartLesson(tl, true) }); } else
     tasks.push({ id: 'new', time: '🕒 Délután · ' + plan.after + ' perc', title: `${newTarget} új mondat` + (first ? ` – ${first.it.c} ${first.it.n}` : ''), sub: (isl ? `Ma: ${isl}. ` : todo.length ? `A következő sziget (${todo[0].it.c} ${todo[0].it.n}) még nincs feltöltve. ` : '') + `Ma eddig: ${t.new || 0}.`, btn: first ? '▶ Megnyitom' : '🏝️ Szigetek', auto: (t.new || 0) >= newTarget,
       go: first ? async () => { try { const md = $('mode').value === 'drill' ? 'drill' : 'due'; $('mode').value = md; saveSettings(); try { syncQuick(); } catch {} showTab('beallitas'); await openIsland(first.st.slug); startSession(md); } catch (e) { $('status').textContent = 'Nem sikerült megnyitni: ' + e.message; plGo('konyvtar'); } } : () => plGo('konyvtar') });
     const soon = upload.filter(u => u.g.ready);
@@ -3523,6 +3591,7 @@ function randPan() {
 function panAt(spec, t) {
   if (!spec) return 0;
   if (spec.type === 'orbit') return 0.95 * Math.sin(spec.a0 + (spec.a1 - spec.a0) * t);
+  if (spec.type === 'shake') return 0.9 * Math.sin(2 * Math.PI * spec.cyc * t + spec.ph); // gyors bal–jobb rázás (kb. 1,6 oda-vissza / mp)
   if (spec.type === 'rand') {
     const S = spec.side, u = Math.max(0, Math.min(1, (t - spec.start) / spec.len));
     if (spec.shape === 'move') { if (t < spec.start || t > spec.start + spec.len) return 0; return u < 0.4 ? S * smooth(u / 0.4) : u < 0.6 ? S : S * (1 - smooth((u - 0.6) / 0.4)); } // középről ki és vissza
@@ -3616,10 +3685,10 @@ async function buildMix() {
     if (!items.length) throw new Error(/^hard/.test($('mixSrc').value) ? 'Nincs nehéz mondat.' : $('mixSrc').value === 'today_done' ? 'Ma még nem értékeltél mondatot.' : $('mixSrc').value === 'new_today' ? 'Ma még nem tanultál új mondatot.' : $('mixSrc').value === 'new_yesterday' ? 'Tegnapról nincs új mondat (a V23 előtt tanultakat a program nem tudja azonosítani).' : 'Nincs mondat ehhez a választáshoz.');
     const dir = $('mixDir').value, reps = Number($('mixReps').value) || 1, gap = Number($('mixGap').value) || 2;
     const huRate = Number($('mixHu').value) || 1, itRate = Number($('mixIt').value) || 1, pauseSel = $('mixPause').value;
-    const bipSel = $('mixBip').value, waveSel = $('mixWave').value, huOrbit = $('mixHuSpace').value === 'orbit', stereo = waveSel !== 'off' || huOrbit, bip = makeBip();
+    const bipSel = $('mixBip').value, waveSel = $('mixWave').value, huSpace = $('mixHuSpace').value, huOrbit = huSpace === 'orbit', stereo = waveSel !== 'off' || huSpace === 'orbit' || huSpace === 'shake', bip = makeBip();
     // magyar hang körbejárása: kb. 12 mp magyar beszéd alatt ér körbe; „mögötted” kicsit halkabb
     let huAng = Math.random() * Math.PI * 2;
-    const huPan = x => { if (!huOrbit || !x) return null; const a0 = huAng; huAng += x.length / MIX_RATE * (2 * Math.PI / 12); return { type: 'orbit', a0, a1: huAng }; };
+    const huPan = x => { if (huSpace === 'shake' && x) return { type: 'shake', cyc: Math.max(2, Math.round(x.length / MIX_RATE * 1.6 * 2) / 2), ph: Math.random() < 0.5 ? 0 : Math.PI }; if (!huOrbit || !x) return null; const a0 = huAng; huAng += x.length / MIX_RATE * (2 * Math.PI / 12); return { type: 'orbit', a0, a1: huAng }; };
     const order = $('mixOrder').value, backMin = $('mixBack').value === 'off' ? 0 : Number($('mixBack').value);
     const shadow = order === 'shadow', shadowCut = $('shadowCut') ? $('shadowCut').value : 'off';
     const seq = order === 'seq' || shadow ? items.map((_, i) => ({ i, stage: 0 })) : pimsleurOrder(items.length, order === 'pim4' ? [1, 3, 13, 65] : [1, 3, 13]);
@@ -5379,6 +5448,335 @@ function wuMaybeOffer(resume) {
 }
 (() => { if ($('wuOpen')) $('wuOpen').onclick = () => wuOpen(null); wuCard(); })();
 
+
+// ============================================================
+// 🤖 CLAUDE-SEGÉD: 📖 történet a tanult mondatokból · 💬 Hogyan mondjam?
+// ============================================================
+const AI_STORY = 'nyelvisziget-aistory', AI_SET = 'nyelvisziget-aiset', AI_SLUG = 'Claude-mondatok';
+const aiEsc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const aiH = t => typeof ccH === 'function' ? ccH(t) : aiEsc(t);
+async function aiCopy(txt, st) {
+  try { await navigator.clipboard.writeText(txt); st.textContent = '📋 A kérés a vágólapon van. Illeszd be egy új Claude-beszélgetésbe, aztán a teljes választ másold vissza ide.'; return true; }
+  catch { st.textContent = 'Nem sikerült a vágólapra tenni – itt a kérés, jelöld ki és másold ki:'; const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'width:100%;min-height:120px'; st.append(document.createElement('br'), ta); ta.select(); return false; }
+}
+function aiItem(hu, it) { return { slug: AI_SLUG, n: 'c' + hash(String(it).trim()).slice(0, 10), hu: String(hu || '').trim(), it: String(it || '').trim() }; }
+async function aiSay(text) { const b = { slug: AI_SLUG, n: 'x', hu: '', it: text }; try { return await bvPlay(b, 'it', 1); } catch { return false; } }
+// ---- 📖 történet
+function aiSourceSentences() {
+  const src = $('aiSrc').value; let l = [];
+  try {
+    if (src === 'new2') l = [...newOn(studyDay(Date.now() - 864e5), false), ...newOn(studyDay(), true)];
+    else if (src === 'today') l = reviewedToday(false);
+    else if (src === 'hard') l = hardItems();
+    else if (src === 'current' && current) l = current.pairs.map(p => ({ slug: current.slug, n: p.n, hu: p.hu, it: p.it }));
+  } catch {}
+  const seen = new Set(), out = [];
+  for (const x of l) { if (!x || !x.it || seen.has(x.it)) continue; seen.add(x.it); out.push(x.it); }
+  return out.slice(0, 14);
+}
+function aiStoryPrompt() {
+  const lv = $('aiLevel').value, len = $('aiLen').value, topic = $('aiTopic').value.trim(), sent = aiSourceSentences();
+  let t = `Olasz nyelvet tanulok, ${lv} szinten. Írj egy kb. ${len} szavas, összefüggő, érdekes történetet olaszul, egyszerű, ${lv} szintnek megfelelő szavakkal` + (topic ? ` ebben a témában: ${topic}` : '') + '.';
+  if (sent.length) t += `\nÉpítsd bele minél több alábbi mondatomat vagy kifejezésemet (kissé átalakítva is lehet):\n` + sent.map(x => '- ' + x).join('\n');
+  t += `\n\nA történet után PONTOSAN ebben a formában folytasd (a címsorok nagybetűvel, kettősponttal):\n` +
+    `KIFEJEZÉSEK:\n(a 10 leghasznosabb kifejezés a történetből, soronként: magyar - olasz)\n` +
+    `KÉRDÉSEK:\n(5 kérdés a történetről olaszul, soronként egy)\n` +
+    `MONDATOK:\n(a történet 10–15 legfontosabb mondata, soronként: magyar mondat - olasz mondat)\n` +
+    `A történet elé ne írj semmit, csak a címét az első sorba.`;
+  return t;
+}
+function aiParseStory(raw) {
+  const txt = String(raw).replace(/\r/g, '').replace(/\*\*/g, '');
+  const hdr = /^\s*#*\s*(KIFEJEZÉSEK|KÉRDÉSEK|MONDATOK)\s*:?\s*$/i;
+  const lines = txt.split('\n'); let sec = 'story'; const S = { story: [], KIFEJEZÉSEK: [], KÉRDÉSEK: [], MONDATOK: [] };
+  for (const l of lines) { const m = l.match(hdr); if (m) { sec = m[1].toUpperCase().replace('KIFEJEZESEK', 'KIFEJEZÉSEK'); continue; } (S[sec] || S.story).push(l); }
+  const pair = l => { const t = l.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, '').trim(); const k = t.indexOf(' - ') >= 0 ? t.indexOf(' - ') : t.indexOf(' – '); return k > 0 ? { hu: t.slice(0, k).trim(), it: t.slice(k + 3).trim() } : null; };
+  const story = S.story.join('\n').trim(); let title = '', body = story;
+  const fl = story.split('\n')[0] || ''; if (fl && fl.length < 90 && story.split('\n').length > 1) { title = fl.replace(/^#+\s*/, '').replace(/^["„]|["”]$/g, '').trim(); body = story.split('\n').slice(1).join('\n').trim(); }
+  return { title, body, expr: S.KIFEJEZÉSEK.map(pair).filter(Boolean), qs: S.KÉRDÉSEK.map(l => l.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, '').trim()).filter(Boolean), sent: S.MONDATOK.map(pair).filter(Boolean) };
+}
+let aiReadTok = 0;
+async function aiReadAll(text, btn) {
+  const tok = ++aiReadTok; btn.textContent = '⏹ Állj';
+  const parts = String(text).replace(/\n+/g, ' ').match(/[^.!?…]+[.!?…]*["”»]?/g) || [text];
+  for (const p of parts) { if (tok !== aiReadTok) break; const r = await aiSay(p.trim()); if (r === 'blocked' || tok !== aiReadTok) break; await sleep(350); }
+  if (tok === aiReadTok) aiReadTok++; btn.textContent = '🔊 Felolvasás';
+}
+function aiRenderStory(d) {
+  const out = $('aiStoryOut');
+  if (!d || (!d.body && !d.sent.length)) { out.innerHTML = ''; return; }
+  const list = (arr, kind) => '<div class="ai-list">' + arr.map((x, i) => `<label><input type="checkbox" data-k="${kind}" data-i="${i}"${kind === 's' ? ' checked' : ''}><span><span>${aiH(x.it)}</span><br><span class="muted">${aiEsc(x.hu)}</span></span></label>`).join('') + '</div>';
+  out.innerHTML = (d.title ? `<h4>📖 ${aiEsc(d.title)}</h4>` : '') +
+    `<div class="center"><button type="button" class="alt" id="aiRead">🔊 Felolvasás</button><button type="button" class="alt" id="aiHideTxt">🙈 Szöveg elrejtése (csak hallgatom)</button></div>` +
+    `<div class="ai-story" id="aiStoryTxt">${d.body.split(/\n+/).map(pp => `<p style="margin:0 0 8px">${aiH(pp)}</p>`).join('')}</div>` +
+    (d.qs.length ? `<h4>❓ Kérdések – válaszolj szóban, egész mondatban</h4><div class="ai-list">${d.qs.map((q, i) => `<label><button type="button" class="alt" data-q="${i}" style="margin:0">🔊</button><span>${aiH(q)}</span></label>`).join('')}</div>` : '') +
+    (d.expr.length ? `<h4>🔑 Kifejezések</h4>${list(d.expr, 'e')}` : '') +
+    (d.sent.length ? `<h4>🧩 A történet mondatai</h4>${list(d.sent, 's')}` : '') +
+    `<div class="center"><button type="button" id="aiToBv">📌 A kijelöltek a Bevésésbe</button><button type="button" class="alt" id="aiTxt">⬇️ Sziget-txt letöltése</button></div><p class="muted" id="aiOutSt"></p>`;
+  $('aiRead').onclick = e => { if ($('aiRead').textContent.startsWith('⏹')) { aiReadTok++; try { bvStopAudio(); } catch {} $('aiRead').textContent = '🔊 Felolvasás'; return; } aiReadAll(d.body, e.currentTarget); };
+  $('aiHideTxt').onclick = () => { const t = $('aiStoryTxt'), h = t.style.filter; t.style.filter = h ? '' : 'blur(6px)'; $('aiHideTxt').textContent = h ? '🙈 Szöveg elrejtése (csak hallgatom)' : '👀 Szöveg mutatása'; };
+  out.querySelectorAll('[data-q]').forEach(b => b.onclick = e => { e.preventDefault(); aiSay(d.qs[Number(b.dataset.q)]); });
+  $('aiToBv').onclick = () => {
+    const pick = [...out.querySelectorAll('input[data-k]:checked')].map(c => (c.dataset.k === 'e' ? d.expr : d.sent)[Number(c.dataset.i)]).filter(Boolean);
+    if (!pick.length) { $('aiOutSt').textContent = 'Pipálj ki legalább egy mondatot vagy kifejezést.'; return; }
+    let r = { added: 0, dup: 0 }; try { r = bvAdd(pick.map(x => aiItem(x.hu, x.it))); } catch {}
+    $('aiOutSt').textContent = r.added ? `📌 ${r.added} elem bekerült a Bevésésbe${r.dup ? ` (${r.dup} már ott volt)` : ''} – ott lépésenként rögzíted őket.` : 'Ezek már mind a Bevésésben vannak.';
+  };
+  $('aiTxt').onclick = () => {
+    const rows = d.sent.length ? d.sent : d.expr; if (!rows.length) { $('aiOutSt').textContent = 'Nincs mondatpár a válaszban.'; return; }
+    const title = d.title || 'Claude-történet', slug = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'Tortenet';
+    const txt = `# NYELVI SZIGET – ${title}\n# Sayback / SSA – magyar–${'olasz'} mondatpárok\n\n# 1. ${title.toUpperCase()}\n` + rows.map(x => `${x.hu} - ${x.it}`).join('\n') + '\n' + (d.sent.length && d.expr.length ? `\n# 2. KIFEJEZÉSEK\n` + d.expr.map(x => `${x.hu} - ${x.it}`).join('\n') + '\n' : '');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' })); a.download = `Tortenet_${slug}.txt`; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    $('aiOutSt').textContent = '⬇️ Letöltve. A Python-programoddal (csoportok mappa) hangos szigetet készíthetsz belőle, aztán feltöltheted az appba.';
+  };
+}
+// ---- 💬 Hogyan mondjam?
+function aiSayPrompt(hu) {
+  return `Hogyan mondanám természetesen olaszul, élő beszédben: „${hu}”?\nAdj 4 változatot (közvetlen/baráti, udvarias, hétköznapi, választékos), és mindegyikhez írd meg magyarul, mikor használják.\n` +
+    `PONTOSAN ebben a formában válaszolj, soronként egy változat, más szöveg nélkül:\nVÁLTOZAT: olasz mondat || magyar jelentés || mikor használják`;
+}
+function aiParseSay(raw) {
+  return String(raw).replace(/\*\*/g, '').split(/\r?\n/).map(l => l.match(/^\s*(?:\d+[.)]\s*)?(?:VÁLTOZAT|VALTOZAT)\s*:?\s*(.+)$/i)).filter(Boolean)
+    .map(m => m[1].split('||').map(x => x.trim())).filter(a => a[0]).map(a => ({ it: a[0], hu: a[1] || '', when: a[2] || '' }));
+}
+function aiRenderSay(vars, hu) {
+  const out = $('aiSayOut');
+  out.innerHTML = vars.map((v, i) => `<div class="ai-var"><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" data-v="${i}"><span><span class="it">${aiH(v.it)}</span><br><span class="muted">${aiEsc(v.hu)}${v.when ? ' · ' + aiEsc(v.when) : ''}</span></span></label><div style="text-align:right"><button type="button" class="alt" data-p="${i}" style="margin:2px">🔊</button></div></div>`).join('') +
+    `<div class="center"><button type="button" id="aiSayBv">📌 A kiválasztott a Bevésésbe</button></div><p class="muted" id="aiSaySt2"></p>`;
+  out.querySelectorAll('[data-p]').forEach(b => b.onclick = () => aiSay(vars[Number(b.dataset.p)].it));
+  $('aiSayBv').onclick = () => {
+    const pick = [...out.querySelectorAll('input[data-v]:checked')].map(c => vars[Number(c.dataset.v)]);
+    if (!pick.length) { $('aiSaySt2').textContent = 'Pipáld ki, melyik változat illik hozzád.'; return; }
+    let r = { added: 0 }; try { r = bvAdd(pick.map(v => aiItem(pick.length === 1 ? hu : (v.hu || hu), v.it))); } catch {}
+    $('aiSaySt2').textContent = r.added ? `📌 ${r.added} mondat bekerült a Bevésésbe.` : 'Ez már a Bevésésben van.';
+  };
+}
+(() => {
+  const st = loadJSON(AI_SET, {});
+  if (st.src) $('aiSrc').value = st.src; if (st.len) $('aiLen').value = st.len; if (st.topic) $('aiTopic').value = st.topic;
+  try { $('aiLevel').value = st.level || (plan && /^(A1|A2|B1|B2|C1)$/.test(plan.level) ? plan.level : 'B1'); } catch {}
+  const save = () => saveJSON(AI_SET, { src: $('aiSrc').value, len: $('aiLen').value, level: $('aiLevel').value, topic: $('aiTopic').value });
+  ['aiSrc', 'aiLen', 'aiLevel', 'aiTopic'].forEach(id => $(id).addEventListener('change', save));
+  $('aiStoryCopy').onclick = () => { save(); const n = aiSourceSentences().length; aiCopy(aiStoryPrompt(), $('aiStoryStatus')).then(ok => { if (ok && $('aiSrc').value !== 'none') $('aiStoryStatus').textContent += n ? ` (${n} saját mondatod van benne.)` : ' (Ehhez a választáshoz nem találtam mondatot – a történet csak a téma alapján készül.)'; }); };
+  $('aiStoryApply').onclick = () => {
+    const d = aiParseStory($('aiStoryIn').value);
+    if (!d.body && !d.sent.length) { $('aiStoryStatus').textContent = '⚠️ Nem találtam történetet a válaszban. Az egész választ másold be.'; return; }
+    saveJSON(AI_STORY, d); $('aiStoryIn').value = '';
+    $('aiStoryStatus').textContent = `✅ Kész: ${d.sent.length} mondatpár, ${d.expr.length} kifejezés, ${d.qs.length} kérdés.` + (!d.sent.length ? ' (A MONDATOK rész hiányzott – kérd újra a Claude-tól a végét.)' : '');
+    aiRenderStory(d);
+  };
+  $('aiStoryLast').onclick = () => { const d = loadJSON(AI_STORY, null); if (!d) { $('aiStoryStatus').textContent = 'Még nincs elmentett történet.'; return; } aiRenderStory(d); $('aiStoryStatus').textContent = ''; };
+  $('aiSayCopy').onclick = () => { const hu = $('aiSayHu').value.trim(); if (!hu) { $('aiSayStatus').textContent = 'Előbb írd le magyarul, mit szeretnél mondani.'; $('aiSayHu').focus(); return; } aiCopy(aiSayPrompt(hu), $('aiSayStatus')); };
+  $('aiSayApply').onclick = () => {
+    const v = aiParseSay($('aiSayIn').value);
+    if (!v.length) { $('aiSayStatus').textContent = '⚠️ Nem találtam „VÁLTOZAT: …” sort a válaszban.'; return; }
+    $('aiSayStatus').textContent = `✅ ${v.length} változat – válaszd ki, amelyik illik hozzád.`; $('aiSayIn').value = '';
+    aiRenderSay(v, $('aiSayHu').value.trim());
+  };
+})();
+
+
+// ============================================================
+// 📅 MAI LECKE + 🎯 MIKORRA + 📊 HETI VISSZATEKINTÉS
+// ============================================================
+const PL_SEC = new Map();
+const PL_TODAY_KEY = 'nyelvisziget-pltoday', WK_KEY = 'nyelvisziget-weekrev';
+var plTodayCache = null, plLessonBusy = false;
+// a sziget leckéi = a txt „# 1. …”, „# 2. …” fejezetei (ugyanazokkal a szabályokkal, mint a parse())
+async function plSections(slug) {
+  if (PL_SEC.has(slug)) return PL_SEC.get(slug);
+  let rec = await idb.get('islands', slug).catch(() => null);
+  if ((!rec || !rec.txt) && signedIn() && online() && librarySlugs().includes(slug)) { try { rec = await ensureIslandCached(slug); } catch {} if (!rec || !rec.txt) rec = await idb.get('islands', slug).catch(() => null); }
+  if (!rec || !rec.txt) return null;
+  const secs = []; let cur = null, n = 0;
+  rec.txt.replace(/^\uFEFF/, '').split(/\r?\n/).forEach(raw => {
+    const x = raw.replace(/\s+/g, ' ').trim(); if (!x) return;
+    const h = x.match(/^#\s*(\d+)\.\s*(.+)$/); if (h) { cur = { t: h[2].trim(), no: +h[1], pairs: [] }; secs.push(cur); return; }
+    if (x.startsWith('#') || x.startsWith('//')) return;
+    const at = x.indexOf(' - '); if (at < 0) return; const hu = x.slice(0, at).trim(), it = x.slice(at + 3).trim(); if (!hu || !it) return;
+    n++; if (!cur) { cur = { t: 'Bevezetés', no: 0, pairs: [] }; secs.push(cur); } cur.pairs.push({ hu, it, n, k: cardKey(hu, it) });
+  });
+  const out = secs.filter(x => x.pairs.length); PL_SEC.set(slug, out); return out;
+}
+function plOrderItems() {
+  const all = CURRICULUM.flatMap(g => g.i.map(it => ({ ...it, lv: g.lv, g })));
+  if (plan.order === 'curr') return all;
+  const key = c => { c = String(c); let m = c.match(/^(\d+)([a-z]?)$/i); if (m) return [0, +m[1], m[2].toLowerCase()];
+    m = c.match(/^T([A-Z])$/i); if (m) return [1, -1 + (m[1].toUpperCase().charCodeAt(0) - 65) / 100, ''];
+    m = c.match(/^T(\d+)$/i); if (m) return [1, +m[1], ''];
+    m = c.match(/^([BC])(\d+)$/i); if (m) return [m[1].toUpperCase() === 'B' ? 2 : 3, +m[2], ''];
+    return [4, 0, c]; };
+  return all.slice().sort((x, y) => { const a = key(x.c), b = key(y.c); return a[0] - b[0] || a[1] - b[1] || String(a[2]).localeCompare(String(b[2])); });
+}
+function plSlugsFor(it) { const many = plSlugsAll().get(it.c.toLowerCase()) || []; if (many.length) return many; const one = plSlugMap().get(it.c.toLowerCase()); return one ? [one] : []; }
+async function plLessonsOf(it) {
+  const slugs = plSlugsFor(it); if (!slugs.length) return null; const out = [];
+  for (const sl of slugs) { const secs = await plSections(sl); if (!secs) continue;
+    if (slugs.length > 1) out.push({ slug: sl, t: niceName(sl), no: out.length + 1, pairs: secs.flatMap(x => x.pairs) });
+    else secs.forEach((x, i) => out.push({ slug: sl, t: x.t, no: x.no || i + 1, pairs: x.pairs })); }
+  return out.length ? out : null;
+}
+const plFresh = L => { const prog = getProg(L.slug); return L.pairs.filter(pp => { const c = prog.cards[pp.k]; return !c || !c.reps; }); };
+function plSunday() { const wd = new Date(dayStart() + 12 * 36e5).getDay(); return Number(plan.days) < 7 && wd === 0; }
+// a következő lecke(k): a jelölt helytől indulva az első, még nem tanult mondatokat tartalmazó fejezetek, kb. a napi új mondat mennyiségig
+async function plNextLessons(target, skipKeys) {
+  const order = plOrderItems().filter(x => x.g.ready); let start = 0;
+  const pos = plan.pos && plan.pos.c ? plan.pos : null;
+  if (pos) { const i = order.findIndex(x => x.c.toLowerCase() === pos.c.toLowerCase()); if (i >= 0) start = i; }
+  const out = []; let total = 0;
+  for (let i = start; i < order.length; i++) {
+    const it = order[i], les = await plLessonsOf(it);
+    if (!les) { if (!out.length) return { lessons: [], missing: it }; break; }
+    const skip = pos && i === start ? Math.max(0, Number(pos.done) || 0) : 0;
+    for (const Ls of les.slice(skip)) {
+      const key = Ls.slug + '#' + Ls.no; if (skipKeys && skipKeys.has(key)) continue;
+      const fresh = plFresh(Ls); if (!fresh.length) continue;
+      const Lx = { ...Ls, it, key, count: les.length, fresh };
+      if (out.length && total + fresh.length > target + 2) return { lessons: out, next: Lx };
+      out.push(Lx); total += fresh.length;
+      if (total >= target) { return { lessons: out, next: await plPeekAfter(order, i, les, Ls, skipKeys, new Set(out.map(o => o.key))) }; }
+    }
+  }
+  return { lessons: out };
+}
+async function plPeekAfter(order, i, les, Ls, skipKeys, taken) {
+  const idx = les.indexOf(Ls);
+  for (const x of les.slice(idx + 1)) { const key = x.slug + '#' + x.no; if (taken.has(key)) continue; if (plFresh(x).length) return { ...x, it: order[i], key, count: les.length }; }
+  for (let j = i + 1; j < Math.min(order.length, i + 4); j++) { const l2 = await plLessonsOf(order[j]); if (!l2) return { it: order[j], missing: true }; for (const x of l2) if (plFresh(x).length) return { ...x, it: order[j], key: x.slug + '#' + x.no, count: l2.length }; }
+  return null;
+}
+function plLessonTitle(Ls) { return `${Ls.it.c} ${Ls.it.n || niceName(Ls.slug)} · ${Ls.no}. lecke${Ls.count ? '/' + Ls.count : ''}: ${Ls.t}`; }
+// a mai lecke rögzül a napra (ha megtanultad, „kész” marad, nem ugrik tovább magától)
+async function plToday(force) {
+  const day = studyDay(), saved = loadJSON(PL_TODAY_KEY, null);
+  if (!force && saved && saved.day === day && Array.isArray(saved.keys) && saved.keys.length) {
+    const ls = [];
+    for (const key of saved.keys) { const [slug, no] = [key.slice(0, key.lastIndexOf('#')), Number(key.slice(key.lastIndexOf('#') + 1))]; const secs = await plSections(slug); if (!secs) continue;
+      const it = plOrderItems().find(x => plSlugsFor(x).includes(slug)) || { c: '', n: niceName(slug), lv: '' };
+      const les = await plLessonsOf(it) || []; const Ls = les.find(x => x.slug === slug && x.no === no); if (Ls) ls.push({ ...Ls, it, key, count: les.length, fresh: plFresh(Ls) }); }
+    if (ls.length) { const nx = await plNextLessons(newLimit() || 8, new Set(saved.keys)); return { lessons: ls, next: nx.lessons[0] || nx.next || (nx.missing ? { it: nx.missing, missing: true } : null), saved: true }; }
+  }
+  const r = await plNextLessons(Math.max(3, newLimit() || 8));
+  if (r.lessons.length) saveJSON(PL_TODAY_KEY, { day, keys: r.lessons.map(x => x.key) });
+  return r;
+}
+async function plStartLesson(lessons, drill, noWu) {
+  if (!noWu && wuMaybeOffer(() => plStartLesson(lessons, drill, true))) return;
+  try {
+    showTab('beallitas'); await openIsland(lessons[0].slug);
+    const items = [];
+    for (const Ls of lessons) { const prog = getProg(Ls.slug); for (const pp of Ls.pairs) { const c = prog.cards[pp.k]; if (c && c.reps) continue; const x = toItem(Ls.slug, pp); if (drill) { x.drill = true; x.dir = 'hu-it'; x.dstep = 0; } items.push(x); } }
+    if (!items.length) { $('status').textContent = 'A mai lecke minden mondatát már tanultad – szép munka! Az ismétléseket az esedékes körben kapod.'; return; }
+    sess = { title: '📅 Mai lecke: ' + lessons.map(l => `${l.it.c} · ${l.no}. ${l.t}`).join(' + '), items, pos: 0, rated: true, single: null, drill: !!drill, drilled: [], sinceKor: [] };
+    render(); $('status').textContent = `📅 Mai lecke: ${items.length} új mondat` + (drill ? ' – lépésenként vésed be, 3 mondatonként körkérdezéssel.' : ' – értékeléssel.');
+    $('study').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) { $('status').textContent = 'Nem sikerült megnyitni a leckét: ' + (e && e.message ? e.message : e); plGo('konyvtar'); }
+}
+async function plLessonRender() {
+  const host = $('plLessonBody'); if (!host || plLessonBusy) return; plLessonBusy = true;
+  try {
+    const r = await plToday(false); plTodayCache = r;
+    const esc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const cch = t => typeof ccH === 'function' ? ccH(t) : esc(t);
+    if (!r.lessons.length) {
+      host.innerHTML = r.missing ? `A következő sziget (<b>${esc(r.missing.c)} ${esc(r.missing.n)}</b>) még nincs feltöltve. Készítsd el a hangját a Python-programmal, és töltsd fel a 🏝️ Szigetek fülön.` : 'Nem találtam következő leckét. Állítsd be lent, a „📍 Hol tartok?” résznél, melyik szigetnél tartasz.';
+      return;
+    }
+    const left = r.lessons.reduce((a, l) => a + l.fresh.length, 0), all = r.lessons.reduce((a, l) => a + l.pairs.length, 0), sun = plSunday();
+    let h = sun ? '<p style="margin:0 0 6px">😴 <b>Ma pihenőnap van</b> – nincs kötelező új lecke. Ha mégis kedved van, ez következne:</p>' : '';
+    h += r.lessons.map(l => `<div class="pl-les"><b>${esc(plLessonTitle(l))}</b> <span class="muted">– ${l.pairs.length} mondat${l.fresh.length < l.pairs.length ? `, ebből ${l.fresh.length} még új` : ''}</span></div>`).join('');
+    if (left === 0) h += `<p style="margin:6px 0">✅ <b>A mai lecke kész!</b> Az ismétléseket az esedékes körben kapod.</p>`;
+    h += `<details style="margin:6px 0"><summary>👀 A lecke mondatai (${all})</summary>` + r.lessons.map(l => l.pairs.map(pp => { const c = getProg(l.slug).cards[pp.k], seen = c && c.reps; return `<div class="pl-sent"><span>${seen ? '✅' : '🆕'}</span><span><span>${cch(pp.it)}</span><br><span class="muted">${esc(pp.hu)}</span></span></div>`; }).join('')).join('') + '</details>';
+    if (left > 0) h += `<div class="center"><button type="button" id="plLesDrill">📌 Bevéséses tanulás (lépésenként)</button><button type="button" class="alt" id="plLesPlain">▶ Tanulás értékeléssel</button></div>`;
+    if (r.next) h += `<p class="muted" style="margin:6px 0 0">Utána jön: ${r.next.missing ? esc(r.next.it.c + ' ' + r.next.it.n) + ' (még fel kell tölteni)' : esc(plLessonTitle(r.next))}` + (left === 0 && !r.next.missing ? ` · <a href="#" id="plLesMore">ha van kedved, kezdd el most ›</a>` : '') + '</p>';
+    host.classList.remove('muted'); host.innerHTML = h;
+    if ($('plLesDrill')) $('plLesDrill').onclick = () => plStartLesson(r.lessons, true);
+    if ($('plLesPlain')) $('plLesPlain').onclick = () => plStartLesson(r.lessons, false);
+    if ($('plLesMore')) $('plLesMore').onclick = e => { e.preventDefault(); const k = loadJSON(PL_TODAY_KEY, { day: studyDay(), keys: [] }); k.keys.push(r.next.key); saveJSON(PL_TODAY_KEY, k); plLessonBusy = false; plLessonRender(); };
+  } catch (e) { console.warn('Mai lecke:', e); host.textContent = 'A mai leckét most nem tudtam kiszámolni: ' + (e && e.message ? e.message : e); }
+  finally { plLessonBusy = false; plEtaRender(); if (!plLessonRender.drawn && plTodayCache && plTodayCache.lessons && plTodayCache.lessons.length) { plLessonRender.drawn = true; try { renderPlan(); } catch {} } }
+}
+// 🎯 mikorra: szintenként a hátralévő mondatok, a beállított és a tényleges tempóval
+function plPace() {
+  let sum = 0; const days = Number(plan.days) || 6;
+  for (let i = 1; i <= 14; i++) { const k = studyDay(Date.now() - i * 864e5); sum += (stats.days[k] || {}).new || 0; }
+  return { set: newLimit(), real: Math.round(sum / (14 * days / 7) * 10) / 10, days };
+}
+async function plEtaRender() {
+  const host = $('plEta'); if (!host) return;
+  try {
+    const order = plOrderItems(), map = plSlugMap(), pos = plan.pos && plan.pos.c ? plan.pos : null;
+    const posIdx = pos ? order.findIndex(x => x.c.toLowerCase() === pos.c.toLowerCase()) : -1;
+    const rem = {};
+    for (let i = 0; i < order.length; i++) {
+      const it = order[i]; let r;
+      if (posIdx >= 0 && i < posIdx) r = 0;
+      else {
+        const st = plIslandState(it, map); r = Math.max(0, st.total - st.seen);
+        if (i === posIdx && pos.done) { const les = plSlugsFor(it).length === 1 ? PL_SEC.get(plSlugsFor(it)[0]) : null; if (les) { const doneN = les.slice(0, pos.done).reduce((a, x) => a + x.pairs.length, 0); r = Math.min(r, Math.max(0, st.total - doneN)); } }
+      }
+      rem[it.lv] = (rem[it.lv] || 0) + r;
+    }
+    const pc = plPace(), days = pc.days;
+    const fmt = dt => `${dt.getFullYear()}. ${['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'][dt.getMonth()]} ${dt.getDate()}.`;
+    const when = (n, per) => per > 0 ? new Date(dayStart() + Math.ceil(Math.ceil(n / per) * 7 / days) * 864e5) : null;
+    let cum = 0, rows = '';
+    for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']) {
+      if (rem[lv] === undefined) continue; cum += rem[lv];
+      const a = when(cum, pc.set), b = pc.real > 0 ? when(cum, pc.real) : null;
+      rows += `<span class="lv">${lv}</span><span>${rem[lv] === 0 && cum === 0 ? '✅ megvan' : `kb. <b>${a ? fmt(a) : '—'}</b>` + (b && pc.real !== pc.set ? ` <span class="muted">(a tényleges tempóddal: ${fmt(b)})</span>` : '') + ` <span class="muted">· ${cum} mondat hátra</span>`}</span>`;
+    }
+    host.classList.remove('muted');
+    host.innerHTML = `<div class="pl-eta">${rows}</div><p class="muted" style="margin:6px 0 0">Számítás: napi <b>${pc.set}</b> új mondat (⚙️ beállítás), heti ${days} tanulós nap${days < 7 ? ' (vasárnap pihenő)' : ''}. Az utóbbi 2 hét tényleges tempója: ${pc.real || 0} új mondat/tanulós nap. A szint „megléte” itt azt jelenti, hogy a szint összes mondatát legalább egyszer megtanultad – a magabiztos beszédhez az ismétlés és a beszédgyakorlás is kell.</p>`;
+  } catch (e) { host.textContent = 'Most nem tudtam kiszámolni: ' + (e && e.message ? e.message : e); }
+}
+function plPosFill() {
+  const sel = $('plPosIsl'); if (!sel) return;
+  $('plOrder').value = plan.order === 'curr' ? 'curr' : 'num';
+  sel.innerHTML = plOrderItems().map(it => `<option value="${it.c}">${it.c} – ${it.n} (${it.lv})</option>`).join('');
+  if (plan.pos && plan.pos.c) { sel.value = plan.pos.c; $('plPosDone').value = plan.pos.done || 0; $('plPosInfo').textContent = `Jelenleg: ${plan.pos.c}, ${plan.pos.done || 0} lecke kész. Az előtte lévő szigeteket az app késznek veszi; a leckék innen maguktól lépnek tovább.`; }
+}
+// ---- 📊 heti visszatekintés
+function wkPrompt() {
+  const days = []; for (let i = 0; i < 7; i++) days.push(studyDay(Date.now() - i * 864e5));
+  const S = days.map(k => stats.days[k] || {}), sum = f => S.reduce((a, x) => a + (Number(x[f]) || 0), 0);
+  const studied = days.filter(k => dayTotal(k) > 0).length, rev = sum('reviews'), nw = sum('new'), good = sum('good') + sum('easy'), hard = sum('hard'), again = sum('again');
+  const pct = rev ? Math.round(good / rev * 100) : 0;
+  const ws = dayStart() - 6 * 864e5, bySlug = new Map();
+  for (const slug of allProgSlugs()) for (const c of Object.values(getProg(slug).cards)) if (c && c.reps && (Number(c.lastReviewed) || 0) >= ws) bySlug.set(slug, (bySlug.get(slug) || 0) + 1);
+  const isl = [...bySlug.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([sl, n]) => `${niceName(sl)} (${n})`).join('; ');
+  let leech = []; try { leech = hardItems().slice(0, 12).map(h => `- ${h.it} — ${h.hu}${h.leech ? ' [makacs: ' + Math.max(h.againN || 0, h.lapses || 0) + '× nem ment]' : ''}`); } catch {}
+  let wrong = []; try { wrong = (loadJSON('nyelvisziget-wrwrong', []) || []).slice(0, 10).map(x => `- ${x.it} — ${x.hu} (${x.miss || 1}× hibás)`); } catch {}
+  let bvs = ''; try { const bl = bvLive(); bvs = `${bl.length} mondat (${bl.filter(x => x.state === 'new').length} új, ${bl.filter(x => x.state === 'learn' || x.state === 'kor').length} folyamatban)`; } catch {}
+  let lesson = ''; try { if (plTodayCache && plTodayCache.lessons && plTodayCache.lessons[0]) lesson = plLessonTitle(plTodayCache.lessons[0]); } catch {}
+  const lvl = plan.level === 'A0' ? 'kezdő' : plan.level + ' → cél: ' + plan.goal;
+  return `Olasz nyelvet tanulok egy saját appal (mondatpárok ütemezett ismétléssel, hallgatás, beszéd- és írásgyakorlás). Szintem: ${lvl}. Magyar vagyok, István, mérnök; nyaranta autóval megyünk Olaszországba.\n` +
+    `Kérlek, nézd át az elmúlt hetem adatait, és adj rövid, gyakorlatias visszajelzést magyarul.\n\n` +
+    `ADATOK (utolsó 7 nap):\n- Tanulós napok: ${studied}/7 (napi cél: ${dailyGoal()} ismétlés; sorozat: ${streak()} nap)\n- Ismétlések: ${rev}, ebből új mondat: ${nw}\n- Értékelés: jól ment ${good}, nehéz ${hard}, nem ment ${again} (${pct}% jó)\n` +
+    (isl ? `- Szigetek, amikkel foglalkoztam: ${isl}\n` : '') + (lesson ? `- Ahol most tartok: ${lesson}\n` : '') + (bvs ? `- Bevésés: ${bvs}\n` : '') +
+    (leech.length ? `\nNEHÉZ / MAKACS MONDATAIM:\n${leech.join('\n')}\n` : '') + (wrong.length ? `\nÍRÁSBAN ELRONTOTT MONDATAIM:\n${wrong.join('\n')}\n` : '') +
+    `\nKÉRÉS:\n1) Mi ment jól ezen a héten? (2–3 pont)\n2) Milyen mintázatot látsz a hibáimban (nyelvtan, szókincs, kiejtés-gyanús szavak)? Magyarázd el röviden a 2–3 legfontosabb nyelvtani pontot példákkal.\n3) Mire figyeljek a jövő héten? (3 konkrét, napi szintű teendő)\n4) Adj 8 gyakorló mondatot pontosan a gyenge pontjaimra, PONTOSAN ebben a formában, soronként:\nGYAKORLÁS: magyar mondat - olasz mondat`;
+}
+function wkRender(text) {
+  const gy = [], rest = [];
+  for (const l of String(text).replace(/\r/g, '').split('\n')) { const m = l.replace(/\*\*/g, '').match(/^\s*(?:[-•*]|\d+[.)])?\s*GYAKORL[ÁA]S\s*:\s*(.+?)\s+[-–]\s+(.+)$/i); if (m) gy.push({ hu: m[1].trim(), it: m[2].trim() }); else rest.push(l); }
+  const esc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cch = t => typeof ccH === 'function' ? ccH(t) : esc(t);
+  $('wkRes').innerHTML = `<div id="wkOut">${esc(rest.join('\n').trim())}</div>` + (gy.length ? `<h4>🎯 Gyakorló mondatok a gyenge pontjaidra</h4><div class="ai-list">${gy.map((x, i) => `<label><input type="checkbox" data-g="${i}" checked><span><span>${cch(x.it)}</span><br><span class="muted">${esc(x.hu)}</span></span></label>`).join('')}</div><div class="center"><button type="button" id="wkBv">📌 A kijelöltek a Bevésésbe</button></div><p class="muted" id="wkSt2"></p>` : '');
+  if ($('wkBv')) $('wkBv').onclick = () => { const pick = [...$('wkRes').querySelectorAll('input[data-g]:checked')].map(c => gy[Number(c.dataset.g)]); if (!pick.length) return; let r = { added: 0 }; try { r = bvAdd(pick.map(x => ({ slug: 'Heti-gyakorlas', n: 'w' + hash(x.it).slice(0, 10), hu: x.hu, it: x.it }))); } catch {} $('wkSt2').textContent = r.added ? `📌 ${r.added} mondat bekerült a Bevésésbe.` : 'Ezek már a Bevésésben vannak.'; };
+  return gy.length;
+}
+(() => {
+  // egyszeri beállítás a felhasználó kérése szerint
+  try { if (!plan.v60) { plan.v60 = 1; plan.order = 'num'; if (!plan.pos) plan.pos = { c: '05', done: 4 }; plan.days = '6'; plSave(); } } catch {}
+  try { plPosFill(); } catch {}
+  $('plOrder').onchange = () => { plan.order = $('plOrder').value; plSave(); plPosFill(); try { localStorage.removeItem(PL_TODAY_KEY); } catch {} plLessonRender(); };
+  $('plPosSet').onclick = () => { plan.pos = { c: $('plPosIsl').value, done: Math.max(0, Number($('plPosDone').value) || 0) }; plSave(); try { localStorage.removeItem(PL_TODAY_KEY); } catch {} plPosFill(); plLessonRender(); $('plPosInfo').textContent += ' ✓ Beállítva.'; };
+  $('wkCopy').onclick = async () => { const t = wkPrompt(); try { await navigator.clipboard.writeText(t); $('wkStatus').textContent = '📋 A kérés a vágólapon van. Illeszd be egy új Claude-beszélgetésbe, aztán a választ másold vissza ide.'; } catch { $('wkIn').value = t; $('wkIn').select(); $('wkStatus').textContent = 'Nem sikerült a vágólapra tenni – a kérés a mezőben van, másold ki (utána töröld, és ide jön a válasz).'; } };
+  $('wkApply').onclick = () => { const t = $('wkIn').value.trim(); if (!t) { $('wkStatus').textContent = 'Előbb másold be a Claude válaszát.'; return; } saveJSON(WK_KEY, { day: studyDay(), text: t }); const n = wkRender(t); $('wkIn').value = ''; $('wkStatus').textContent = `✅ Feldolgozva${n ? ` – ${n} gyakorló mondat` : ' (gyakorló mondatot nem találtam – a „GYAKORLÁS: magyar - …” sorokat keresem)'}.`; };
+  $('wkLast').onclick = () => { const w = loadJSON(WK_KEY, null); if (!w) { $('wkStatus').textContent = 'Még nincs elmentett visszatekintés.'; return; } wkRender(w.text); $('wkStatus').textContent = `Az utolsó visszatekintés: ${w.day}.`; };
+})();
+
 // ============================================================
 // INDÍTÁS
 // ============================================================
@@ -5390,7 +5788,7 @@ function wuMaybeOffer(resume) {
     document.querySelectorAll('main section[data-tab]').forEach(sec => sec.classList.toggle('tabhide', sec.dataset.tab !== t));
     try { localStorage.setItem('nyelvisziget-tab', t); } catch {}
     if (t === 'szavak') try { brFillDecks(); } catch {}
-    if (t === 'terv') try { renderPlan(); wuCard(); } catch {}
+    if (t === 'terv') try { renderPlan(); wuCard(); plLessonRender(); } catch {}
     if (t !== 'beves') try { if (bvRunState) bvStopAudio(); } catch {}
     if (t === 'beves') try { bvRender(); } catch {}
     if (t !== 'beszelj') try { if (srActive) srStop(); } catch {}
