@@ -313,6 +313,27 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 .pl-pos select,.pl-pos input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5df;border-radius:8px;font-size:1rem}
 #wkOut{white-space:pre-wrap;line-height:1.5;background:#f7fafb;border-radius:12px;padding:10px;margin-top:8px}
 #wkIn{width:100%;box-sizing:border-box;min-height:80px}
+/* V61: 6 kis csempe egy sorban + memóriapalota */
+.tabs{grid-template-columns:repeat(12,minmax(0,1fr))}
+.tabs button.main{grid-column:span 3}
+.tabs button.sec{grid-column:span 2}
+@media (max-width:600px){.tabs{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}.tabs button.main{grid-column:span 6}.tabs button.sec{grid-column:span 2;min-width:0;overflow:hidden;padding:6px 0;flex-direction:column;gap:1px}.tabs button.sec .ti{font-size:1rem}.tabs button.sec .tl{font-size:.5rem;letter-spacing:0}}
+.mp-pal{border:1px solid #dbe7ec;border-radius:12px;padding:8px 10px;margin:6px 0;background:#fff}
+.mp-pal h5{margin:0 0 4px;font-size:1rem}
+.mp-loci{font-size:.88rem;color:#52606d}
+.mp-row{display:flex;flex-wrap:wrap;gap:8px}.mp-row>label{flex:1 1 160px}
+.mp-row select,.mp-row input,#mpBox textarea,#mpJel input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5df;border-radius:8px;font-size:1rem}
+.mp-as{border-left:4px solid #127f8c;background:#f7fbfc;border-radius:10px;padding:8px 10px;margin:8px 0}
+.mp-as .loc{font-weight:800;color:#0e5470}
+.mp-as .it{font-size:1.05rem;font-weight:600;margin:2px 0}
+.mp-as textarea{min-height:54px;margin-top:4px}
+.mp-old{color:#b45309;font-size:.85rem}
+#mpWalk{text-align:center}
+.mp-step{font-size:.9rem;color:#52606d}
+.mp-loc{font-size:1.6rem;font-weight:800;color:#0e5470;margin:14px 0 6px}
+.mp-scene{background:#fff8e6;border-radius:12px;padding:8px 10px;margin:8px 0;font-style:italic}
+.mp-ans{font-size:1.3rem;font-weight:700;margin:10px 0 2px}
+#mpJel label{display:block;margin:4px 0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -320,7 +341,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 <header class="hero">
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff7a59"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#6b4423" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>EN</b> English</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
- <span class="ver" title="Programverzió">EN V38</span>
+ <span class="ver" title="Programverzió">EN V39</span>
 </header>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" data-tab="terv" class="plantab" title="a napi terv"><i class="ti">🗺️</i><span class="tl">GAME PLAN</span><span class="ts" id="tbPlan">a mai terv</span></button>
@@ -332,6 +353,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
  <button type="button" role="tab" class="sec" data-tab="beves" title="bevésés"><i class="ti">📌</i><span class="tl">LOCK IT IN</span><span class="ts">bevésés</span><span class="badge" id="tbBeves"></span></button>
  <button type="button" role="tab" class="sec" data-tab="beszelj" title="beszélj"><i class="ti">🗣️</i><span class="tl">SPEAK UP</span><span class="ts">beszélj</span></button>
  <button type="button" role="tab" class="sec" data-tab="scrivi" title="írás"><i class="ti">✍️</i><span class="tl">WRITE IT</span><span class="ts">írás</span><span class="badge" id="tbWrite"></span></button>
+ <button type="button" role="tab" class="sec" data-tab="palota" title="memóriapalota"><i class="ti">🏛️</i><span class="tl">MIND PALACE</span><span class="ts">palota</span></button>
  <button type="button" role="tab" class="sec" data-tab="szavak" title="szókincs"><i class="ti">🧠</i><span class="tl">VOCAB LAB</span><span class="ts">szókincs</span><span class="badge" id="tbWords"></span></button>
 </nav>
 <main>
@@ -371,7 +393,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
   <label class="muted">Értékelés <select id="hfRate"><option value="wait">a válasz után vár, amíg koppintok (ajánlott)</option><option value="auto">5 mp-ig vár, utána magától „Jól ment”</option><option value="none">nincs – csak hallgatás, a haladás NEM mentődik</option></select></label></div>
 <details class="help" style="margin-top:10px"><summary>A gyakorlóképernyő használata</summary>
 <ol><li>Nézd meg a kérdést, és <b>mondd ki hangosan</b> a választ – csak utána nyomd meg a „Válasz felfedése” gombot.</li><li>Hasonlítsd össze, és <b>értékelj őszintén</b>: ha gondolkodni kellett, az „Nehéz”.</li></ol>
-<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
+<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🏛️ <b>Memóriapalota</b> (PALAZZO csempe): a mondatokat egy ismert útvonal állomásaira teszed élénk jelenetekkel, aztán fejben végigsétálsz – előre és visszafelé. A mai lecke egy gombbal oda kerül.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
 </section>
 
 <section data-tab="terv" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> A mai teendőid a beállított szinted, célod és időkereted alapján – abban a sorrendben, ahogy a memória a legjobban rögzít. <b>Miért?</b> Nem kell gondolkodnod, mit csinálj: csak haladj fentről lefelé.</p>
@@ -614,6 +636,45 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
   <p id="wrStatus" class="muted"></p>
  </div>
  <div id="wrRun" class="hidden"></div>
+</section>
+<section data-tab="palota" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> Memóriapalota: egy jól ismert útvonal állomásaira (kertkapu, postaláda, tyúkól…) egy-egy élénk, mozgó jelenetet teszel – minden jelenet egy angol mondatot rejt. Felidézéskor fejben végigsétálsz, és „ott találod” a mondatokat. <b>Miért?</b> Az agy a helyeket és a képeket sokkal jobban megjegyzi, mint a puszta szöveget.</p>
+<h4>Így használd</h4><ol><li><b>Palota:</b> bármilyen hely, amit fejben végig tudsz járni – kert, utca, autó belseje, út Debrecenbe, egy olasz strand vagy benzinkút. 10–20 állomás, mindig ugyanabban a sorrendben. Tematikus palota a legjobb: a strand-sziget mondatai egy valódi strandra.</li><li><b>Egy állomás = egy mondat.</b> A jelenetben: a kulcsszó hangzás-képe (pl. <i>onde</i> ≈ „ondolálás”) + az ige mint cselekvés + a <b>nyelvtani jelmez</b> (lent állítod be: múlt = poros, jövő = becsomagolva, feltételes = gondolatbuborék…).</li><li><b>Elhelyezés:</b> válaszd ki a mondatokat (pl. a mai leckét) és a palotát → az app sorban az állomásokra teszi őket. Írd meg a jeleneteket, vagy kérj ötletet a Claude-tól.</li><li><b>🚶 Séta:</b> előre, aztán visszafelé is – az állomásnál mondd ki angolul a mondatot, csak utána fedd fel. Másnap az ismétlés előtt sétálj végig újra.</li><li><b>Újrahasználat:</b> egy állomás 3 hét után újra szabad (addigra a mondat a Sayback ismétléseivel rögzül). Rétegnek felveheted ugyanazt a helyet másik palotaként is („Kert – tél”, „Kert – éjjel”). Két héten belül ugyanazt az állomást ne használd kétszer.</li></ol></details></section>
+<section data-tab="palota" class="box" id="mpBox"><h3>🏛️ Memóriapalota</h3>
+ <h4>📍 Mondatok elhelyezése</h4>
+ <div class="mp-row">
+  <label>Mondatok<br><select id="mpSrc"><option value="today">A mai lecke (🗺️ terv)</option><option value="new2">A tegnap és ma tanult új mondatok</option><option value="beves">A 📌 Bevésés mondatai</option><option value="hard">Nehéz mondataim</option><option value="current">A megnyitott sziget</option></select></label>
+  <label>Palota<br><select id="mpPalSel"></select></label>
+ </div>
+ <label class="bv-chk"><input type="checkbox" id="mpSkipBusy" checked> A 3 hétnél frissebben használt állomásokat hagyja ki</label>
+ <div class="center"><button type="button" id="mpPlace">🏛️ Elhelyezés</button></div>
+ <p class="muted" id="mpStatus"></p>
+ <div id="mpList"></div>
+ <details id="mpAiBox" style="margin:6px 0"><summary>🤖 Jelenet-ötletek a Claude-tól (az elhelyezett mondatokhoz)</summary>
+  <p class="muted">① „Kérés másolása” → ② illeszd be egy új Claude-beszélgetésbe → ③ a választ másold vissza → ④ „Feldolgozás”: a jelenetek beíródnak (ahol már írtál sajátot, azt nem írja felül).</p>
+  <div class="center"><button type="button" id="mpAiCopy">📋 Kérés másolása</button></div>
+  <textarea id="mpAiIn" placeholder="Ide másold vissza a Claude válaszát…"></textarea>
+  <div class="center"><button type="button" id="mpAiApply">Feldolgozás</button></div><p class="muted" id="mpAiSt"></p>
+ </details>
+ <h4>🚶 Séta</h4>
+ <div class="mp-row">
+  <label>Palota<br><select id="mpWalkPal"></select></label>
+  <label>Irány<br><select id="mpDir"><option value="fwd">előre</option><option value="back">visszafelé</option><option value="rnd">össze-vissza (haladó)</option></select></label>
+  <label>Segítség<br><select id="mpHelp"><option value="loc">csak az állomás</option><option value="hu">állomás + magyar jelentés</option></select></label>
+ </div>
+ <div class="center"><button type="button" id="mpWalkGo">🚶 Séta indítása</button></div>
+ <div id="mpWalk"></div>
+</section>
+<section data-tab="palota" class="box"><h3>🏰 Palotáim</h3>
+ <p class="muted">Bármilyen hely lehet: kert, utca, autó, út Debrecenbe, egy olasz strand vagy város. Soronként egy állomás, abban a sorrendben, ahogy fejben végigsétálsz.</p>
+ <div id="mpPals"></div>
+ <div class="mp-row"><label>Új palota neve<br><input id="mpNewName" placeholder="pl. 🌳 Kert – a kaputól a diófáig"></label></div>
+ <textarea id="mpNewLoci" placeholder="Állomások, soronként egy:&#10;kertkapu&#10;postaláda&#10;tyúkól&#10;diófa&#10;kerti csap"></textarea>
+ <div class="center"><button type="button" id="mpNewBtn">+ Palota hozzáadása</button><button type="button" class="alt" id="mpTpl">💡 Minták betöltése</button></div>
+ <p class="muted" id="mpPalSt"></p>
+</section>
+<section data-tab="palota" class="box"><h3>🎭 Nyelvtani jelmezeim</h3>
+ <p class="muted">Egyszer kitalálod, és onnantól minden jelenetben ugyanazt jelenti – így a jelenetből a mondat nyelvtana is visszajön.</p>
+ <div id="mpJel"></div>
 </section>
 <section data-tab="beszelj" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary>
 <p class="help-why"><b>Mi ez?</b> Az app az idegen nyelven kérdez, te <b>szóban válaszolsz</b>, a telefon leírja, az app pedig értékeli. Nem a megtanult mondatot kell visszamondanod, hanem <b>alkalmaznod</b>: „Hatan lennétek – hogyan kérnéd?” <b>Miért?</b> A beszédhez az kell, hogy a mondatokat át tudd alakítani és a saját életedre tudd vonatkoztatni – a bemagolt mondat önmagában ehhez kevés.</p>
@@ -5690,10 +5751,12 @@ async function plLessonRender() {
     if (left === 0) h += `<p style="margin:6px 0">✅ <b>A mai lecke kész!</b> Az ismétléseket az esedékes körben kapod.</p>`;
     h += `<details style="margin:6px 0"><summary>👀 A lecke mondatai (${all})</summary>` + r.lessons.map(l => l.pairs.map(pp => { const c = getProg(l.slug).cards[pp.k], seen = c && c.reps; return `<div class="pl-sent"><span>${seen ? '✅' : '🆕'}</span><span><span>${cch(pp.it)}</span><br><span class="muted">${esc(pp.hu)}</span></span></div>`; }).join('')).join('') + '</details>';
     if (left > 0) h += `<div class="center"><button type="button" id="plLesDrill">📌 Bevéséses tanulás (lépésenként)</button><button type="button" class="alt" id="plLesPlain">▶ Tanulás értékeléssel</button></div>`;
+    h += `<div class="center"><button type="button" class="alt" id="plLesPal">🏛️ A lecke a memóriapalotába</button></div>`;
     if (r.next) h += `<p class="muted" style="margin:6px 0 0">Utána jön: ${r.next.missing ? esc(r.next.it.c + ' ' + r.next.it.n) + ' (még fel kell tölteni)' : esc(plLessonTitle(r.next))}` + (left === 0 && !r.next.missing ? ` · <a href="#" id="plLesMore">ha van kedved, kezdd el most ›</a>` : '') + '</p>';
     host.classList.remove('muted'); host.innerHTML = h;
     if ($('plLesDrill')) $('plLesDrill').onclick = () => plStartLesson(r.lessons, true);
     if ($('plLesPlain')) $('plLesPlain').onclick = () => plStartLesson(r.lessons, false);
+    if ($('plLesPal')) $('plLesPal').onclick = () => plGo('palota', () => { $('mpSrc').value = 'today'; $('mpBox').scrollIntoView({ behavior: 'smooth' }); });
     if ($('plLesMore')) $('plLesMore').onclick = e => { e.preventDefault(); const k = loadJSON(PL_TODAY_KEY, { day: studyDay(), keys: [] }); k.keys.push(r.next.key); saveJSON(PL_TODAY_KEY, k); plLessonBusy = false; plLessonRender(); };
   } catch (e) { console.warn('Mai lecke:', e); host.textContent = 'A mai leckét most nem tudtam kiszámolni: ' + (e && e.message ? e.message : e); }
   finally { plLessonBusy = false; plEtaRender(); if (!plLessonRender.drawn && plTodayCache && plTodayCache.lessons && plTodayCache.lessons.length) { plLessonRender.drawn = true; try { renderPlan(); } catch {} } }
@@ -5779,6 +5842,157 @@ function wkRender(text) {
   $('wkLast').onclick = () => { const w = loadJSON(WK_KEY, null); if (!w) { $('wkStatus').textContent = 'Még nincs elmentett visszatekintés.'; return; } wkRender(w.text); $('wkStatus').textContent = `Az utolsó visszatekintés: ${w.day}.`; };
 })();
 
+
+// ============================================================
+// 🏛️ MEMÓRIAPALOTA
+// ============================================================
+const MP_KEY = 'angolsziget-palace', MP_BUSY_DAYS = 21;
+const MP_JEL_DEF = { past: 'MÚLT IDŐ: minden poros, fakult, mint egy régi fénykép', fut: 'JÖVŐ IDŐ: minden díszcsomagolásban, masnival', cond: 'FELTÉTELES MÓD (vorrei, potrei…): a jelenet egy gondolatbuborékban lebeg', neg: 'TAGADÁS (non): egy nagy piros X villog rajta', q: 'KÉRDÉS: a végén egy horgászhorog lóg', formal: 'MAGÁZÁS (Lei): mindenki nyakkendőt / kalapot visel', plural: 'TÖBBES SZÁM: minden duplán, kettesével van' };
+const MP_TPL = [
+  { name: '🌳 Kert – a kaputól a diófáig', loci: ['kertkapu', 'postaláda', 'bejárati lépcső', 'tyúkól', 'diófa', 'kerti csap', 'veteményes', 'szerszámos kamra', 'kerti asztal', 'hátsó kerítés'] },
+  { name: '🚗 Az autó belseje', loci: ['vezetőülés', 'kormány', 'műszerfal', 'navigáció', 'pohártartó', 'kesztyűtartó', 'utasülés', 'hátsó ülés', 'csomagtartó', 'tetőcsomagtartó'] },
+  { name: '🏖️ Olasz strand', loci: ['parkoló', 'strandbejárat', 'pénztár', 'napernyősor', 'a mi napágyunk', 'zuhanyzó', 'strandbüfé', 'vízpart', 'mólo', 'naplemente-pad'] },
+  { name: '⛽ Út Olaszországba', loci: ['a házunk kapuja', 'falu vége', 'autópálya-felhajtó', 'határ', 'benzinkút', 'pihenőhely', 'fizetőkapu', 'alagút', 'első olasz falu', 'apartman bejárata'] },
+];
+let mp = loadJSON(MP_KEY, null); if (!mp || typeof mp !== 'object') mp = {};
+mp = { pals: [], as: [], jel: { ...MP_JEL_DEF }, ...mp }; mp.jel = { ...MP_JEL_DEF, ...(mp.jel || {}) };
+function mpSave() { saveJSON(MP_KEY, mp); }
+const mpEsc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mpH = t => typeof ccH === 'function' ? ccH(t) : mpEsc(t);
+const mpId = () => Math.random().toString(36).slice(2, 10);
+function mpPal(id) { return mp.pals.find(p => p.id === id); }
+function mpLocUse(pid, lid) { return mp.as.filter(a => a.pal === pid && a.loc === lid).sort((a, b) => b.at - a.at)[0] || null; }
+const mpDays = ts => Math.floor((Date.now() - ts) / 864e5);
+function mpFillSelects() {
+  const opts = mp.pals.map(p => `<option value="${p.id}">${mpEsc(p.name)} (${p.loci.length})</option>`).join('') || '<option value="">– előbb vegyél fel egy palotát lent –</option>';
+  for (const id of ['mpPalSel', 'mpWalkPal']) { const sel = $(id), v = sel.value; sel.innerHTML = opts; if (mp.pals.some(p => p.id === v)) sel.value = v; else if (mp.last && mp.pals.some(p => p.id === mp.last)) sel.value = mp.last; }
+}
+function mpRenderPals() {
+  const host = $('mpPals');
+  host.innerHTML = mp.pals.length ? '' : '<p class="muted">Még nincs palotád. Írj be egyet lent, vagy töltsd be a mintákat, és írd át a saját helyeidre.</p>';
+  for (const p of mp.pals) {
+    const busy = p.loci.filter(l => { const u = mpLocUse(p.id, l.id); return u && mpDays(u.at) < MP_BUSY_DAYS; }).length;
+    const d = document.createElement('div'); d.className = 'mp-pal';
+    d.innerHTML = `<h5>${mpEsc(p.name)}</h5><div class="mp-loci">${p.loci.map((l, i) => { const u = mpLocUse(p.id, l.id); return `${i + 1}. ${mpEsc(l.name)}${u ? (mpDays(u.at) < MP_BUSY_DAYS ? ' 🔒' : ' ✓') : ''}`; }).join(' · ')}</div>
+      <p class="muted" style="margin:4px 0">${p.loci.length} állomás · ${busy} foglalt (3 héten belül használt 🔒)</p>
+      <div><button type="button" class="alt" data-a="edit">✏️ Szerkesztés</button><button type="button" class="alt" data-a="clean">🧹 Takarítás</button><button type="button" class="alt" data-a="del">Törlés</button></div>`;
+    d.querySelector('[data-a=edit]').onclick = () => {
+      d.innerHTML = `<div class="mp-row"><label>Név<br><input value="${mpEsc(p.name)}" data-e="n"></label></div><textarea data-e="l" style="min-height:140px">${mpEsc(p.loci.map(l => l.name).join('\n'))}</textarea><div class="center"><button type="button" data-e="ok">Mentés</button><button type="button" class="alt" data-e="x">Mégse</button></div><p class="muted">A meglévő állomások sorrendje és neve szabadon változtatható; az elhelyezett mondatok a nevükkel azonos állomáson maradnak.</p>`;
+      d.querySelector('[data-e=x]').onclick = mpRenderAll;
+      d.querySelector('[data-e=ok]').onclick = () => {
+        const names = d.querySelector('[data-e=l]').value.split(/\n/).map(x => x.trim()).filter(Boolean); if (!names.length) return;
+        const old = p.loci; p.name = d.querySelector('[data-e=n]').value.trim() || p.name;
+        p.loci = names.map(n => old.find(o => o.name === n) || { id: mpId(), name: n });
+        mp.as = mp.as.filter(a => a.pal !== p.id || p.loci.some(l => l.id === a.loc)); mpSave(); mpRenderAll();
+      };
+    };
+    d.querySelector('[data-a=clean]').onclick = () => { if (!confirm(`Takarítás: a(z) „${p.name}” palota minden elhelyezett mondata lekerül az állomásokról (a Sayback-ismétléseid megmaradnak). Mehet?`)) return; mp.as = mp.as.filter(a => a.pal !== p.id); mpSave(); mpRenderAll(); };
+    d.querySelector('[data-a=del]').onclick = () => { if (!confirm(`Törlöd a(z) „${p.name}” palotát az elhelyezett mondataival együtt?`)) return; mp.pals = mp.pals.filter(x => x !== p); mp.as = mp.as.filter(a => a.pal !== p.id); mpSave(); mpRenderAll(); };
+    host.append(d);
+  }
+}
+function mpRenderJel() {
+  $('mpJel').innerHTML = Object.keys(MP_JEL_DEF).map(k => `<label><input data-j="${k}" value="${mpEsc(mp.jel[k])}"></label>`).join('') + '<div class="center"><button type="button" class="alt" id="mpJelReset">Alapértelmezés visszaállítása</button></div>';
+  $('mpJel').querySelectorAll('[data-j]').forEach(inp => inp.onchange = () => { mp.jel[inp.dataset.j] = inp.value.trim() || MP_JEL_DEF[inp.dataset.j]; mpSave(); });
+  $('mpJelReset').onclick = () => { mp.jel = { ...MP_JEL_DEF }; mpSave(); mpRenderJel(); };
+}
+// a mondatok forrása
+async function mpSource() {
+  const src = $('mpSrc').value, uniq = l => { const seen = new Set(), out = []; for (const x of l) { if (!x || !x.it || seen.has(x.it)) continue; seen.add(x.it); out.push({ slug: x.slug, n: x.n, hu: x.hu, it: x.it }); } return out; };
+  try {
+    if (src === 'today') { let r = typeof plTodayCache !== 'undefined' ? plTodayCache : null; if (!r || !r.lessons || !r.lessons.length) { try { r = await plToday(false); } catch {} } if (r && r.lessons) return uniq(r.lessons.flatMap(l => l.pairs.map(pp => ({ slug: l.slug, n: pp.n, hu: pp.hu, it: pp.it })))); return []; }
+    if (src === 'new2') return uniq([...newOn(studyDay(Date.now() - 864e5), false), ...newOn(studyDay(), true)]);
+    if (src === 'beves') return uniq(bvLive());
+    if (src === 'hard') return uniq(hardItems());
+    if (src === 'current' && current) return uniq(current.pairs.map(pp => ({ slug: current.slug, n: pp.n, hu: pp.hu, it: pp.it })));
+  } catch (e) { console.warn(e); }
+  return [];
+}
+async function mpPlace() {
+  const p = mpPal($('mpPalSel').value); if (!p) { $('mpStatus').textContent = 'Előbb vegyél fel egy palotát (lent, „🏰 Palotáim”).'; return; }
+  const items = await mpSource(); if (!items.length) { $('mpStatus').textContent = 'Ehhez a választáshoz nem találtam mondatot.'; return; }
+  const skip = $('mpSkipBusy').checked, free = p.loci.filter(l => { const u = mpLocUse(p.id, l.id); return !skip || !u || mpDays(u.at) >= MP_BUSY_DAYS; });
+  // ami már ebben a palotában van, azt nem tesszük le még egyszer
+  const todo = items.filter(x => !mp.as.some(a => a.pal === p.id && a.it === x.it && mpDays(a.at) < MP_BUSY_DAYS));
+  if (!todo.length) { $('mpStatus').textContent = 'Ezek a mondatok már mind ebben a palotában vannak – lent látod őket.'; mp.last = p.id; mpSave(); mpRenderList(); return; }
+  if (!free.length) { $('mpStatus').textContent = `A(z) „${p.name}” minden állomása foglalt (3 héten belül használtad). Válassz másik palotát, vegyél fel új réteget (pl. „${p.name} – tél”), vagy kapcsold ki a kihagyást.`; return; }
+  const now = Date.now(), batch = mpId(), n = Math.min(todo.length, free.length);
+  for (let i = 0; i < n; i++) { const x = todo[i], l = free[i]; mp.as = mp.as.filter(a => !(a.pal === p.id && a.loc === l.id && mpDays(a.at) < MP_BUSY_DAYS) && a.it !== x.it); mp.as.push({ id: mpId(), pal: p.id, loc: l.id, slug: x.slug, n: x.n, hu: x.hu, it: x.it, scene: '', at: now, batch, walks: [] }); }
+  mp.last = p.id; mp.lastBatch = batch; mpSave();
+  $('mpStatus').textContent = `✅ ${n} mondat elhelyezve a(z) „${p.name}” palotában` + (todo.length > n ? ` – ${todo.length - n} mondatnak nem jutott szabad állomás (vegyél fel több állomást vagy egy új réteget).` : '.') + ' Most írd meg a jeleneteket, vagy kérj ötletet a Claude-tól.';
+  mpRenderAll();
+}
+function mpCurrentList() { const p = mpPal(mp.last || $('mpPalSel').value); if (!p) return { p: null, list: [] }; const list = []; p.loci.forEach((l, i) => { const a = mpLocUse(p.id, l.id); if (a && mpDays(a.at) < MP_BUSY_DAYS) list.push({ l, i, a }); }); return { p, list }; }
+function mpRenderList() {
+  const host = $('mpList'), { p, list } = mpCurrentList();
+  if (!p || !list.length) { host.innerHTML = ''; return; }
+  host.innerHTML = `<h4>${mpEsc(p.name)} – elhelyezett mondatok</h4>` + list.map(({ l, i, a }) => {
+    const mn = typeof brMnFor === 'function' ? brMnFor(a.hu, a.it) : '';
+    return `<div class="mp-as"><div class="loc">${i + 1}. ${mpEsc(l.name)}</div><div class="it">${mpH(a.it)} <button type="button" class="alt" data-snd="${a.id}" style="margin:0 0 0 4px;padding:2px 8px">🔊</button></div><div class="muted">${mpEsc(a.hu)}${mpDays(a.at) ? ` · ${mpDays(a.at)} napja` : ''}${a.walks.length ? ` · ${a.walks.filter(w => w.ok).length}/${a.walks.length} séta ment` : ''}</div>${mn ? `<div class="muted">🧠 ${mpEsc(mn)}</div>` : ''}<textarea data-sc="${a.id}" placeholder="A jelenet: mi történik itt, ${mpEsc(l.name)}? (kulcsszó-kép + cselekvés + nyelvtani jelmez)">${mpEsc(a.scene)}</textarea><div style="text-align:right"><button type="button" class="alt" data-rm="${a.id}" style="padding:2px 8px">Levétel</button></div></div>`;
+  }).join('');
+  host.querySelectorAll('[data-sc]').forEach(t => t.onchange = () => { const a = mp.as.find(x => x.id === t.dataset.sc); if (a) { a.scene = t.value.trim(); mpSave(); } });
+  host.querySelectorAll('[data-snd]').forEach(b => b.onclick = () => { const a = mp.as.find(x => x.id === b.dataset.snd); if (a) bvPlay(a, 'it', 1); });
+  host.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { mp.as = mp.as.filter(x => x.id !== b.dataset.rm); mpSave(); mpRenderAll(); });
+}
+function mpAiPrompt() {
+  const { p, list } = mpCurrentList(); if (!p || !list.length) return '';
+  return `Memóriapalota-technikával tanulok angol mondatokat. A palotám: „${p.name}”. Minden mondatot egy állomásra teszek.\n` +
+    `Írj mindegyikhez egy rövid (1–2 mondatos), nagyon élénk, mozgó, kicsit abszurd MAGYAR jelenetet, ami pontosan azon az állomáson játszódik, és benne van:\n` +
+    `- a nehezebb angol szavak hangzás-képe (hasonló hangzású magyar szó idézőjelben, mellette zárójelben az angol szó),\n- az ige mint látványos cselekvés,\n- a nyelvtani jelmez, ha a mondatban szerepel:\n` +
+    Object.values(mp.jel).map(x => '  • ' + x).join('\n') +
+    `\nLehetőleg én (István) is szerepeljek benne; a családom, a macskák és a tyúkok is jöhetnek.\n\nPONTOSAN ebben a formában válaszolj, soronként egy jelenet, más szöveg nélkül:\nJELENET 1: …\n\n` +
+    list.map(({ l, a }, k) => `${k + 1}. Állomás: ${l.name} — Mondat: ${a.it} (${a.hu})`).join('\n');
+}
+// 🚶 séta
+let mpW = null;
+function mpWalkStart() {
+  const p = mpPal($('mpWalkPal').value); if (!p) { $('mpWalk').innerHTML = '<p class="muted">Előbb vegyél fel egy palotát.</p>'; return; }
+  let steps = []; p.loci.forEach((l, i) => { const a = mpLocUse(p.id, l.id); if (a) steps.push({ l, i, a }); });
+  if (!steps.length) { $('mpWalk').innerHTML = '<p class="muted">Ebben a palotában még nincs elhelyezett mondat.</p>'; return; }
+  const dir = $('mpDir').value; if (dir === 'back') steps.reverse(); else if (dir === 'rnd') steps = bvShuffle(steps);
+  mpW = { p, steps, k: 0, ok: 0, miss: [], help: $('mpHelp').value }; mpWalkShow();
+}
+function mpWalkShow() {
+  const W = mpW, host = $('mpWalk'); if (!W) return;
+  if (W.k >= W.steps.length) {
+    host.innerHTML = `<h4>🏁 Végigsétáltál!</h4><p>${W.ok} / ${W.steps.length} mondat jött elő magától.</p>` + (W.miss.length ? `<p class="muted">Ami nem ment: ${W.miss.map(m => mpEsc(m.l.name)).join(', ')} – erősítsd meg a jelenetüket (legyen még furcsább, mozgalmasabb).</p><div class="center"><button type="button" class="alt" id="mpMissBv">📌 A nem ment mondatok a Bevésésbe</button></div>` : '') + `<div class="center"><button type="button" id="mpAgain">🔁 Visszafelé is</button></div>`;
+    if ($('mpMissBv')) $('mpMissBv').onclick = () => { let r = { added: 0 }; try { r = bvAdd(W.miss.map(m => ({ slug: m.a.slug, n: m.a.n, hu: m.a.hu, it: m.a.it }))); } catch {} $('mpMissBv').disabled = true; $('mpMissBv').textContent = r.added ? `📌 ${r.added} mondat a Bevésésben` : '📌 Már a Bevésésben vannak'; };
+    $('mpAgain').onclick = () => { $('mpDir').value = $('mpDir').value === 'back' ? 'fwd' : 'back'; mpWalkStart(); };
+    return;
+  }
+  const { l, i, a } = W.steps[W.k];
+  host.innerHTML = `<div class="mp-step">${W.p.name} · ${W.k + 1} / ${W.steps.length}</div><div class="mp-loc">${i + 1}. ${mpEsc(l.name)}</div>` +
+    (W.help === 'hu' ? `<div class="muted">${mpEsc(a.hu)}</div>` : '') +
+    `<p class="muted">Mit látsz itt? Mondd ki angolul a mondatot – csak utána fedd fel.</p><div class="center">${a.scene ? '<button type="button" class="alt" id="mpScn">💡 A jelenet</button>' : ''}<button type="button" id="mpRev">Kimondtam – felfedem</button></div><div id="mpScnBox"></div>`;
+  if ($('mpScn')) $('mpScn').onclick = () => { $('mpScnBox').innerHTML = `<div class="mp-scene">${mpEsc(a.scene)}</div>`; W.used = true; };
+  $('mpRev').onclick = () => {
+    host.innerHTML = `<div class="mp-step">${W.p.name} · ${W.k + 1} / ${W.steps.length}</div><div class="mp-loc">${i + 1}. ${mpEsc(l.name)}</div>${a.scene ? `<div class="mp-scene">${mpEsc(a.scene)}</div>` : ''}<div class="mp-ans">${mpH(a.it)}</div><div class="muted">${mpEsc(a.hu)}</div><div class="center"><button type="button" class="alt" id="mpSnd">🔊</button></div><p><b>Magától előjött?</b></p><div class="center"><button type="button" id="mpOk">✅ Igen</button><button type="button" class="alt" id="mpNo">❌ Nem</button></div>`;
+    bvPlay(a, 'it', 1); $('mpSnd').onclick = () => bvPlay(a, 'it', 1);
+    const fin = ok => { a.walks.push({ t: Date.now(), ok: ok && !W.used }); a.walks = a.walks.slice(-20); mpSave(); if (ok && !W.used) W.ok++; else W.miss.push(W.steps[W.k]); W.used = false; W.k++; mpWalkShow(); };
+    $('mpOk').onclick = () => fin(true); $('mpNo').onclick = () => fin(false);
+  };
+}
+function mpRenderAll() { mpFillSelects(); mpRenderPals(); mpRenderList(); }
+(() => {
+  mpRenderAll(); mpRenderJel();
+  $('mpNewBtn').onclick = () => {
+    const name = $('mpNewName').value.trim(), loci = $('mpNewLoci').value.split(/\n/).map(x => x.trim()).filter(Boolean);
+    if (!name || !loci.length) { $('mpPalSt').textContent = 'Adj nevet, és írj be legalább egy állomást (soronként egyet).'; return; }
+    const p = { id: mpId(), name, loci: loci.map(n => ({ id: mpId(), name: n })) }; mp.pals.push(p); mp.last = p.id; mpSave();
+    $('mpNewName').value = ''; $('mpNewLoci').value = ''; $('mpPalSt').textContent = `✅ „${name}” felvéve (${loci.length} állomás).`; mpRenderAll();
+  };
+  $('mpTpl').onclick = () => { let n = 0; for (const t of MP_TPL) if (!mp.pals.some(p => p.name === t.name)) { mp.pals.push({ id: mpId(), name: t.name, loci: t.loci.map(x => ({ id: mpId(), name: x })) }); n++; } mpSave(); mpRenderAll(); $('mpPalSt').textContent = n ? `💡 ${n} minta betöltve – a „✏️ Szerkesztés” gombbal írd át a saját helyeidre (pl. a kerted valódi pontjaira).` : 'A minták már megvannak.'; };
+  $('mpPalSel').onchange = () => { mp.last = $('mpPalSel').value; mpSave(); mpRenderList(); };
+  $('mpPlace').onclick = mpPlace;
+  $('mpWalkGo').onclick = mpWalkStart;
+  $('mpAiCopy').onclick = async () => { const t = mpAiPrompt(); if (!t) { $('mpAiSt').textContent = 'Előbb helyezz el mondatokat egy palotában.'; return; } try { await navigator.clipboard.writeText(t); $('mpAiSt').textContent = '📋 A kérés a vágólapon van. Illeszd be egy új Claude-beszélgetésbe, aztán a választ másold vissza ide.'; } catch { $('mpAiIn').value = t; $('mpAiIn').select(); $('mpAiSt').textContent = 'Nem sikerült a vágólapra tenni – a kérés a mezőben van, másold ki (utána töröld, és ide jön a válasz).'; } };
+  $('mpAiApply').onclick = () => {
+    const { list } = mpCurrentList(); let n = 0;
+    for (const ln of $('mpAiIn').value.replace(/\*\*/g, '').split(/\r?\n/)) { const m = ln.match(/^\s*JELENET\s*(\d+)\s*[:.)\-–]\s*(.+)$/i); if (!m) continue; const x = list[Number(m[1]) - 1]; if (x && !x.a.scene) { x.a.scene = m[2].trim(); n++; } }
+    mpSave(); mpRenderList(); $('mpAiSt').textContent = n ? `✅ ${n} jelenet beírva. Olvasd el őket, és írd át, ahol a saját képed erősebb.` : '⚠️ Nem találtam „JELENET 1: …” sort (vagy minden állomásnak már van jelenete).'; if (n) $('mpAiIn').value = '';
+  };
+})();
+
 // ============================================================
 // INDÍTÁS
 // ============================================================
@@ -5796,6 +6010,7 @@ function wkRender(text) {
     if (t !== 'beszelj') try { if (srActive) srStop(); } catch {}
     if (t === 'beszelj') try { bzFill(); } catch {}
     if (t === 'scrivi') try { wrFill(); } catch {}
+    if (t === 'palota') try { mpRenderAll(); } catch {}
     if (t !== 'scrivi') try { clearInterval(wrTimer); } catch {}
   };
   // gyakorlás közben a menü félreteszi a gyakorlást (nem veszik el), és egy sávval folytatható
