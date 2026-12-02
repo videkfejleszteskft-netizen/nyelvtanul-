@@ -334,6 +334,9 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 .mp-scene{background:#fff8e6;border-radius:12px;padding:8px 10px;margin:8px 0;font-style:italic}
 .mp-ans{font-size:1.3rem;font-weight:700;margin:10px 0 2px}
 #mpJel label{display:block;margin:4px 0}
+#mpNewLoci,#mpPals textarea{width:100%;box-sizing:border-box;min-height:170px;padding:8px;border:1px solid #cbd5df;border-radius:8px;font-size:1rem;line-height:1.5}
+#mpNewName{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5df;border-radius:8px;font-size:1rem}
+.mp-lbl{display:block;font-weight:600;margin:8px 0 4px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -341,7 +344,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 <header class="hero">
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff7a59"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#6b4423" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>EN</b> English</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
- <span class="ver" title="Programverzió">EN V40</span>
+ <span class="ver" title="Programverzió">EN V41</span>
 </header>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" data-tab="terv" class="plantab" title="a napi terv"><i class="ti">🗺️</i><span class="tl">GAME PLAN</span><span class="ts" id="tbPlan">a mai terv</span></button>
@@ -479,7 +482,8 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
   <p id="heatInfo" class="muted" style="margin:0 0 8px"></p>
   <div class="muted">Esedékes ismétlések a következő 7 napban (új mondatok és kártyák nélkül):</div>
   <div id="forecast" class="fc"></div>
-  <label class="muted">Napi cél (ismétlés naponta, szigetek + szavak): <input id="dailyGoal" type="number" min="5" max="2000" value="50" style="width:80px;padding:6px"></label>
+  <label class="muted">Napi cél (ismétlés naponta, szigetek + szavak + hallgatás): <input id="dailyGoal" type="number" min="5" max="2000" value="50" style="width:80px;padding:6px"></label>
+  <label class="muted">🎧 A hallgatás beszámítása a napi célba: 1 perc = <select id="listenRate" style="padding:5px"><option value="0">0 (nem számít)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> pont</label>
  </details>
 </section>
 
@@ -667,8 +671,10 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 <section data-tab="palota" class="box"><h3>🏰 Palotáim</h3>
  <p class="muted">Bármilyen hely lehet: kert, utca, autó, út Debrecenbe, egy olasz strand vagy város. Soronként egy állomás, abban a sorrendben, ahogy fejben végigsétálsz.</p>
  <div id="mpPals"></div>
- <div class="mp-row"><label>Új palota neve<br><input id="mpNewName" placeholder="pl. 🌳 Kert – a kaputól a diófáig"></label></div>
- <textarea id="mpNewLoci" placeholder="Állomások, soronként egy:&#10;kertkapu&#10;postaláda&#10;tyúkól&#10;diófa&#10;kerti csap"></textarea>
+ <h4 style="margin:12px 0 4px">+ Új palota</h4>
+ <label class="mp-lbl" for="mpNewName">1. A palota neve</label><input id="mpNewName" placeholder="pl. Z24 utca – a bejárattól">
+ <label class="mp-lbl" for="mpNewLoci">2. Az állomások – soronként egy, abban a sorrendben, ahogy fejben végigsétálsz (Enter = új sor; vesszővel elválasztva is jó)</label>
+ <textarea id="mpNewLoci" placeholder="pl.&#10;kapu&#10;csengő&#10;lépcsőház ajtaja&#10;postaládák&#10;lift&#10;…"></textarea>
  <div class="center"><button type="button" id="mpNewBtn">+ Palota hozzáadása</button><button type="button" class="alt" id="mpTpl">💡 Minták betöltése</button></div>
  <p class="muted" id="mpPalSt"></p>
 </section>
@@ -1200,7 +1206,11 @@ function mergeStats(a, b) {
 }
 function vDaysSafe() { try { return vMeta.days || {}; } catch { return {}; } }
 function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-function dayTotal(key) { return ((stats.days[key] || {}).reviews || 0) + ((vDaysSafe()[key] || {}).reviews || 0); }
+// a hallgatás (Ascolta) is beszámít: a ténylegesen meghallgatott percek × a beállított pont/perc
+function listenRate() { let r = 3; try { const v = localStorage.getItem('angolsziget-listenrate'); if (v !== null) r = Number(v); } catch {} return isFinite(r) ? r : 3; }
+function listenMin(key) { return Math.floor(((stats.days[key] || {}).listenSec || 0) / 60); }
+function listenPts(key) { return Math.floor(listenMin(key) * listenRate()); }
+function dayTotal(key) { return ((stats.days[key] || {}).reviews || 0) + ((vDaysSafe()[key] || {}).reviews || 0) + listenPts(key); }
 function dailyGoal() { return Math.max(1, Number($('dailyGoal').value) || 50); }
 function streak() {
   let n = 0; const d = new Date(dayStart());
@@ -1214,7 +1224,7 @@ function renderCalendar() {
   try { remPushState(); } catch {}
   $('goalBar').style.width = Math.min(100, done / goal * 100) + '%';
   { const h = document.getElementById('hGoal'); if (h) h.textContent = (done >= goal ? '✅ ' : '🎯 ') + done + '/' + goal; }
-  $('goalTxt').textContent = done >= goal ? `✓ Megvan a mai cél: ${done}/${goal} ismétlés. Szép munka!` : `Napi cél: ${done}/${goal} ismétlés (szigetek + szavak) – még ${goal - done}.`;
+  { const lm = listenMin(today), lp = listenPts(today), lt = lm ? ` (ebből 🎧 ${lm} perc hallgatás = ${lp} pont)` : ''; $('goalTxt').textContent = done >= goal ? `✓ Megvan a mai cél: ${done}/${goal}${lt}. Szép munka!` : `Napi cél: ${done}/${goal} (szigetek + szavak + hallgatás)${lt} – még ${goal - done}.`; }
   // hőtérkép: 26 hét, hétfővel kezdődő oszlopok
   const host = $('heat'); host.innerHTML = '';
   const end = new Date(dayStart()), start = new Date(end);
@@ -2575,7 +2585,7 @@ function plTasks() {
   const c = plCalc(), t = todayStats(), due = plDue(), wd = new Date(dayStart() + 12 * 36e5).getDay();
   const sunday = Number(plan.days) < 7 && wd === 0, lvl = PL_LEVELS.indexOf(plan.level), newTarget = sunday ? 0 : newLimit();
   const tasks = [];
-  if (Number(plan.morning) > 0) tasks.push({ id: 'morning', time: '🌅 Reggel · ' + plan.morning + ' perc', title: 'Hallgatás: a tegnap tanult új mondatok', sub: 'Lépcsőzetes hanganyag, magyar → idegen nyelv. A szünetben előbb mondd ki, csak utána halld.', btn: '🎧 Megnyitom', go: () => plGo('hallgatas', () => { const last = (loadJSON('angolsziget-mixes', [])[0]); if (last && last.title && /Ma tanult/.test(last.title)) loadMix(last.id, false); else { $('mixSrc').value = 'new_yesterday'; syncMixSrc(); } $('mixBox').scrollIntoView({ behavior: 'smooth' }); }) });
+  if (Number(plan.morning) > 0) tasks.push({ id: 'morning', auto: listenMin(studyDay()) >= Math.max(1, Math.round(Number(plan.morning) * 0.8)), time: '🌅 Reggel · ' + plan.morning + ' perc' + (listenMin(studyDay()) ? ` · ma eddig ${listenMin(studyDay())} perc` : ''), title: 'Hallgatás: a tegnap tanult új mondatok', sub: 'Lépcsőzetes hanganyag, magyar → idegen nyelv. A szünetben előbb mondd ki, csak utána halld.', btn: '🎧 Megnyitom', go: () => plGo('hallgatas', () => { const last = (loadJSON('angolsziget-mixes', [])[0]); if (last && last.title && /Ma tanult/.test(last.title)) loadMix(last.id, false); else { $('mixSrc').value = 'new_yesterday'; syncMixSrc(); } $('mixBox').scrollIntoView({ behavior: 'smooth' }); }) });
   if (Number(plan.micro) > 0) tasks.push({ id: 'micro', time: '☕ Napközben · ' + plan.micro + ' perc, több részletben', title: due.voc ? `Szókártyák (${due.voc} esedékes) és a mumusok` : 'A mumusok (nehéz mondatok) átnézése', sub: 'Pár perces adagokban, amikor épp ráérsz.', btn: due.voc ? '🧠 Szókártyák' : '🎯 Mumusok', go: () => due.voc ? plGo('szavak', () => $('vStartAll').click()) : plGo('nehez') });
   if (newTarget > 0 && Number(plan.after) > 0) {
     const map = c.map, todo = []; let need = Math.max(0, newTarget - (t.new || 0)); const upload = [];
@@ -5939,13 +5949,13 @@ async function mpSource() {
     if (src === 'new2') return uniq([...newOn(studyDay(Date.now() - 864e5), false), ...newOn(studyDay(), true)]);
     if (src === 'beves') return uniq(bvLive());
     if (src === 'hard') return uniq(hardItems());
-    if (src === 'current' && current) return uniq(current.pairs.map(pp => ({ slug: current.slug, n: pp.n, hu: pp.hu, it: pp.it })));
-  } catch (e) { console.warn(e); }
+    if (src === 'current') { if (!current) throw new Error('Előbb nyiss meg egy szigetet (🏝️ ISOLE), vagy válaszd „A mai lecke” forrást.'); return uniq(current.pairs.map(pp => ({ slug: current.slug, n: pp.n, hu: pp.hu, it: pp.it }))); }
+  } catch (e) { if (/Előbb nyiss meg/.test(e && e.message)) throw e; console.warn(e); }
   return [];
 }
 async function mpPlace() {
   const p = mpPal($('mpPalSel').value); if (!p) { $('mpStatus').textContent = 'Előbb vegyél fel egy palotát (lent, „🏰 Palotáim”).'; return; }
-  const items = await mpSource(); if (!items.length) { $('mpStatus').textContent = 'Ehhez a választáshoz nem találtam mondatot.'; return; }
+  let items = []; try { items = await mpSource(); } catch (e) { $('mpStatus').textContent = '⚠️ ' + e.message; return; } if (!items.length) { $('mpStatus').textContent = 'Ehhez a választáshoz nem találtam mondatot.'; return; }
   const skip = $('mpSkipBusy').checked, free = p.loci.filter(l => { const u = mpLocUse(p.id, l.id); return !skip || !u || mpDays(u.at) >= MP_BUSY_DAYS; });
   // ami már ebben a palotában van, azt nem tesszük le még egyszer
   const todo = items.filter(x => !mp.as.some(a => a.pal === p.id && a.it === x.it && mpDays(a.at) < MP_BUSY_DAYS));
@@ -6007,12 +6017,14 @@ function mpWalkShow() {
     $('mpOk').onclick = () => fin(true); $('mpNo').onclick = () => fin(false);
   };
 }
-function mpRenderAll() { mpFillSelects(); mpRenderPals(); mpRenderList(); }
+function mpRenderAll() { mpFillSelects(); mpRenderPals(); mpRenderList(); if (mp.pals.length && /Előbb vegyél fel egy palotát/.test($('mpStatus').textContent)) $('mpStatus').textContent = ''; }
 (() => {
   mpRenderAll(); mpRenderJel();
   $('mpNewBtn').onclick = () => {
-    const name = $('mpNewName').value.trim(), loci = $('mpNewLoci').value.split(/\n/).map(x => x.trim()).filter(Boolean);
-    if (!name || !loci.length) { $('mpPalSt').textContent = 'Adj nevet, és írj be legalább egy állomást (soronként egyet).'; return; }
+    const name = $('mpNewName').value.trim(), raw = $('mpNewLoci').value, loci = (raw.includes('\n') ? raw.split(/\n/) : raw.split(/[,;]/)).map(x => x.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(Boolean);
+    if (!name) { $('mpPalSt').textContent = '⚠️ Adj nevet a palotának (1. mező).'; $('mpNewName').focus(); return; }
+    if (!loci.length) { $('mpPalSt').textContent = '⚠️ Írd be az állomásokat a 2. mezőbe – soronként egyet (pl. kapu, csengő, lépcsőház…), aztán nyomd meg újra a „+ Palota hozzáadása” gombot.'; $('mpNewLoci').focus(); return; }
+    if (loci.length < 5) { if (!confirm(`Csak ${loci.length} állomást írtál. Egy leckéhez kb. 8–12 kell. Így is felveszem?`)) return; }
     const p = { id: mpId(), name, loci: loci.map(n => ({ id: mpId(), name: n })) }; mp.pals.push(p); mp.last = p.id; mpSave();
     $('mpNewName').value = ''; $('mpNewLoci').value = ''; $('mpPalSt').textContent = `✅ „${name}” felvéve (${loci.length} állomás).`; mpRenderAll();
   };
@@ -6026,6 +6038,31 @@ function mpRenderAll() { mpFillSelects(); mpRenderPals(); mpRenderList(); }
     for (const ln of $('mpAiIn').value.replace(/\*\*/g, '').split(/\r?\n/)) { const m = ln.match(/^\s*JELENET\s*(\d+)\s*[:.)\-–]\s*(.+)$/i); if (!m) continue; const x = list[Number(m[1]) - 1]; if (x && !x.a.scene) { x.a.scene = m[2].trim(); n++; } }
     mpSave(); mpRenderList(); $('mpAiSt').textContent = n ? `✅ ${n} jelenet beírva. Olvasd el őket, és írd át, ahol a saját képed erősebb.` : '⚠️ Nem találtam „JELENET 1: …” sort (vagy minden állomásnak már van jelenete).'; if (n) $('mpAiIn').value = '';
   };
+})();
+
+
+// 🎧 hallgatási idő mérése: csak a ténylegesen lejátszott másodperceket számolja (tekerés nem számít)
+(() => {
+  const au = $('mixAudio'); if (!au) return;
+  let lastT = null, acc = 0, lastSave = 0;
+  const flushL = force => {
+    if (acc <= 0) return; const now = Date.now(); if (!force && now - lastSave < 15000) return;
+    const t = todayStats(); t.listenSec = (t.listenSec || 0) + Math.round(acc); acc = 0; lastSave = now;
+    saveJSON('angolsziget-stats', stats); markDirty(STATS_ID); renderStats(); try { renderPlan(); } catch {}
+  };
+  au.addEventListener('play', () => { lastT = au.currentTime; });
+  au.addEventListener('timeupdate', () => {
+    if (au.paused || lastT === null) { lastT = au.currentTime; return; }
+    const dt = (au.currentTime - lastT) / (au.playbackRate || 1); lastT = au.currentTime;
+    if (dt > 0 && dt < 30) { acc += dt; flushL(false); }
+  });
+  au.addEventListener('seeking', () => { lastT = null; });
+  au.addEventListener('seeked', () => { lastT = au.currentTime; });
+  au.addEventListener('pause', () => { flushL(true); lastT = null; });
+  au.addEventListener('ended', () => { flushL(true); lastT = null; });
+  window.addEventListener('pagehide', () => flushL(true));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushL(true); });
+  const sel = $('listenRate'); if (sel) { sel.value = String(listenRate()); sel.onchange = () => { try { localStorage.setItem('angolsziget-listenrate', sel.value); } catch {} renderStats(); try { renderPlan(); } catch {} }; }
 })();
 
 // ============================================================
