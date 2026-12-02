@@ -341,7 +341,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 <header class="hero">
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff7a59"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#6b4423" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>IT</b> Italiano</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
- <span class="ver" title="Programverzió">V61</span>
+ <span class="ver" title="Programverzió">V62</span>
 </header>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" data-tab="terv" class="plantab" title="a napi terv"><i class="ti">🗺️</i><span class="tl">IL PIANO</span><span class="ts" id="tbPlan">a mai terv</span></button>
@@ -1464,6 +1464,7 @@ async function listLibrary() {
   const cached = new Set(uniqueSlugs(await cachedSlugs()));
   if (token !== libraryRenderToken) return;
   lastLibrary = { slugs: uniqueSlugs(slugs), cached };
+  try { if (typeof plReadyFlag !== 'undefined' && plReadyFlag) { if (plTodayCache && plTodayCache.lessons && !plTodayCache.lessons.length) { try { localStorage.removeItem(PL_TODAY_KEY); } catch {} } plLessonRender(); } } catch {}
   renderLibrary();
   renderMixPicker();
   vRefreshAndRender();
@@ -1862,10 +1863,13 @@ function startSession(mode, noWu) {
   if (mode === 'due' || mode === 'drill') {
     const { reviews, fresh } = dueItemsFor(slug, pairs, newLeftToday());
     if (mode === 'drill') fresh.forEach(f => { f.drill = true; f.dir = 'hu-it'; f.dstep = 0; });
-    const items = interleave(reviews, fresh);
+    const items = mode === 'drill' ? [...fresh, ...reviews] : interleave(reviews, fresh);
     if (!items.length) return startPractice(slug, pairs, 'Ebben a szigetben most nincs esedékes ismétlés és új mondat, ezért ismétlő gyakorlásként nyílt meg. ');
     sess = { title: niceName(slug), items, pos: 0, rated: true, single: null, drill: mode === 'drill', drilled: [], sinceKor: [] };
-    $('status').textContent = `${reviews.length} esedékes ismétlés és ${fresh.length} új mondat.` + (mode === 'drill' && fresh.length ? ' Az új mondatokat lépésenként vésed be.' : '');
+    $('status').textContent = mode === 'drill'
+      ? (fresh.length ? `📌 Bevéséses tanulás: előbb ${fresh.length} új mondatot vésel be lépésenként` + (reviews.length ? `, utána jön ${reviews.length} esedékes ismétlés (azokat már ismered, ezért a szokásos módon kérdezi).` : '.')
+        : `📌 Bevéséses mód – de ebben a szigetben most nincs új mondat` + (newLeftToday() <= 0 ? ` (a mai új mondat keret elfogyott: ${newLimit()}/nap)` : '') + `. A bevésés csak az új mondatokra vonatkozik, ezért most ${reviews.length} esedékes ismétlés jön a szokásos módon.`)
+      : `${reviews.length} esedékes ismétlés és ${fresh.length} új mondat.`;
   } else {
     const prog = getProg(slug);
     sess = { title: niceName(slug), items: pairs.map(p => toItem(slug, p)), pos: Math.min(Math.max(0, prog.pos || 0), pairs.length - 1), rated: mode === 'all', single: slug };
@@ -1903,7 +1907,7 @@ function render() {
   $('ratingArea').classList.toggle('hidden', !sess.rated);
   $('hideAnswer').classList.toggle('hidden', sess.rated);
   $('shuffle').classList.toggle('hidden', !sess.single);
-  $('count').textContent = `${sess.pos + 1} / ${sess.items.length} · ${it.n}. mondat` + (sess.single ? '' : ' · ' + niceName(it.slug));
+  $('count').textContent = `${sess.pos + 1} / ${sess.items.length} · ${it.n}. mondat` + (sess.single ? '' : ' · ' + niceName(it.slug)) + (sess.drill ? ' · 🔁 ismétlés (már bevésted)' : '');
   $('island').textContent = sess.title;
   if (sess.rated) {
     updateRateLabels();
@@ -2481,9 +2485,33 @@ let plan = { ...PL_DEF, ...loadJSON(PL_KEY, {}) };
 const PL_MIN_PER_NEW = 1.33;
 function plLearned() { let n = 0; for (const slug of allProgSlugs()) for (const c of Object.values(getProg(slug).cards)) if (c && c.reps) n++; return n; }
 // --- tanterv: a szigetek felismerése a fájlnév elején lévő kódból
+// név szerinti párosítás: a sziget azonosítója vagy megjelenített neve tartalmazza a tanterv-beli nevet (ékezet nélkül), vagy fordítva
+const plNorm = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function plNameMatches(all, taken) {
+  const out = new Map(), items = CURRICULUM.flatMap(g => g.i);
+  const cand = all.map(sl => ({ sl, a: plNorm(sl), b: plNorm(niceName(sl)) }));
+  for (const it of items) {
+    const code = it.c.toLowerCase(), nm = plNorm(it.n); if (!nm || nm.length < 4) continue;
+    let best = null, score = 0;
+    for (const c of cand) {
+      if (taken.has(c.sl)) continue;
+      const strip = x => x.replace(/^(?:[0-9]+[a-z]?|t[0-9a-z]+|[bc][0-9]+)-/, '').replace(/^nyelvi-sziget-/, '');
+      const a = strip(c.a), b = strip(c.b);
+      let sc = 0;
+      if (a === nm || b === nm) sc = 3;
+      else if ((a.includes(nm) || b.includes(nm)) ) sc = 2;
+      else if ((nm.includes(a) && a.length >= 6) || (nm.includes(b) && b.length >= 6)) sc = 1;
+      if (sc > score) { score = sc; best = c.sl; }
+    }
+    if (best) out.set(code, best);
+  }
+  return out;
+}
 function plSlugMap() {
   const m = new Map(), all = uniqueSlugs([...librarySlugs(), ...((lastLibrary && lastLibrary.cached) || []), ...allProgSlugs()]);
   for (const sl of all) { const k = String(sl).split(/[-_ ]/)[0].toLowerCase(); if (k && !m.has(k)) m.set(k, sl); }
+  const codes = new Set(CURRICULUM.flatMap(g => g.i.map(it => it.c.toLowerCase()))), taken = new Set([...m.entries()].filter(([k]) => codes.has(k)).map(([, v]) => v));
+  for (const [code, sl] of plNameMatches(all, taken)) if (!m.has(code)) { m.set(code, sl); taken.add(sl); }
   return m;
 }
 function plGroups() { const a = PL_LEVELS.indexOf(plan.level), b = PL_LEVELS.indexOf(plan.goal); return CURRICULUM.filter(g => { const l = PL_LEVELS.indexOf(g.lv); return l > a && l <= b; }); }
@@ -2491,6 +2519,8 @@ function plSlugsAll() {
   const m = new Map(), all = uniqueSlugs([...librarySlugs(), ...((lastLibrary && lastLibrary.cached) || []), ...allProgSlugs()]);
   for (const sl of all) { const k = String(sl).split(/[-_ ]/)[0].toLowerCase(); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(sl); }
   for (const [k, l] of m) { const parts = l.filter(sl => new RegExp('^' + k + '-\\d{2}-').test(sl)); m.set(k, (parts.length ? parts : l).sort((a, b) => a.localeCompare(b, 'hu', { numeric: true }))); }
+  { const codes = new Set(CURRICULUM.flatMap(g => g.i.map(it => it.c.toLowerCase()))), taken = new Set(); for (const [k, l] of m) if (codes.has(k)) l.forEach(x => taken.add(x));
+    for (const [code, sl] of plNameMatches(all, taken)) if (!m.has(code)) { m.set(code, [sl]); taken.add(sl); } }
   return m;
 }
 function plIslandState(it, map) {
@@ -2893,7 +2923,11 @@ document.addEventListener('input', e => { if (e.target && e.target.classList && 
 document.addEventListener('focusin', e => { if (e.target && e.target.classList && e.target.classList.contains('grow')) growTA(e.target); });
 $('shuffle').onclick = () => { stopHandsFree(); if (!sess) return; for (let i = sess.items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [sess.items[i], sess.items[j]] = [sess.items[j], sess.items[i]]; } sess.pos = 0; sess.single = null; render(); };
 document.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => { if (hf.on && hf.waitRate) { hf.waitRate(b.dataset.rate); return; } stopHandsFree(); sess && rate(b.dataset.rate); });
-$('mode').onchange = () => { saveSettings(); if (current) startSession($('mode').value); };
+$('mode').onchange = () => {
+  saveSettings(); const m = $('mode').value, open = !$('study').classList.contains('hidden');
+  if (open && sess && sess.lessonRef) { plStartLesson(sess.lessonRef, m === 'drill', true); return; }
+  if (current) { startSession(m, true); const nm = { learn: 'Tanulás – szabad gyakorlás', all: 'Összes mondat', due: 'Esedékes + új', drill: 'Bevéséses tanulás', practice: 'Ismétlő gyakorlás' }[m] || m; if (open) $('status').textContent = `🔄 Mód átváltva: ${nm}. ` + $('status').textContent; }
+};
 $('drillWrite').onchange = saveSettings;
 $('dir').onchange = () => { saveSettings(); if (sess) { sess.items.forEach(i => i.dir = pickDir()); render(); } };
 $('newLimit').onchange = () => { saveSettings(); renderStats(); syncQuick(); };
@@ -5642,7 +5676,7 @@ function aiRenderSay(vars, hu) {
 // ============================================================
 const PL_SEC = new Map();
 const PL_TODAY_KEY = 'nyelvisziget-pltoday', WK_KEY = 'nyelvisziget-weekrev';
-var plTodayCache = null, plLessonBusy = false;
+var plTodayCache = null, plLessonBusy = false, plReadyFlag = false;
 // a sziget leckéi = a txt „# 1. …”, „# 2. …” fejezetei (ugyanazokkal a szabályokkal, mint a parse())
 async function plSections(slug) {
   if (PL_SEC.has(slug)) return PL_SEC.get(slug);
@@ -5728,7 +5762,7 @@ async function plStartLesson(lessons, drill, noWu) {
     const items = [];
     for (const Ls of lessons) { const prog = getProg(Ls.slug); for (const pp of Ls.pairs) { const c = prog.cards[pp.k]; if (c && c.reps) continue; const x = toItem(Ls.slug, pp); if (drill) { x.drill = true; x.dir = 'hu-it'; x.dstep = 0; } items.push(x); } }
     if (!items.length) { $('status').textContent = 'A mai lecke minden mondatát már tanultad – szép munka! Az ismétléseket az esedékes körben kapod.'; return; }
-    sess = { title: '📅 Mai lecke: ' + lessons.map(l => `${l.it.c} · ${l.no}. ${l.t}`).join(' + '), items, pos: 0, rated: true, single: null, drill: !!drill, drilled: [], sinceKor: [] };
+    sess = { title: '📅 Mai lecke: ' + lessons.map(l => `${l.it.c} · ${l.no}. ${l.t}`).join(' + '), items, pos: 0, rated: true, single: null, drill: !!drill, drilled: [], sinceKor: [], lessonRef: lessons };
     render(); $('status').textContent = `📅 Mai lecke: ${items.length} új mondat` + (drill ? ' – lépésenként vésed be, 3 mondatonként körkérdezéssel.' : ' – értékeléssel.');
     $('study').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (e) { $('status').textContent = 'Nem sikerült megnyitni a leckét: ' + (e && e.message ? e.message : e); plGo('konyvtar'); }
@@ -5740,7 +5774,7 @@ async function plLessonRender() {
     const esc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const cch = t => typeof ccH === 'function' ? ccH(t) : esc(t);
     if (!r.lessons.length) {
-      host.innerHTML = r.missing ? `A következő sziget (<b>${esc(r.missing.c)} ${esc(r.missing.n)}</b>) még nincs feltöltve. Készítsd el a hangját a Python-programmal, és töltsd fel a 🏝️ Szigetek fülön.` : 'Nem találtam következő leckét. Állítsd be lent, a „📍 Hol tartok?” résznél, melyik szigetnél tartasz.';
+      host.innerHTML = r.missing ? `A következő szigetet (<b>${esc(r.missing.c)} ${esc(r.missing.n)}</b>) nem találom a könyvtáradban, vagy nincs letöltve erre a készülékre. Ha fent van: 🏝️ Szigetek → nyisd meg egyszer (vagy „Minden sziget letöltése”), és itt magától megjelenik. Ha más néven töltötted fel, a sziget nevében legyen benne a kódja vagy a neve (pl. „05 Tengerpart és strand”).` : 'Nem találtam következő leckét. Állítsd be lent, a „📍 Hol tartok?” résznél, melyik szigetnél tartasz.';
       return;
     }
     const left = r.lessons.reduce((a, l) => a + l.fresh.length, 0), all = r.lessons.reduce((a, l) => a + l.pairs.length, 0), sun = plSunday();
@@ -5833,6 +5867,7 @@ function wkRender(text) {
   // egyszeri beállítás a felhasználó kérése szerint
   try { if (!plan.v60) { plan.v60 = 1; plan.order = 'num'; if (!plan.pos) plan.pos = { c: '05', done: 4 }; plan.days = '6'; plSave(); } } catch {}
   try { plPosFill(); } catch {}
+  plReadyFlag = true;
   $('plOrder').onchange = () => { plan.order = $('plOrder').value; plSave(); plPosFill(); try { localStorage.removeItem(PL_TODAY_KEY); } catch {} plLessonRender(); };
   $('plPosSet').onclick = () => { plan.pos = { c: $('plPosIsl').value, done: Math.max(0, Number($('plPosDone').value) || 0) }; plSave(); try { localStorage.removeItem(PL_TODAY_KEY); } catch {} plPosFill(); plLessonRender(); $('plPosInfo').textContent += ' ✓ Beállítva.'; };
   $('wkCopy').onclick = async () => { const t = wkPrompt(); try { await navigator.clipboard.writeText(t); $('wkStatus').textContent = '📋 A kérés a vágólapon van. Illeszd be egy új Claude-beszélgetésbe, aztán a választ másold vissza ide.'; } catch { $('wkIn').value = t; $('wkIn').select(); $('wkStatus').textContent = 'Nem sikerült a vágólapra tenni – a kérés a mezőben van, másold ki (utána töröld, és ide jön a válasz).'; } };
