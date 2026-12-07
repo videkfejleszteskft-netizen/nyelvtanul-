@@ -267,6 +267,12 @@ body.cc-on .cc-legend{display:inline-flex}
 .cc-only,.cc-line{display:none}
 body.cc-on .cc-only{display:inline-block}body.cc-on .cc-line{display:block;margin-top:4px}
 body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offset:1px}
+.img-bar{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:.9rem;margin:2px 0}
+.img-bar select{padding:3px 6px;border-radius:8px}
+.qimg{text-align:center;margin:4px 0 8px}
+.qimg img{max-width:100%;max-height:42vh;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:zoom-in}
+.qimg.big img{max-height:80vh;cursor:zoom-out}
+.img-hu{font-size:.95rem;opacity:.8;margin-top:6px}
 .cc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;justify-content:center;margin:2px 0 6px;font-size:.9rem}
 .cc-bar label,.cc-legend-line label{display:inline-flex;align-items:center;gap:5px}
 .cc-legend-line{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 8px}
@@ -355,7 +361,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 <header class="hero">
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff7a59"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#6b4423" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>IT</b> Italiano</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
- <span class="ver" title="Programverzió">V66</span>
+ <span class="ver" title="Programverzió">V67</span>
 </header>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" data-tab="terv" class="plantab" title="a napi terv"><i class="ti">🗺️</i><span class="tl">IL PIANO</span><span class="ts" id="tbPlan">a mai terv</span></button>
@@ -375,6 +381,8 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 <div id="resumeBar" class="hidden"><span id="resumeTxt"></span><span><button id="resumeBtn">▶ Gyakorlás folytatása</button><button id="resumeEnd" class="alt">Befejezés</button></span></div>
 <section id="study" class="box hidden">
  <div class="muted studyhead"><span id="island"></span> · <span id="count"></span></div>
+ <div id="imgModeWrap" class="img-bar hidden">🖼️ Kép: <select id="imgMode"><option value="hu">kép + magyar → olaszul</option><option value="only">csak kép → olaszul</option><option value="off">kikapcsolva</option></select></div>
+ <div id="qImg" class="qimg hidden"><img alt="" id="qImgEl"></div>
  <div id="drillBox"></div>
  <div class="cc-bar" id="ccBar"><label class="cc-tgl"><input type="checkbox" class="ccTgl"> 🎨 Színkódolás</label><span class="cc-legend"><span class="cc-V">ige</span><span class="cc-N">főnév</span><span class="cc-A">névelő</span><span class="cc-P">elöljáró</span><span class="cc-R">névmás</span></span><label class="cc-only"><input type="checkbox" id="ccEdit"> ✏️ javítás koppintással</label><button type="button" class="alt cc-only" id="ccFixBtn">🎨 Pontosítás a Claude-dal</button></div>
  <div id="ccFix" class="hidden box" style="margin:4px 0 8px;padding:10px"><p class="muted" style="margin:0 0 6px">A színezést az app magától készíti – ez a legtöbb szót eltalálja, de nem mindet. Ha pontosra szeretnéd: ① „Kérés másolása” → ② illeszd be egy új Claude-beszélgetésbe → ③ a teljes választ másold vissza ide → ④ „Feldolgozás”. Ezt elég szigetenként egyszer megcsinálni, utána az app megjegyzi. Egy-egy szót kézzel is átállíthatsz: kapcsold be a „✏️ javítás koppintással” lehetőséget, és koppints a szóra (ige → főnév → névelő → elöljáró → névmás → semmi).</p>
@@ -407,7 +415,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
   <label class="muted">Értékelés <select id="hfRate"><option value="wait">a válasz után vár, amíg koppintok (ajánlott)</option><option value="auto">5 mp-ig vár, utána magától „Jól ment”</option><option value="none">nincs – csak hallgatás, a haladás NEM mentődik</option></select></label></div>
 <details class="help" style="margin-top:10px"><summary>A gyakorlóképernyő használata</summary>
 <ol><li>Nézd meg a kérdést, és <b>mondd ki hangosan</b> a választ – csak utána nyomd meg a „Válasz felfedése” gombot.</li><li>Hasonlítsd össze, és <b>értékelj őszintén</b>: ha gondolkodni kellett, az „Nehéz”.</li></ol>
-<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🏛️ <b>Memóriapalota</b> (PALAZZO csempe): a mondatokat egy ismert útvonal állomásaira teszed élénk jelenetekkel, aztán fejben végigsétálsz – előre és visszafelé. A mai lecke egy gombbal oda kerül.</li><li>⚡ <b>Mini-nap</b> (a terv tetején): ha csak 2 perced van – 3 palota-állomás vagy 5 ismétlés, és a lánc nem szakad meg.</li><li>📦 <b>Heti előkészítés</b> (vasárnapra ideális): a következő napok leckéi előre a palotákba, jelenetekkel.</li><li>🧯 <b>Adósságfék</b> (⚙️): ha sok ismétlés gyűlt fel, kevesebb új mondat jön, amíg le nem dolgozod; a 🎯 Focus egyszerre csak a 20 legfontosabbat mutatja.</li><li>📼 <b>Bevéső hanganyag</b> (Mai lecke kártya): a mai lecke mondataiból lépcsőzetes hanganyag, a hosszú mondatok a végükről felépítve, a végén teszt-körrel. A szünetben mindig mondd ki előre!</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
+<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🏛️ <b>Memóriapalota</b> (PALAZZO csempe): a mondatokat egy ismert útvonal állomásaira teszed élénk jelenetekkel, aztán fejben végigsétálsz – előre és visszafelé. A mai lecke egy gombbal oda kerül.</li><li>⚡ <b>Mini-nap</b> (a terv tetején): ha csak 2 perced van – 3 palota-állomás vagy 5 ismétlés, és a lánc nem szakad meg.</li><li>📦 <b>Heti előkészítés</b> (vasárnapra ideális): a következő napok leckéi előre a palotákba, jelenetekkel.</li><li>🧯 <b>Adósságfék</b> (⚙️): ha sok ismétlés gyűlt fel, kevesebb új mondat jön, amíg le nem dolgozod; a 🎯 Focus egyszerre csak a 20 legfontosabbat mutatja.</li><li>📼 <b>Bevéső hanganyag</b> (Mai lecke kártya): a mai lecke mondataiból lépcsőzetes hanganyag, a hosszú mondatok a végükről felépítve, a végén teszt-körrel. A szünetben mindig mondd ki előre!</li><li>🖼️ <b>Képek a mondatokhoz</b> (Sayback Image Generator): a kártya fölött a kép. Választható: „kép + magyar → olaszul” vagy „csak kép → olaszul” (a magyar a válasznál jelenik meg). Koppintásra nagyobb.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
 </section>
 
 <section data-tab="terv" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> A mai teendőid a beállított szinted, célod és időkereted alapján – abban a sorrendben, ahogy a memória a legjobban rögzít. <b>Miért?</b> Nem kell gondolkodnod, mit csinálj: csak haladj fentről lefelé.</p>
@@ -850,6 +858,11 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
   <div class="row" style="margin-top:8px"><label>Sziget neve<br><input id="libName" placeholder="pl. Az étteremben"></label><label>Mappa<br><select id="libFolder" class="move" style="margin:0;width:100%"></select></label></div>
   <div class="row"><label>TXT tananyag<br><input id="libTxt" type="file" accept=".txt"></label></div>
   <div class="row"><label>L1 magyar hangfájlok (01.mp3…)<br><input id="libL1" type="file" accept="audio/*" multiple></label><label>L2 olasz hangfájlok (01.mp3…)<br><input id="libL2" type="file" accept="audio/*" multiple></label></div>
+  <div class="row"><label>🖼️ Képek – nem kötelező (az IMG mappa: 01.webp…)<br><input id="libImg" type="file" accept="image/*" multiple></label></div>
+  <details id="imgAddBox" style="margin:8px 0"><summary>🖼️ Képek hozzáadása egy már fent lévő szigethez</summary>
+   <p class="muted" style="margin:6px 0">A képeket a Sayback Image Generator készíti (a sziget mappájában az IMG mappa: 01.webp, 02.webp …). A kép száma = a mondat száma, ugyanúgy, mint a hangoknál. Kijelölheted az összes képet, vagy egy ZIP-et.</p>
+   <div class="row"><label>Sziget<br><select id="imgIsl"></select></label><label>Képek vagy ZIP<br><input id="imgFiles" type="file" accept="image/*,.zip" multiple></label></div>
+   <div class="center"><button type="button" id="imgUp">⬆️ Képek feltöltése</button></div><p class="muted" id="imgSt"></p></details>
   <button id="uploadIsland">Sziget feltöltése a felhőbe</button>
  </details>
  <details id="bulkBox" style="margin-top:10px"><summary>Szigetcsoport feltöltése egyszerre (az ssa_szigetcsoport.py kimenete)</summary>
@@ -884,7 +897,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 <section data-tab="beallitas" class="box"><h3>Tananyag és beállítások</h3>
  <p class="muted"><b>Fontos:</b> az itt beállított irány, mód és napi új mondat a Könyvtárból megnyitott szigetekre is érvényes.</p>
  <p class="muted">Saját fájlokból: TXT soronként „magyar mondat - olasz mondat”, hangfájlok 01.mp3, 02.mp3… (a hanganyag-program output/gyakorlo mappájából).</p>
- <div class="row"><label>TXT<br><input id="txt" type="file" accept=".txt"></label><label>L1 magyar MP3-ak<br><input id="l1" type="file" accept="audio/*" multiple></label><label>L2 olasz MP3-ak<br><input id="l2" type="file" accept="audio/*" multiple></label></div>
+ <div class="row"><label>TXT<br><input id="txt" type="file" accept=".txt"></label><label>L1 magyar MP3-ak<br><input id="l1" type="file" accept="audio/*" multiple></label><label>L2 olasz MP3-ak<br><input id="l2" type="file" accept="audio/*" multiple></label><label>🖼️ Képek (nem kötelező)<br><input id="img" type="file" accept="image/*" multiple></label></div>
  <div class="row"><label>Magyar hang sebessége: <strong id="l1Val">100%</strong><br><input id="l1Speed" type="range" min="0.6" max="1.25" step="0.05" value="1"></label><label>Olasz hang sebessége: <strong id="l2Val">80%</strong><br><input id="l2Speed" type="range" min="0.6" max="1.25" step="0.05" value="0.8"></label></div>
  <div class="row">
   <label>Irány<br><select id="dir"><option value="hu-it">Magyar → olasz</option><option value="it-hu">Olasz → magyar</option><option value="mix">Vegyes</option></select></label>
@@ -1039,7 +1052,7 @@ const idb = {
 };
 async function putAudio(slug, folder, n, blob) {
   const key = `${slug}|${folder}|${n}`;
-  memAudio.set(key, blob);
+  memAudio.set(key, blob); if (folder === 'IMG') { try { (IMG_KEYS || (IMG_KEYS = new Set())).add(slug + '|' + n); } catch {} }
   try { await idb.put('audio', key, { buf: await blob.arrayBuffer(), type: blob.type || 'audio/mpeg' }); memAudio.delete(key); } catch (e) { console.warn(e); }
 }
 async function getAudioBlob(slug, folder, n) {
@@ -1383,11 +1396,11 @@ async function ensureIslandCached(slug, onTick) {
   const stamp = txtEntry.updated_at || txtEntry.created_at || '';
   if (!rec.txt || rec.txtUpdated !== stamp) { rec.txt = await (await download(slug + '/tananyag.txt')).text(); rec.txtUpdated = stamp; }
   const jobs = [], seen = new Set();
-  for (const folder of ['L1', 'L2']) {
+  for (const folder of ['L1', 'L2', 'IMG']) {
     let files = [];
     if (top.some(x => x.name === folder && isFolder(x))) files = await listFolder(slug + '/' + folder);
     for (const f of files) {
-      if (isFolder(f)) continue; const n = idxName(f.name); if (!n) continue;
+      if (isFolder(f)) continue; const n = folder === 'IMG' ? imgIdx(f.name) : idxName(f.name); if (!n) continue;
       const akey = `${slug}|${folder}|${n}`, fstamp = f.updated_at || f.created_at || ''; seen.add(akey);
       if (rec.files[akey] === fstamp && await idb.has('audio', akey).catch(() => false)) continue;
       jobs.push(async () => { const blob = await download(`${slug}/${folder}/${f.name}`); await putAudio(slug, folder, n, blob); rec.files[akey] = fstamp; });
@@ -1780,11 +1793,12 @@ async function uploadIsland() {
       jobs.push(async () => { const r = await client.storage.from(BUCKET).upload(`${slug}/${folder}/${pad(n)}${ext}`, file, { upsert: true, contentType: file.type || 'audio/mpeg' }); if (r.error) throw r.error; });
     }
     await pool(jobs, 4, (d, t) => { $('libStatus').textContent = `Feltöltés: ${d}/${t} hangfájl…`; });
-    $('libStatus').textContent = `Feltöltve: ${pairs.length} mondatpár, ${a.length} magyar és ${b.length} olasz hangfájl.` + (skipped.length ? ` Kihagyott sorok (nincs „ - ”): ${skipped.join(', ')}.` : '');
+    let imgMsg = ''; { const im = [...$('libImg').files]; if (im.length) { const r = await imgUpload(slug, im, (d, t) => { $('libStatus').textContent = `Képek: ${d}/${t}…`; }); imgMsg = ` 🖼️ ${r.ok} kép` + (r.fail ? ` (${r.fail} nem sikerült: ${r.err})` : '') + '.'; } }
+    $('libStatus').textContent = `Feltöltve: ${pairs.length} mondatpár, ${a.length} magyar és ${b.length} olasz hangfájl.` + (skipped.length ? ` Kihagyott sorok (nincs „ - ”): ${skipped.join(', ')}.` : '') + imgMsg;
     if (targetFolder || folderOf(slug)) { setFolder(slug, targetFolder); if (targetFolder) openFolderChain(targetFolder); }
     if (targetFolder) $('libStatus').textContent += ` Mappa: ${folderPath(targetFolder)}.`;
     if (name !== niceName(slug)) { folderData.names[slug] = { name, at: Date.now() }; saveFolders(); }
-    $('libName').value = ''; $('libTxt').value = ''; $('libL1').value = ''; $('libL2').value = '';
+    $('libName').value = ''; $('libTxt').value = ''; $('libL1').value = ''; $('libL2').value = ''; $('libImg').value = '';
     await listLibrary();
   } catch (e) { $('libStatus').textContent = 'Feltöltési hiba: ' + e.message; }
   finally { $('uploadIsland').disabled = false; }
@@ -1803,8 +1817,8 @@ async function openIsland(slug) {
   if (!rec || !rec.txt) throw new Error('Ez a sziget nincs letöltve erre a készülékre, és most nem érhető el a felhő.');
   const { pairs, skipped } = parse(rec.txt);
   setCurrent(slug, pairs);
-  const nAudio = Object.keys(rec.files || {}).length;
-  $('status').textContent = `Betöltve: ${niceName(slug)} – ${pairs.length} mondatpár, ${nAudio} hangfájl.` + (skipped.length ? ` Kihagyott sorok: ${skipped.join(', ')}.` : '');
+  const fk = Object.keys(rec.files || {}), nImg = fk.filter(k => k.includes('|IMG|')).length, nAudio = fk.length - nImg;
+  $('status').textContent = `Betöltve: ${niceName(slug)} – ${pairs.length} mondatpár, ${nAudio} hangfájl${nImg ? ', ' + nImg + ' kép' : ''}.` + (skipped.length ? ` Kihagyott sorok: ${skipped.join(', ')}.` : '');
 }
 function setCurrent(slug, pairs, extraLegacy) {
   current = { slug, pairs };
@@ -1826,6 +1840,8 @@ async function loadFromFiles() {
     await putAudio(slug, folder, n, file); rec.files[`${slug}|${folder}|${n}`] = 'local-' + file.lastModified;
     folder === 'L1' ? n1++ : n2++;
   }
+  let nI = 0;
+  for (const file of ($('img') ? [...$('img').files] : [])) { const n = imgIdx(file.name); if (!n) continue; await putAudio(slug, 'IMG', n, await imgShrink(file)); rec.files[`${slug}|IMG|${n}`] = 'local-' + file.lastModified; nI++; }
   // Ha korábban már volt ilyen sziget a készüléken, a régi hangok megmaradnak, ha most nem adtál meg újat
   const old = await idb.get('islands', slug).catch(() => null);
   if (old && !n1 && !n2) rec.files = old.files || {};
@@ -1932,7 +1948,7 @@ async function startMulti(title, builder, hard) {
 function render() {
   if (!sess || !sess.items.length) { $('study').classList.add('hidden'); return; }
   $('study').classList.remove('hidden', 'parked');
-  if (sess.drill) { const d = sess.items[sess.pos]; if (d.kor || (d.drill && !d.drillDone)) { $('count').textContent = `${sess.pos + 1} / ${sess.items.length}`; $('island').textContent = sess.title; resetRecording(); return drillRender(d); } }
+  if (sess.drill) { const d = sess.items[sess.pos]; if (d.kor || (d.drill && !d.drillDone)) { $('count').textContent = `${sess.pos + 1} / ${sess.items.length}`; $('island').textContent = sess.title; resetRecording(); imgPrepare(d, false); return drillRender(d); } }
   $('study').classList.remove('drilling'); $('drillBox').innerHTML = '';
   document.querySelectorAll('#ratingArea .rate.suggest').forEach(b => b.classList.remove('suggest'));
   const it = sess.items[sess.pos];
@@ -1954,6 +1970,7 @@ function render() {
   }
   resetRecording();
   resetTyping();
+  imgPrepare(it, dict);
   prepareAudio(it);
 }
 const ensuredOnce = new Set();
@@ -2835,7 +2852,7 @@ $('uploadIsland').onclick = uploadIsland;
 //  <csoport>/<NN_sziget>/tananyag.txt + L1/01.mp3… + L2/01.mp3…
 // ============================================================
 let bulkData = null;
-const BULK_MIME = { mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', aac: 'audio/aac' };
+const BULK_MIME = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', aac: 'audio/aac' };
 function bulkFillFolders() {
   const sel = $('bulkFolder'); if (!sel) return; const keep = sel.value || '__group__';
   fillFolderSelect(sel, '');
@@ -2846,13 +2863,14 @@ function bulkFillFolders() {
 function bulkTitleCase(t) { t = String(t || '').trim(); if (t === t.toLocaleUpperCase('hu')) t = t.toLocaleLowerCase('hu'); return t.charAt(0).toLocaleUpperCase('hu') + t.slice(1); }
 async function bulkCollect(entries) {
   const dirs = new Map();
-  const get = parts => { const k = parts.join('/'); if (!dirs.has(k)) dirs.set(k, { parts, L1: [], L2: [], txt: null }); return dirs.get(k); };
+  const get = parts => { const k = parts.join('/'); if (!dirs.has(k)) dirs.set(k, { parts, L1: [], L2: [], IMG: [], txt: null }); return dirs.get(k); };
   for (const e of entries) {
     const parts = String(e.path).replace(/\\/g, '/').split('/').filter(Boolean);
     if (!parts.length || parts.some(x => x.startsWith('.') || x === '__MACOSX')) continue;
     const fn = parts[parts.length - 1], up = parts[parts.length - 2] || '';
     if (/\.txt$/i.test(fn)) { const dd = get(parts.slice(0, -1)); if (!dd.txt || /^tananyag\.txt$/i.test(fn)) dd.txt = e; }
     else if (/^L[12]$/i.test(up) && idxName(fn)) get(parts.slice(0, -2))[up.toUpperCase()].push(e);
+    else if (/^IMG$/i.test(up) && imgIdx(fn)) get(parts.slice(0, -2)).IMG.push(e);
   }
   const out = [];
   for (const dd of dirs.values()) {
@@ -2867,7 +2885,7 @@ async function bulkCollect(entries) {
     const h1 = (lines.find(l => /^#\s*\S/.test(l) && !/^#\s*\d+\s*[.)]/.test(l)) || '').replace(/^#\s*/, '').trim();
     const gt = h1.split(/\s+[–—-]\s+/).filter(Boolean); const gname = gt.length > 1 && /sziget/i.test(gt[0]) ? gt[1] : (gt[0] || '');
     const group = G ? (code ? code.toUpperCase() + ' · ' : '') + (gname || G.replace(/^[^_]*_/, '').replace(/_/g, ' ')) : '';
-    out.push({ slug, name, group, pairs: pairs.length, txt: dd.txt, L1: dd.L1, L2: dd.L2, D });
+    out.push({ slug, name, group, pairs: pairs.length, txt: dd.txt, L1: dd.L1, L2: dd.L2, IMG: dd.IMG, D });
   }
   return out.sort((a, b) => a.slug.localeCompare(b.slug, 'hu', { numeric: true }));
 }
@@ -2880,7 +2898,7 @@ async function bulkPrepare(entries) {
     bulkData = list; bulkFillFolders();
     const bad = x => x.L1.length !== x.pairs || x.L2.length !== x.pairs;
     $('bulkPreview').innerHTML = `<p><b>${list.length} sziget</b>${list[0].group ? ' · csoport: <b>' + bzEsc(list[0].group) + '</b>' : ''}</p><ul>` + list.map(x =>
-      `<li>${bzEsc(x.name)} – ${x.pairs} mondat, ${x.L1.length} magyar + ${x.L2.length} idegen hang${bad(x) ? ' ⚠️ <b>a hangok száma eltér a mondatokétól</b>' : ''}${have.has(x.slug) ? ' · <i>már fent van – felülíródik</i>' : ''}</li>`).join('') + '</ul>';
+      `<li>${bzEsc(x.name)} – ${x.pairs} mondat, ${x.L1.length} magyar + ${x.L2.length} idegen hang${x.IMG.length ? ', 🖼️ ' + x.IMG.length + ' kép' : ''}${bad(x) ? ' ⚠️ <b>a hangok száma eltér a mondatokétól</b>' : ''}${have.has(x.slug) ? ' · <i>már fent van – felülíródik</i>' : ''}</li>`).join('') + '</ul>';
     $('bulkUpload').disabled = false;
   } catch (e) { bulkData = null; $('bulkPreview').textContent = 'Hiba a fájlok beolvasásakor: ' + e.message; }
 }
@@ -2904,7 +2922,7 @@ async function bulkUpload() {
     const existing = new Set((await listFolder('')).filter(isFolder).map(x => x.name));
     const dup = list.filter(x => existing.has(x.slug));
     if (dup.length && !confirm(`${dup.length} sziget már fent van (${dup.map(x => x.name).slice(0, 3).join(', ')}${dup.length > 3 ? '…' : ''}). Az azonos nevű fájlok felülíródnak, a haladásod megmarad. Folytatod?`)) return;
-    let target = $('bulkFolder').value;
+    let target = $('bulkFolder').value; const imgFails = [];
     if (target === '__group__') target = createFolder(list[0].group || 'Szigetcsoport');
     else if (!folderName(target)) target = '';
     for (let i = 0; i < list.length; i++) {
@@ -2918,11 +2936,12 @@ async function bulkUpload() {
         jobs.push(async () => { const r = await client.storage.from(BUCKET).upload(`${x.slug}/${folder}/${pad(n)}${ext}`, f.blob, { upsert: true, contentType: f.blob.type || BULK_MIME[ext.slice(1)] || 'audio/mpeg' }); if (r.error) throw r.error; });
       }
       await pool(jobs, 4, (dn, t) => { $('libStatus').textContent = `${head}: ${dn}/${t} hangfájl…`; });
+      if (x.IMG.length) { const r = await imgUpload(x.slug, x.IMG.map(f => new File([f.blob], f.name, { type: f.blob.type })), (dn, t) => { $('libStatus').textContent = `${head}: ${dn}/${t} kép…`; }); if (r.fail) imgFails.push(`${x.name}: ${r.fail} kép (${r.err})`); }
       if (target) setFolder(x.slug, target);
       folderData.names[x.slug] = { name: x.name, at: Date.now() };
     }
     saveFolders(); if (target) openFolderChain(target);
-    const msg = `✅ Feltöltve: ${list.length} sziget, ${list.reduce((a, x) => a + x.pairs, 0)} mondat` + (target ? ` · mappa: ${folderPath(target)}` : '') + '.';
+    const msg = `✅ Feltöltve: ${list.length} sziget, ${list.reduce((a, x) => a + x.pairs, 0)} mondat` + (target ? ` · mappa: ${folderPath(target)}` : '') + '.' + (imgFails.length ? ' ⚠️ Képhiba: ' + imgFails.slice(0, 3).join('; ') : '');
     $('bulkPreview').textContent = msg; bulkData = null; $('bulkDir').value = ''; $('bulkZip').value = '';
     await listLibrary(); $('libStatus').textContent = msg;
   } catch (e) { $('libStatus').textContent = 'Feltöltési hiba: ' + e.message + ' – a már feltöltött szigetek megmaradtak; ha újraindítod, a többi is felkerül.'; btn.disabled = false; }
@@ -6256,6 +6275,99 @@ function plLessonPalHtml(lessons) {
 })();
 
 (() => { const t = $('mixTest'); if (!t) return; try { t.checked = localStorage.getItem('nyelvisziget-mixtest') !== '0'; } catch { t.checked = true; } t.onchange = () => { try { localStorage.setItem('nyelvisziget-mixtest', t.checked ? '1' : '0'); } catch {} }; })();
+
+// ============================================================
+// 🖼️ KÉPEK A MONDATOKHOZ (Sayback Image Generator → IMG/01.webp …)
+// A kép száma = a mondat száma (ugyanúgy, mint a hangoknál). Tárolás: az
+// 'audio' IndexedDB-tárban 'slug|IMG|n' kulccsal, a felhőben slug/IMG/01.webp.
+// ============================================================
+var IMG_KEYS = null, imgUrl = null, imgTok = 0;
+function imgEsc(x) { return String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function imgIdx(name) { const m = String(name).match(/^(\d+)\.(webp|jpe?g|png|gif)$/i); return m ? +m[1] : null; }
+function imgHas(slug, n) { return !!(IMG_KEYS && IMG_KEYS.has(slug + '|' + n)); }
+function imgMode() { try { return localStorage.getItem('nyelvisziget-imgmode') || 'hu'; } catch { return 'hu'; } }
+idb.keys('audio').then(k => { const set = IMG_KEYS || new Set(); for (const x of k) { const p = String(x).split('|'); if (p[1] === 'IMG') set.add(p[0] + '|' + p[2]); } IMG_KEYS = set; try { if (sess && sess.items && sess.items.length && !$('study').classList.contains('hidden')) imgPrepare(sess.items[sess.pos], $('dictMode').checked); } catch {} }).catch(() => { IMG_KEYS = IMG_KEYS || new Set(); });
+async function imgShrink(blob) {
+  try {
+    if (blob.size < 180000 && /webp|jpeg/.test(blob.type || '')) return blob;
+    const bmp = await createImageBitmap(blob), max = 720, sc = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    let out = await new Promise(r => c.toBlob(r, 'image/webp', 0.8));
+    if (!out || out.type !== 'image/webp') out = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+    return out && out.size < blob.size ? out : blob;
+  } catch { return blob; }
+}
+async function imgUpload(slug, files, onTick) {
+  let ok = 0, fail = 0, err = '';
+  const jobs = [];
+  for (const file of files) {
+    const n = imgIdx(file.name); if (!n) continue;
+    jobs.push(async () => {
+      try {
+        const b = await imgShrink(file), ext = b.type === 'image/webp' ? '.webp' : b.type === 'image/png' ? '.png' : '.jpg';
+        await putAudio(slug, 'IMG', n, b);
+        if (signedIn()) { const r = await client.storage.from(BUCKET).upload(`${slug}/IMG/${pad(n)}${ext}`, b, { upsert: true, contentType: b.type || 'image/jpeg' }); if (r.error) throw r.error; }
+        ok++;
+      } catch (e) { fail++; err = err || (e && e.message ? e.message : String(e)); }
+    });
+  }
+  await pool(jobs, 4, onTick);
+  return { ok, fail, err };
+}
+function imgClear() {
+  imgTok++; const box = $('qImg'); box.classList.add('hidden'); box.classList.remove('later', 'big');
+  if (imgUrl) { try { URL.revokeObjectURL(imgUrl); } catch {} imgUrl = null; }
+}
+// it: a kártya; dict: diktálás mód (ott nincs kép – a hallás a feladat)
+function imgPrepare(it, dict) {
+  imgClear();
+  const has = !!(it && it.slug && it.n && imgHas(it.slug, it.n));
+  $('imgModeWrap').classList.toggle('hidden', !has || dict);
+  if (!has || dict) return;
+  const mode = imgMode(); $('imgMode').value = mode;
+  if (mode === 'off') return;
+  const drilling = !!(sess && sess.drill && (it.kor || (it.drill && !it.drillDone)));
+  const later = !drilling && it.dir !== 'hu-it';          // olasz → magyar: a kép csak a válasszal
+  const onlyImg = !drilling && mode === 'only' && it.dir === 'hu-it';
+  if (onlyImg) {
+    $('question').textContent = '🖼️ Mit látsz? Mondd ki olaszul!';
+    $('answer').insertAdjacentHTML('beforeend', `<div class="img-hu">🇭🇺 ${imgEsc(it.hu)}</div>`);
+  }
+  const tok = imgTok;
+  getAudioBlob(it.slug, 'IMG', it.n).then(b => {
+    if (tok !== imgTok) return;
+    if (!b) { if (onlyImg) { $('question').textContent = it.hu; } return; }
+    imgUrl = URL.createObjectURL(b); $('qImgEl').src = imgUrl;
+    const box = $('qImg'); box.classList.toggle('later', later); if (!later) box.classList.remove('hidden');
+  }).catch(() => {});
+}
+(() => {
+  $('imgMode').onchange = () => { try { localStorage.setItem('nyelvisziget-imgmode', $('imgMode').value); } catch {} try { render(); } catch {} };
+  $('show').addEventListener('click', () => { const b = $('qImg'); if (b.classList.contains('later') && imgUrl) b.classList.remove('hidden'); });
+  $('qImgEl').onclick = () => $('qImg').classList.toggle('big');
+  const fill = () => { const sel = $('imgIsl'), keep = sel.value; const all = uniqueSlugs([...librarySlugs(), ...allProgSlugs()]).sort((a, b) => niceName(a).localeCompare(niceName(b), 'hu', { numeric: true })); sel.innerHTML = all.map(sl => `<option value="${imgEsc(sl)}">${imgEsc(niceName(sl))}</option>`).join(''); if (keep) sel.value = keep; };
+  $('imgAddBox').addEventListener('toggle', () => { if ($('imgAddBox').open) fill(); });
+  $('imgUp').onclick = async () => {
+    const slug = $('imgIsl').value, raw = [...$('imgFiles').files]; if (!slug || !raw.length) { $('imgSt').textContent = 'Válaszd ki a szigetet és a képeket.'; return; }
+    $('imgUp').disabled = true;
+    try {
+      let files = [];
+      for (const f of raw) {
+        if (/\.zip$/i.test(f.name)) { const ents = await bulkFromZip(f); for (const e of ents) { const nm = e.name; if (imgIdx(nm) && !/kepek_munka|candidates|captioned|(^|\/)images\//i.test(e.path)) files.push(new File([e.blob], nm, { type: e.blob.type })); } }
+        else files.push(f);
+      }
+      if (!files.length) { $('imgSt').textContent = '⚠️ Nem találtam számozott képet (01.webp, 02.jpg …).'; return; }
+      let pairs = null; try { const rec = await idb.get('islands', slug); if (rec && rec.txt) pairs = parse(rec.txt).pairs; } catch {}
+      const r = await imgUpload(slug, files, (dn, t) => { $('imgSt').textContent = `Feltöltés: ${dn}/${t} kép…`; });
+      const extra = pairs && files.some(f => imgIdx(f.name) > pairs.length) ? ` ⚠️ Van olyan kép, amelynek a száma nagyobb, mint a mondatok száma (${pairs.length}) – biztosan ehhez a szigethez tartozik?` : '';
+      $('imgSt').textContent = `✅ ${r.ok} kép kész` + (signedIn() ? ' (felhőbe is)' : ' (csak ezen a készüléken – jelentkezz be a felhőhöz)') + (r.fail ? ` · ⚠️ ${r.fail} nem sikerült: ${r.err}` : '') + '.' + extra;
+      $('imgFiles').value = '';
+    } catch (e) { $('imgSt').textContent = '⚠️ ' + (e && e.message ? e.message : e); }
+    finally { $('imgUp').disabled = false; }
+  };
+})();
+
 // ============================================================
 // INDÍTÁS
 // ============================================================
