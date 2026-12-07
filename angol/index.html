@@ -321,6 +321,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 .sm-t small{display:block;color:#5d6b73}
 .sm-row button{margin:0;white-space:nowrap}
 .sm-row.done button{opacity:.75}
+.istat-today{display:block;color:#1d8a6e;font-weight:600}
 .use-bar{display:inline-block;height:10px;border-radius:5px;background:#1d8a6e;vertical-align:middle;margin-right:6px}
 #wuIn{width:100%;max-width:520px;text-align:center}
 #wuIn h3{margin:0 0 6px}
@@ -401,7 +402,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 <header class="hero">
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff7a59"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#6b4423" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>EN</b> English</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
- <span class="ver" title="Programverzió">EN V47</span>
+ <span class="ver" title="Programverzió">EN V48</span>
 </header>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" data-tab="terv" class="plantab" title="a napi terv"><i class="ti">🗺️</i><span class="tl">GAME PLAN</span><span class="ts" id="tbPlan">a mai terv</span></button>
@@ -1258,6 +1259,7 @@ function schedule(old, v, now, ctx = {}) {
     c.interval = iv; c.due = dueAfterDays(c.interval, now);
   }
   if (ctx.rt && ctx.rt >= 0.4 && ctx.rt <= 60) { const r = Math.round(ctx.rt * 10) / 10; c.rt = r; c.rtAvg = c.rtAvg ? Math.round((c.rtAvg * 0.7 + r * 0.3) * 10) / 10 : r; }
+  if (!c.reps && !c.firstAt) c.firstAt = now;
   c.reps = (c.reps || 0) + 1; c.last = v; c.lastReviewed = now;
   c.hist = ((c.hist || '') + v[0]).slice(-5);
   c.ease = Math.round(c.ease * 100) / 100;
@@ -1594,7 +1596,8 @@ function islandRow(slug) {
   label.innerHTML = '<strong></strong>'; label.firstChild.textContent = niceName(slug);
   const b = document.createElement('span'); b.className = 'badge' + (cached.has(slug) ? '' : ' off'); b.textContent = cached.has(slug) ? 'offline ✓' : 'csak felhő'; label.append(b);
   const st = islandStats([slug]); const info = document.createElement('span'); info.className = 'istat';
-  info.textContent = `${st.seen}/${st.total || '?'} gyakorolt · ${st.learned} rögzült · ${st.due} esedékes`; label.append(info);
+  info.textContent = `${st.seen}/${st.total || '?'} gyakorolt összesen · ${st.learned} rögzült · ${st.due} esedékes`; label.append(info);
+  if (st.tn || st.tr) { const tdy = document.createElement('span'); tdy.className = 'istat istat-today'; tdy.textContent = `📅 ma: ${st.tn} új, ${st.tr} ismétlés`; label.append(tdy); }
   const actions = document.createElement('div');
   const open = document.createElement('button');
   open.textContent = 'Megnyitás';
@@ -1659,10 +1662,14 @@ function islandRow(slug) {
 
 // Haladás összesítése szigetekre / mappára
 function islandStats(slugList) {
-  const out = { seen: 0, total: 0, due: 0, learned: 0 };
+  const out = { seen: 0, total: 0, due: 0, learned: 0, tn: 0, tr: 0 }, today = studyDay();
   for (const slug of slugList) {
     const c = countDue(slug); out.seen += c.seen; out.total += c.total; out.due += c.due;
-    for (const card of Object.values(getProg(slug).cards)) if (card.reps > 0 && card.interval >= 21) out.learned++;
+    for (const card of Object.values(getProg(slug).cards)) {
+      if (card.reps > 0 && card.interval >= 21) out.learned++;
+      if (card.firstAt && studyDay(card.firstAt) === today) out.tn++;
+      else if (card.lastReviewed && studyDay(card.lastReviewed) === today) out.tr++;
+    }
   }
   return out;
 }
@@ -1692,7 +1699,7 @@ function renderLibraryManual(host, all, folders, slugs) {
     const sub = kids(f.id), ids = [f.id, ...folderDesc(f.id, folders)];
     const list = byFolder.get(f.id) || [], allIsl = ids.flatMap(i => byFolder.get(i) || []);
     const fs = islandStats(allIsl);
-    const g = makeGroup('lib:' + f.id, '📁 ' + f.name, `(${allIsl.length} sziget${sub.length ? ' · ' + sub.length + ' almappa' : ''} · ${fs.seen}/${fs.total || '?'} gyakorolt · ${fs.learned} rögzült · ${fs.due} esedékes)`, false);
+    const g = makeGroup('lib:' + f.id, '📁 ' + f.name, `(${allIsl.length} sziget${sub.length ? ' · ' + sub.length + ' almappa' : ''} · ${fs.seen}/${fs.total || '?'} gyakorolt összesen · ${fs.learned} rögzült · ${fs.due} esedékes${fs.tn || fs.tr ? ` · 📅 ma: ${fs.tn} új, ${fs.tr} ismétlés` : ''})`, false);
     const tools = document.createElement('div'); tools.className = 'ftools';
     const addHere = document.createElement('button'); addHere.className = 'alt'; addHere.textContent = '+ Új sziget ide';
     addHere.onclick = () => { refreshUploadFolderSelect(f.id); $('uploadBox').open = true; $('uploadBox').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('libName').focus(); };
