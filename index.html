@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sayback Island – Olasz</title>
 <meta name="apple-mobile-web-app-title" content="Sayback IT">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
 <meta name="theme-color" content="#0b3d5c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -112,13 +112,13 @@ select.move{padding:8px;border:1px solid #cbd5df;border-radius:8px;max-width:100
 .newfolder input{flex:1;min-width:170px;padding:9px;border:1px solid #cbd5df;border-radius:8px}
 
 /* ===== Sayback Island – megjelenés ===== */
-:root{--ocean:#0b3d5c;--sea:#127f8c;--lagoon:#3fd0c9;--sun:#ffc857;--coral:#ff7a59;--sand:#fff7ea;--ink:#13293d;--soft:#eef4f7}
+:root{--ocean:#0B4F59;--sea:#0F6B78;--lagoon:#3fbfc0;--sun:#ffc857;--coral:#F07A4E;--sand:#FFF3EC;--ink:#12303A;--soft:#EEF3F5}
 html{background:#f5f8fa}
-body{min-height:100vh;font-family:'Nunito',system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#e9f5f7 0,#f5f8fa 260px);color:var(--ink)}
+body{min-height:100vh;font-family:'Inter',system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#e9f5f7 0,#f5f8fa 260px);color:var(--ink)}
 header.hero{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:radial-gradient(120% 140% at 85% -20%,#1b9aa5 0,transparent 55%),linear-gradient(135deg,#0b3d5c 0,#0e5470 55%,#127f8c 100%);color:#fff;padding:16px 18px 18px;padding-top:max(16px,env(safe-area-inset-top));box-shadow:0 6px 20px rgba(11,61,92,.25)}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:52px;height:52px;flex:0 0 52px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
-.bname{font:800 1.75rem/1 'Baloo 2','Nunito',sans-serif;letter-spacing:.2px}
+.bname{font:800 1.75rem/1 'Plus Jakarta Sans','Inter',sans-serif;letter-spacing:.2px}
 .bname span{color:var(--sun)}
 .blang{margin-top:3px;font-weight:700;font-size:.9rem;opacity:.92}
 .blang b{display:inline-block;background:var(--coral);color:#fff;border-radius:6px;padding:0 6px;margin-right:4px;font-size:.78rem;letter-spacing:.5px}
@@ -135,18 +135,18 @@ header.hero{position:relative;display:flex;align-items:center;justify-content:sp
 .tabs button[aria-selected="true"] .badge{background:var(--ocean);color:#fff}
 @media (max-width:600px){.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}.tabs button{min-width:0;padding:7px 4px 6px}.tabs button .ti{font-size:1.2rem}.tabs button .tl{font-size:.76rem}.bname{font-size:1.5rem}.logo{width:44px;height:44px;flex-basis:44px}.hchip{padding:5px 10px;font-size:.85rem}}
 .box{border:0;border-radius:20px;box-shadow:0 4px 18px rgba(19,41,61,.07);padding:20px}
-.box h3{font:800 1.3rem/1.2 'Baloo 2','Nunito',sans-serif;display:flex;align-items:center;gap:8px}
+.box h3{font:800 1.3rem/1.2 'Plus Jakarta Sans','Inter',sans-serif;display:flex;align-items:center;gap:8px}
 .box h3::before{content:"";width:6px;height:22px;border-radius:4px;background:linear-gradient(var(--lagoon),var(--sea))}
 button{border-radius:12px;background:linear-gradient(135deg,#127f8c,#0e5470);font-weight:700;box-shadow:0 3px 8px rgba(14,84,112,.18);transition:transform .1s,filter .1s}
 button:hover{filter:brightness(1.07)}button:active{transform:translateY(1px)}
 button.alt{background:#eef4f7;color:var(--ink);box-shadow:none;border:1px solid #d7e3ea}
 .tabs button{font-weight:800}
 .stat{border:0;border-radius:16px;background:linear-gradient(160deg,#f2fafb,#e6f3f6);padding:12px}
-.stat b{font:800 2rem/1.1 'Baloo 2','Nunito',sans-serif;color:var(--sea)}
+.stat b{font:800 2rem/1.1 'Plus Jakarta Sans','Inter',sans-serif;color:var(--sea)}
 .stats .stat:first-child b{color:var(--coral)}
 .goalbar{height:14px;background:#e3ecf1}.goalbar i{background:linear-gradient(90deg,var(--lagoon),var(--sea))}
 #study{border:2px solid #bfe6e8;box-shadow:0 10px 30px rgba(18,127,140,.15)}
-.prompt{font-family:'Nunito',sans-serif;font-weight:800}
+.prompt{font-family:'Inter',sans-serif;font-weight:800}
 #status:empty{display:none}
 #status{background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 2px 8px rgba(19,41,61,.05)}
 #resumeBar{background:linear-gradient(135deg,#fff3e6,#ffe7dc);border-color:#ffc9b3}
@@ -161,7 +161,7 @@ details.folder{border-radius:14px}
 @media (max-width:600px){.tabs{position:static}}
 @media (max-width:600px){.tabs .plantab{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;padding:9px}.tabs .plantab .ts{margin:0;font-size:.8rem}.tabs button .ts{font-size:.6rem}}
 .plan-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
-.plan-day{font:800 1.15rem 'Baloo 2','Nunito',sans-serif}
+.plan-day{font:800 1.15rem 'Plus Jakarta Sans','Inter',sans-serif}
 .plan-prog{height:12px;background:#e3ecf1;border-radius:7px;overflow:hidden;margin:8px 0 4px}.plan-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--sun));transition:width .3s}
 .ptask{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:12px 10px;border-radius:14px;background:#f6fafb;margin:8px 0;border:1px solid #e3edf1}
 .ptask.done{background:#eefaf3;border-color:#bfe6cf}.ptask.done .pt-title{text-decoration:line-through;opacity:.6}
@@ -186,7 +186,7 @@ details.folder{border-radius:14px}
 #bvRun{border:2px solid var(--lagoon);border-radius:18px;padding:14px;margin:12px 0;background:#fbfeff}
 .bv-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px}.bv-x{margin:0;padding:6px 10px;font-size:.85rem}
 .bv-chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}.bv-chips span{font-size:.78rem;padding:3px 8px;border-radius:10px;background:#e8edf1;color:#52606d}.bv-chips span.on{background:var(--coral);color:#fff;font-weight:800}.bv-chips span.ok{background:#d6f3e6;color:#1d6346}
-.bv-q{font:800 1.35rem/1.35 'Nunito',sans-serif;text-align:center;margin:12px 0}.bv-a{font:800 1.3rem/1.35 'Nunito',sans-serif;text-align:center;color:var(--sea);margin:10px 0}
+.bv-q{font:800 1.35rem/1.35 'Inter',sans-serif;text-align:center;margin:12px 0}.bv-a{font:800 1.3rem/1.35 'Inter',sans-serif;text-align:center;color:var(--sea);margin:10px 0}
 .bv-do{margin:6px 0 10px 0;padding-left:22px;line-height:1.5}.bv-lab{display:grid;gap:4px;font-weight:700;color:#4b5d6a;margin:8px 0}.bv-lab input{font-size:1rem;padding:9px;border:1px solid #cbd5df;border-radius:10px}.bv-chk{display:block;margin:10px 0;font-weight:700}
 .bv-hint{font:700 1.2rem/1.5 ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.5px;color:#7a5200;background:#fff7e0;border-radius:12px;padding:8px;margin:8px 0}
 .bv-rate button{display:inline-flex;flex-direction:column;align-items:center;min-width:120px}.bv-rate small{font-weight:500;font-size:.72rem;opacity:.9}.bv-good{background:#1d6346!important;color:#fff!important}.bv-mid{background:#b7791f!important;color:#fff!important}.bv-bad{background:#b42318!important;color:#fff!important}
@@ -197,8 +197,8 @@ details.help>summary::before{content:"❓ "}details.help[open]>summary{margin-bo
 details.help h4{margin:12px 0 4px;font-size:1rem}details.help ol,details.help ul{padding-left:22px;line-height:1.55;margin:4px 0}details.help li{margin:3px 0}details.help p{margin:6px 0;line-height:1.5}
 .help-why{background:var(--soft);border-radius:12px;padding:8px 12px}
 #srRes:empty,#srTestRes:empty{display:none}.sr-live{font-style:italic;color:#647482;text-align:center;margin:6px 0}
-.sr-score{font:800 1.4rem 'Nunito',sans-serif}.sr-ok{color:#1d6346}.sr-mid{color:#b7791f}.sr-bad{color:#b42318}
-.bz-q{font:800 1.35rem/1.4 'Nunito',sans-serif;text-align:center;margin:12px 0;color:var(--ink)}.bz-hide{filter:blur(7px);user-select:none}
+.sr-score{font:800 1.4rem 'Inter',sans-serif}.sr-ok{color:#1d6346}.sr-mid{color:#b7791f}.sr-bad{color:#b42318}
+.bz-q{font:800 1.35rem/1.4 'Inter',sans-serif;text-align:center;margin:12px 0;color:var(--ink)}.bz-hide{filter:blur(7px);user-select:none}
 .bz-model{background:var(--soft);border-radius:14px;padding:8px 12px;margin:10px 0}.bz-fix{display:flex;gap:10px;align-items:flex-start;border-top:1px solid #e3ecf1;padding:8px 0}.bz-fix input{margin-top:5px}
 #bzPaste{width:100%;box-sizing:border-box;min-height:110px;padding:9px;border:1px solid #cbd5df;border-radius:10px;font-size:.95rem}
 #study.drilling > :not(#drillBox):not(.studyhead){display:none!important}
@@ -370,6 +370,29 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
 #smSheet .sm-isl{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;border-top:1px solid #E1EAED;background:#fff;color:#12303A;padding:11px 14px 11px 28px;margin:0;border-radius:0;box-shadow:none;font-weight:500}
 #smSheet .sm-isl.sel{background:#FFF3EC;font-weight:700}
 #smSheet .sm-isl small{color:#5B6B73;white-space:nowrap}
+/* V74 – letisztult megjelenés */
+html{background:#F3F7F8}
+body{background:#F3F7F8!important;color:#12303A}
+h1,h2,h3,h4,.bname,.tabs .tl,.bv-q,.bv-a,.vm-center{font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif}
+header.hero{background:linear-gradient(135deg,#0B4F59 0,#0F6B78 100%)!important;box-shadow:0 6px 20px rgba(15,107,120,.18)!important}
+main .box{border-radius:20px!important;border:1px solid #E1EAED!important;box-shadow:0 1px 2px rgba(18,48,58,.04)!important}
+main .box h3{font-size:1.15rem}
+main .box.helpbox{border:0!important;box-shadow:none!important;background:transparent!important;padding:2px 0!important}
+.pl-card{border-radius:18px!important}
+button,.btn{border-radius:12px}
+input,select,textarea{border-radius:10px}
+.help-in p{margin:6px 0}.help-in ol{margin:6px 0 4px;padding-left:20px}.help-in li{margin:4px 0}
+.help-in .hb{display:block;font-weight:800;color:#0B4F59;margin-top:10px}
+#obOv{position:fixed;inset:0;z-index:10000;background:rgba(18,48,58,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#obOv.hidden{display:none}
+#obCard{background:#fff;border-radius:24px;max-width:440px;width:100%;padding:26px 22px 20px;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#obCard h2{margin:6px 0 10px;font-size:1.45rem;line-height:1.25}
+#obCard p,#obCard li{font-size:1rem;line-height:1.5}
+#obCard ol,#obCard ul{padding-left:20px;margin:8px 0}
+.ob-dots{display:flex;gap:6px;justify-content:center;margin:16px 0 12px}.ob-dots i{width:8px;height:8px;border-radius:50%;background:#D6E2E6}.ob-dots i.on{background:#0F6B78;width:22px;border-radius:99px}
+.ob-nav{display:flex;gap:10px}.ob-nav button{flex:1;margin:0;min-height:48px}
+.ob-ico{width:56px;height:56px;border-radius:16px;background:#DDEFF2;display:flex;align-items:center;justify-content:center;color:#0F6B78}
+#aiSayBv,#aiToBv,#wrToBv,#drWeak,#bzFixAdd{display:none!important}
 .use-bar{display:inline-block;height:10px;border-radius:5px;background:#1d8a6e;vertical-align:middle;margin-right:6px}
 #wuIn{width:100%;max-width:520px;text-align:center}
 #wuIn h3{margin:0 0 6px}
@@ -451,7 +474,7 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff7a59"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#6b4423" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>IT</b> Italiano</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
  <button type="button" id="gearBtn" aria-label="SISTEMA – beállítások"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
- <span class="ver" title="Programverzió">V73</span>
+ <span class="ver" title="Programverzió">V74</span>
 </header>
 <nav class="tabs v71" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" class="main plantab" data-tab="terv" title="terv"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span class="tl">IL PIANO</span><span class="ts">terv</span><span id="tbPlan" hidden></span></button>
@@ -510,10 +533,7 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
 <h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🏛️ <b>Memóriapalota</b> (PALAZZO csempe): a mondatokat egy ismert útvonal állomásaira teszed élénk jelenetekkel, aztán fejben végigsétálsz – előre és visszafelé. A mai lecke egy gombbal oda kerül.</li><li>⚡ <b>Mini-nap</b> (a terv tetején): ha csak 2 perced van – 3 palota-állomás vagy 5 ismétlés, és a lánc nem szakad meg.</li><li>📦 <b>Heti előkészítés</b> (vasárnapra ideális): a következő napok leckéi előre a palotákba, jelenetekkel.</li><li>🧯 <b>Adósságfék</b> (⚙️): ha sok ismétlés gyűlt fel, kevesebb új mondat jön, amíg le nem dolgozod; a 🎯 Focus egyszerre csak a 20 legfontosabbat mutatja.</li><li>📼 <b>Bevéső hanganyag</b> (Mai lecke kártya): a mai lecke mondataiból lépcsőzetes hanganyag, a hosszú mondatok a végükről felépítve, a végén teszt-körrel. A szünetben mindig mondd ki előre!</li><li>🖼️ <b>Képek a mondatokhoz</b> (Sayback Image Generator): a kártya fölött a kép. Választható: „kép + magyar → olaszul” vagy „csak kép → olaszul” (a magyar a válasznál jelenik meg). Koppintásra nagyobb.</li><li>🗺️ <b>Szókincstérkép</b> (🏝️ ISOLE fül és a Mai lecke kártya): a sziget szavait fejből rendezed ágakba; a program súg és ellenőriz. 📊 A ⚙️ SISTEMA fülön látod, melyik funkciót mennyit használod.</li><li>🚀 <b>Okos tanulás (V73)</b>: a bevésésben az írás 1×/3×/5× helyesen, szétszórva; „🖼️ Kép is” kapcsoló; körkérdezésben ha egy mondat kétszer egymás után sem megy, újra végigveszed az 1–5. lépésen (3 kör után átugorhatod – a következő szigetnél visszajön); a nap végén záró körkérdezés, a sziget utolsó részénél nagy záró kör az egész szigetre. Kész csak akkor, ha minden ment.</li><li>🚀 <b>Okos tanulás</b> (🗺️ terv teteje): válassz szigetet, és haladj fentről lefelé – ráhangolódás → bevésés → bevéső hanganyag → hallgatás → esedékes ismétlések → másnap szókincstérkép.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
 </section>
 
-<section data-tab="terv" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> A mai teendőid a beállított szinted, célod és időkereted alapján – abban a sorrendben, ahogy a memória a legjobban rögzít. <b>Miért?</b> Nem kell gondolkodnod, mit csinálj: csak haladj fentről lefelé.</p>
-<h4>Első alkalommal</h4><ol><li>Lent, a „Tananyag és beállítások” résznél add meg a jelenlegi szintedet, a célodat, hány napot tanulsz egy héten, és mennyi időd van reggel, napközben, délután és este.</li><li>Nézd meg a tananyag-listát: ebből látod, melyik szigetet kell legközelebb feltölteni.</li></ol>
-<h4>Minden nap</h4><ol><li>🌅 <b>Reggel:</b> hallgatás – a tegnap tanult mondatok hanganyaga (autóban is). A szünetben előbb mondd ki, csak utána halld.</li><li>☕ <b>Napközben:</b> pár perces adagokban szókártyák és a nehéz mondatok.</li><li>🕒 <b>Délután:</b> új mondatok a következő szigetből, utána 📌 Bevésés (új mondatok + körkérdezés).</li><li>🌙 <b>Este:</b> az esedékes ismétlések, a 📌 esti ismétlés lefekvés előtt, és egy rövid beszédfeladat (szerepjáték a Claude-dal, monológ, saját mondatok).</li><li>🌙 <b>A nap végén:</b> 1 perc – elkészül a holnap reggeli hanganyag.</li></ol>
-<h4>Ha kevés az időd</h4><p>Ebben a sorrendben hagyd el a feladatokat: először az olvasást, aztán az új mondatokat. <b>Az esedékes ismétléseket és a Bevésés ismétléseit ne hagyd ki</b> – ezek nélkül a korábbi munka elvész.</p><p>A legtöbb feladat magától kipipálódik; amit máshol csináltál, kézzel is kipipálhatod.</p></details></section>
+<section data-tab="terv" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>A napi tanulásod egy helyen: a hanganyagod lejátszója, a 🚀 Okos tanulás öt lépése, a mai lecke, a napi cél és az, hogy mikorra éred el a szinted.</p><span class="hb">Miért jó?</span><p>Nem kell azon gondolkodnod, mit csinálj: a lépések sorrendje a leghatékonyabb – fejből előhívás, térközös ismétlés, összekevert kérdezés, hallgatás alvás előtt és után.</p><span class="hb">Hogyan használd?</span><ol><li>A sziget nevére koppintva válaszd ki, mit tanulsz – alapból a mai lecke szigete van kiválasztva.</li><li>Haladj fentről lefelé, mindig a kiemelt lépéssel. A pipák maguktól kerülnek ki.</li><li>A bevésés akkor kész, ha a záró körkérdezésben minden mondat ment. Ami kétszer egymás után sem megy, azt újra végigveszed; 3 kör után átugorhatod.</li><li>Kevés időd van? „Csak 2 percem van – mini-nap”: így sem szakad meg a sorozatod.</li><li>A „Hol tartok?” résznél állítod be, melyik szigetnél tartasz és milyen sorrendben haladsz.</li></ol></div></details></section>
 <section data-tab="terv" class="box" id="planBox"><h3>A mai terv</h3>
  <div class="plan-head"><div class="plan-day" id="planDay"></div><div class="muted" id="planSum"></div></div>
  <div class="plan-prog"><i id="planBar"></i></div>
@@ -590,9 +610,7 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
  </details>
 </section>
 
-<section data-tab="ma" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> A napi számaid (sorozat, ismétlések, új mondatok), a naptár, a következő 7 nap előrejelzése, és lent az összes sziget <b>mai esedékes ismétlése egy helyen</b>. <b>Miért?</b> Az esedékes ismétlés a nap legfontosabb feladata: ekkor vagy a felejtés határán, ilyenkor rögzít a legtöbbet.</p>
-<h4>Ajánlott sorrend</h4><ol><li>Este nyomd meg: <b>„Minden esedékes egyben”</b> – az összes szigetből egyetlen körben.</li><li>Minden mondatnál <b>előbb hangosan mondd ki</b> a választ, csak utána fedd fel.</li><li>Értékelj őszintén: <b>Nem ment</b> (holnap újra jön), <b>Nehéz</b>, <b>Jól ment</b>, <b>Könnyű</b> (sokáig nem jön). Ha gondolkodni kellett, az „Nehéz”.</li><li>Nézd meg az előrejelzést: ha a következő napokra nagyon sok ismétlés jön, a ⚙️ fülön csökkentsd a napi új mondatok számát.</li></ol>
-<p>A napi célt a „Naptár, előrejelzés, napi cél” résznél állíthatod. A legsötétebb négyzet a naptárban: megvolt a napi cél.</p></details></section>
+<section data-tab="ma" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>Az esedékes ismétlések minden szigetből, és a statisztikád (sorozat, napi cél, naptár).</p><span class="hb">Miért jó?</span><p>A mondatok pont akkor jönnek vissza, amikor már kezdenéd elfelejteni őket – így maradnak meg hosszú távon, kevés munkával.</p><span class="hb">Hogyan használd?</span><ol><li>Indítsd a napi ismétlést. Előbb mondd ki fejből, hangosan olaszul, csak utána fedd fel.</li><li>Értékelj őszintén: Nem ment / Nehéz / Jól ment / Könnyű – ez dönti el, mikor jön vissza a mondat.</li><li>Ha sok ismétlés gyűlt össze, az adósságfék magától kevesebb új mondatot ad, amíg le nem dolgozod.</li></ol></div></details></section>
 <section data-tab="ma" class="box"><h3>Statisztika</h3>
  <div class="stats">
   <div class="stat"><b id="stStreak">0</b>napos sorozat</div>
@@ -614,15 +632,16 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
  </details>
 </section>
 
-<section data-tab="beallitas" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> Bejelentkezés és felhőmentés, a gyakorlás beállításai, a beszédfelismerés próbája és a mentés. <b>Miért?</b> Itt dől el, hogyan kérdez az app – ezeket egyszer kell jól beállítani.</p>
-<h4>Ajánlott beállítások</h4><ul><li><b>Mód:</b> „Esedékes ismétlés + új mondatok” a napi munkához; „Tanulás” csak egy sziget első átnézéséhez.</li><li><b>Okos ismétlés:</b> az app figyeli, milyen gyorsan jut eszedbe a mondat (a „Felfedem” gomb megnyomásáig), és a mondat hosszát is: ami gyorsan megy, kicsit később jön vissza, ami lassan, kicsit hamarabb; a hosszú mondatok lassabban távolodnak. A „Nehéz” csak óvatosabb ütemezést jelent, a „Nem ment” felejtés – utána nem a nulláról, hanem a korábbi köz negyedéről indul újra. Ha egy mondat sokszor nem megy (makacs mondat), magától átkerül a 📌 Bevésésbe, és a 🎯 Focusban 🔁 jellel látod.</li><li><b>„Bevéséses tanulás”:</b> mint az előző, de minden <b>új</b> mondatot 3 rövid lépésben vésel be (hallás + árnyékolás → kezdőbetűkkel → fejből, ha kéred: leírás), a végén még egyszer <b>kimondod vagy leírod</b>, az app összeveti, és csak utána értékelsz, 3 új mondatonként rövid körkérdezés jön, a végén pedig záró kör a mai összes új mondatból. Ami a körben nem megy, egy gombbal a 📌 Bevésésbe teheted. Lassabb, de sokkal több marad meg – akkor használd, ha az új mondatok nem ragadnak meg.</li><li><b>Irány:</b> magyar → idegen (ez fejleszti a beszédet). Hetente egyszer a fordított irány a megértéshez.</li><li><b>Új mondat naponta:</b> amennyit a 🗺️ terv javasol. Ha túl sok az ismétlés, csökkentsd.</li><li><b>Idegen hang sebessége:</b> eleinte 80–90%, később 100%.</li><li><b>Gépelős mód / diktálás:</b> hetente 1–2× a helyesíráshoz és a hallásértéshez.</li></ul>
-<h4>Biztonság</h4><ul><li>Jelentkezz be, hogy a haladás a felhőbe is mentődjön.</li><li>Havonta egyszer: „Haladás exportálása” (tartalék JSON-fájl).</li></ul></details></section>
+<section data-tab="beallitas" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>Bejelentkezés és felhőmentés, napi emlékeztető, a tanulás beállításai (napi új mondat, adósságfék, hallgatás pontértéke), mentés és a bemutató.</p><span class="hb">Miért jó?</span><p>Itt dől el, hogyan kérdez az app – ezeket elég egyszer jól beállítani.</p><span class="hb">Hogyan használd?</span><ol><li>Jelentkezz be, hogy a haladásod a felhőben is megmaradjon.</li><li>Kapcsold be a napi emlékeztetőt, ha szeretnéd, hogy a telefon szóljon.</li><li>Állítsd be a napi új mondatok számát – kb. 10 jó kezdés.</li><li>A „Bemutató újra” gombbal bármikor megnézheted az első indításkor látott rövid bevezetőt.</li></ol></div></details></section>
 <section data-tab="beallitas" class="box hidden" id="mpExpBox"><h3>🏛️ Memóriapalota-jeleneteid mentése</h3>
  <p class="muted">A memóriapalota kikerült az appból. A jeleneteid még megvannak ezen a készüléken – ha meg szeretnéd őrizni őket, töltsd le egy szövegfájlba.</p>
  <div class="center"><button type="button" id="mpExp">⬇️ Jelenetek letöltése (txt)</button></div></section>
 <section data-tab="beallitas" class="box" id="useBox"><h3>📊 Mit használok? (az elmúlt 30 nap)</h3>
  <p class="muted">A program számolja, melyik funkciót hány napon használtad. Ebből derül ki, mi segít neked igazán – a végén ez alapján lesz letisztult az app.</p>
  <div id="useList"></div></section>
+<section data-tab="beallitas" class="box" id="obBox"><h3>👋 Bemutató</h3>
+ <p class="muted">Az első indításkor látott rövid bevezető: mi ez az app, mi a napi menet, és hol mit találsz.</p>
+ <div class="center"><button type="button" id="obAgain">▶ Bemutató újra</button></div></section>
 <section data-tab="beallitas" class="box"><h3>Felhőszinkronizálás</h3>
  <p class="muted">Jelentkezz be ugyanazzal az e-mail-címmel a számítógépen és az iPhone-on.</p>
  <div class="authrow"><input id="email" type="email" autocomplete="email" placeholder="E-mail-cím"><input id="password" type="password" autocomplete="current-password" placeholder="Jelszó"></div>
@@ -642,10 +661,7 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
  <p id="dailyStatus" class="muted"></p><div id="dailyList"></div>
 </section>
 
-<section data-tab="hallgatas" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> A kiválasztott mondatokból egyetlen folyamatos MP3 készül: magyar mondat → szünet → idegen nyelvű mondat. Lezárt képernyővel, autóban, kertben is szól. <b>Miért?</b> A holt időt tanulássá alakítja, és a szünetben kimondott válasz valódi előhívás – ettől marad meg.</p>
-<h4>Ajánlott használat</h4><ol><li><b>Este:</b> „A ma tanult új mondatok” → irány magyar → idegen → sorrend: <b>lépcsőzetes (Pimsleur), 3 visszatérés</b> → Hanganyag elkészítése.</li><li><b>Másnap reggel</b> hallgasd meg (a 🗺️ terv is ezt kéri).</li><li>A szünetben <b>mindig mondd ki hangosan</b> a választ, mielőtt megszólal. Ha csak hallgatod, sokkal kevesebbet ér.</li><li>Hosszú mondatoknál kapcsold be a „felépítés a végükről” beállítást.</li></ol>
-<h4>🗣️ Lépcsős árnyékolás – egy egész szigetre</h4><ol><li>„Miből?” → <b>Több sziget / mappa – én választom ki</b> → pipáld ki a szigetet (vagy „A megnyitott sziget”).</li><li>„Sorrend és visszatérés” → <b>🗣️ lépcsős árnyékolás</b> → Hanganyag elkészítése.</li><li>Minden mondat: magyarul → olaszul, utána szünet: <b>mondd utána</b> → bip → lassítva: <b>mondd vele együtt</b> → eredeti tempóban: <b>mondd vele együtt</b>.</li><li>Darabolás alapból nincs; ha kéred, csak a mondat természetes szüneteinél (pl. vesszőnél) vág.</li><li>Először akár suttogva vagy csak dünnyögve kövesd a dallamot – a cél nem a tökéletesség, hanem hogy ne állj meg.</li></ol>
-<h4>Haladóknak</h4><ul><li>Hallásértéshez: irány <b>idegen → magyar</b>, gyorsabb idegen hanggal.</li><li>Egy egész sziget átismétléséhez: pipáld ki a szigetet, és keverd a mondatokat.</li><li>Az utolsó 3 hanganyag a készüléken marad, MP3-ként le is töltheted.</li></ul></details></section>
+<section data-tab="hallgatas" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>Hanganyag a mondataidból: magyar → szünet → olasz, lépcsőzetes visszatéréssel, a magyar és a olasz hang a fülekben mozogva, a végén teszt-körrel.</p><span class="hb">Miért jó?</span><p>Séta, autózás, házimunka közben is ismételsz – és mivel a szünetben előre kimondod a mondatot, ez is felidézés, nem csak hallgatás.</p><span class="hb">Hogyan használd?</span><ol><li>Válaszd ki, miből készüljön: a ma tanult új mondatok, a mai lecke, egy sziget…</li><li>„Hanganyag elkészítése” – a kész hanganyag a készüléken marad, és a főképernyőn (IL PIANO) is lejátszhatod.</li><li>Hallgasd meg este és másnap reggel. A szünetben mindig mondd előre!</li><li>A meghallgatott percek beszámítanak a napi célba.</li></ol></div></details></section>
 <section data-tab="hallgatas" class="box" id="mixBox"><h3>🎧 Hallgatható összeállítás</h3>
  <p class="muted">A kiválasztott mondatok hangfájljaiból egyetlen folyamatos MP3 készül: magyar mondat → szünet (ilyenkor mondd ki olaszul) → olasz mondat, beállítható ismétléssel. Lezárt képernyővel is szól, és le is töltheted.</p>
  <div class="row">
@@ -753,9 +769,7 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
  <li>Ha egy mondat kétszer is kiesik, készíts hozzá új emlékeztetőt: vedd ki (✕), jelöld ki újra, és véstesd be elölről.</li></ul>
 </details></section>
 <section data-tab="beves" class="box"><h3>Bevésendő és folyamatban lévő mondatok</h3><div id="bvList"></div></section>
-<section data-tab="scrivi" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> Csak írás: a kiválasztott mondatokat olaszul leírod, az app szavanként ellenőrzi, és addig írod újra, amíg hibátlan nem lesz. <b>Miért?</b> Az írás lassabb, mint a felismerés – ezért előjön minden bizonytalanság (végződés, névelő, elöljárószó, dupla mássalhangzó, ékezet), és a mondat sokkal pontosabban rögzül.</p>
-<h4>Így használd</h4><ol><li><b>Miből?</b> – ma esedékes ismétlések, ma / tegnap tanult új mondatok, nehéz mondatok, a 📌 Bevésés mondatai, a korábban írásban elrontottak, vagy szigetek / mappák pipálva.</li><li><b>Miből írod le?</b> – 🇭🇺 magyarból (fordítás) · 🎧 csak hallás után (diktálás, magyar nélkül) · 🎧 + 🇭🇺 hallás után a jelentéssel · 🧩 hiányos mondat (csak a hiányzó 1–3 szót írod be) · 🔀 vegyesen.</li><li>Hiba után a helyes megoldás <b>a beállított ideig</b> látszik (5–30 mp, vagy amíg az „Újra írom” gombra nem koppintasz), aztán újra leírod. A hibás mondatok a kör végén még egyszer visszajönnek.</li><li>💡 Segítség: először a kezdőbetűk, másodszorra a mondat eleje. 🔊 bármikor meghallgatható.</li><li>A kör végén az elrontott mondatokat egy gombbal a 📌 Bevésésbe teheted. Az app megjegyzi őket („Írásban korábban elrontott mondataim”).</li></ol>
-<h4>Az ismétlési rend</h4><p>Alapból az írás <b>nem változtat</b> az ismétlési időpontokon. Ha bekapcsolod az „Az esedékes mondatoknál számítson ismétlésnek” kapcsolót, akkor a ma esedékes mondatoknál az <b>első</b> próbálkozás számít: hibátlan (vagy csak ékezet tér el) = „Jól ment”, kis hiba (70% felett) vagy segítséggel = „Nehéz”, hibás = „Nem ment”. A nem esedékes mondatokat ilyenkor sem érinti.</p></details></section>
+<section data-tab="scrivi" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>Írásgyakorlás a tanult mondataidból, és lent a 💬 „Hogyan mondjam?” Claude-segéd.</p><span class="hb">Miért jó?</span><p>Az írás lassabb és pontosabb felidézés: a névelők, végződések és ékezetek is rögzülnek.</p><span class="hb">Hogyan használd?</span><ol><li>Válaszd ki, miből gyakorolsz és milyen módon, majd írd le fejből.</li><li>Hiba után megmutatja a helyeset, és újra leírod. Kapcsolóval az esedékes mondatoknál ismétlésnek is számíthat.</li><li>„Hogyan mondjam?”: írd le magyarul, amit mondani szeretnél → kérés másolása → a Claude 4 természetes olasz változatot ad, meghallgathatod őket.</li></ol></div></details></section>
 <section data-tab="scrivi" class="box" id="wrBox"><h3>✍️ Írásgyakorlás</h3>
  <p class="cc-legend-line"><label class="cc-tgl"><input type="checkbox" class="ccTgl"> 🎨 Színkódolás</label><span class="cc-legend"><span class="cc-V">ige</span><span class="cc-N">főnév</span><span class="cc-A">névelő</span><span class="cc-P">elöljáró</span><span class="cc-R">névmás</span></span></p>
  <div id="wrSetup">
@@ -848,8 +862,8 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
  <p class="muted" id="aiStoryStatus"></p>
  <div id="aiStoryOut" class="ai-out"></div>
 </section>
-<section data-tab="beszelj" class="box ai-box" id="aiSayBox"><h3>💬 Hogyan mondjam?</h3>
- <p class="muted">Ha valamit nem tudsz természetesen olaszul mondani: írd le magyarul → „Kérés másolása” → a Claude 4 változatot ad, mindegyikhez magyarázattal → másold vissza → válaszd ki, ami illik hozzád, és tedd a 📌 Bevésésbe.</p>
+<section data-tab="scrivi" class="box ai-box" id="aiSayBox"><h3>💬 Hogyan mondjam?</h3>
+ <p class="muted">Ha valamit nem tudsz természetesen olaszul mondani: írd le magyarul → „Kérés másolása” → illeszd be egy új Claude-beszélgetésbe → a választ másold vissza ide → „Feldolgozás”. 4 változatot kapsz, mindegyikhez magyarázattal, és meg is hallgathatod őket.</p>
  <textarea id="aiSayHu" placeholder="pl. Ez nem fekete vagy fehér, mindig van valami a kettő között."></textarea>
  <div class="center"><button type="button" id="aiSayCopy">📋 Kérés másolása</button></div>
  <textarea id="aiSayIn" placeholder="Ide másold vissza a Claude válaszát…"></textarea>
@@ -952,12 +966,7 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
  </details>
 </section>
 
-<section data-tab="konyvtar" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> Az összes szigeted a felhőben, mappákba rendezve. Az egyszer megnyitott sziget a készüléken marad, internet nélkül is működik. <b>Miért?</b> Telefonon és gépen ugyanaz a tananyag és ugyanaz a haladás.</p>
-<h4>Új sziget</h4><ol><li>A Claude-tól kapott TXT-ből a Python-program elkészíti a hangfájlokat.</li><li>„Új sziget feltöltése”: név, <b>mappa</b> (a 🗺️ terv mutatja, melyik a következő és melyik mappába való), TXT, magyar és idegen nyelvű hangfájlok.</li></ol>
-<h4>Szigetcsoport egyszerre</h4><ol><li>A gépen az <b>ssa_szigetcsoport.py</b> egy csoportfájlból (pl. 8 bekezdés) 8 sziget-mappát készít az <b>output</b> mappába.</li><li>Itt: „Szigetcsoport feltöltése egyszerre” → válaszd ki a csoport mappáját (telefonon: a ZIP-et) → „Szigetcsoport feltöltése”. A szigetek nevet és mappát is kapnak, a tananyag-tervben a csoportjukhoz számítanak.</li><li>Egyenként továbbra is feltölthetsz az „Új sziget feltöltése” résznél.</li></ol>
-<h4>Rendezés – két nézet</h4><ol><li><b>📊 Szint és haladás szerint (automatikus):</b> az app magától sorolja be a szigeteket: <b>szint</b> (A1…C2) → <b>haladás</b> (🟡 elkezdett · 🔁 végigvett, ismétlés alatt · ⬜ még nem gyakorolt · ✅ rögzült = a mondatok legalább 80%-a már 3 hétnél ritkábban jön) → <b>témacsoport</b>. Ahogy tanulsz, a sziget magától átkerül a következő csoportba – nem kell kézzel rendezni.</li><li><b>📁 Saját mappáim:</b> a magad által készített mappák, akárhány szint mélyen (<b>+ Almappa</b>). A mappák is áthelyezhetők másik mappába („↪ Mappa áthelyezése…”), a szigetek a sorukban lévő választóval. Mappa törlésekor semmi nem vész el: a tartalma egy szinttel feljebb kerül.</li><li>A haladás és a hangok nem függnek a mappáktól – a besorolás bármikor szabadon változtatható.</li></ol>
-<h4>🔁 Már gyakorolt sziget újra</h4><ol><li>A már gyakorolt szigeteknél a <b>„🔁 Gyakorlás”</b> gombbal bármikor újra végigveheted a mondatokat, értékeléssel.</li><li>Ez <b>nem módosítja az ismétlési rendet</b>: a következő ismétlések időpontja ugyanaz marad, és a napi célba sem számít bele.</li><li>A kör végén a „nem ment” mondatokat egy gombbal a 📌 Bevésésbe teheted.</li><li>Ha a „Megnyitás” gombra egy olyan szigetnél kattintasz, amelyben most nincs esedékes ismétlés és új mondat, az app magától ismétlő gyakorlásként nyitja meg.</li></ol>
-<h4>Gyakorlás</h4><ol><li>Koppints egy szigetre: a ⚙️ fülön beállított móddal indul (ajánlott: „Esedékes ismétlés + új mondatok”).</li><li>Utazás előtt: <b>„Összes letöltése offline használatra”</b>.</li></ol></details></section>
+<section data-tab="konyvtar" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>Az összes szigeted mappákba rendezve – a felhőben és a készüléken.</p><span class="hb">Miért jó?</span><p>Telefonon és gépen ugyanaz a tananyag és ugyanaz a haladás; az egyszer megnyitott sziget internet nélkül is működik.</p><span class="hb">Hogyan használd?</span><ol><li>Új sziget: a txt és a magyar + idegen nyelvű hangfájlok (és ha van, a képek) feltöltése. Egy egész szigetcsoport is feltölthető egyszerre.</li><li>„🔁 Gyakorlás” egy szigeten: ismétlő gyakorlás, amely nem módosítja az ismétlési rendet.</li><li>A sorokban látod: hány mondatot gyakoroltál összesen, mennyi rögzült, mennyi esedékes – és mit tanultál belőle ma.</li><li>Képek a mondatokhoz: a Sayback Image Generator készíti, a „Képek hozzáadása egy már fent lévő szigethez” résznél töltöd fel.</li></ol></div></details></section>
 <section data-tab="konyvtar" class="box" id="vmBox"><h3>🗺️ Szókincstérkép</h3>
  <p class="muted">Egy sziget szavai egy térképen, a téma körül ágakba rendezve. <b>Te építed fel fejből</b> – ettől marad meg –, a program csak súg és ellenőriz. Ha a sziget részekre van bontva (pl. 06B · 1., 2., 3., 4.), a mappa szigetei lesznek az ágak.</p>
  <div class="row"><label>Sziget<br><select id="vmIsl"></select></label></div>
@@ -2270,8 +2279,7 @@ function rate(v) {
   if (requeue) sess.items.splice(Math.min(sess.items.length, sess.pos + 1 + requeue), 0, { ...it });
   let msg = v === 'again' ? ((old && old.interval >= 1) ? `Nem ment: néhány mondat múlva újra előjön (utána ${card.relearnTo > 1 ? card.relearnTo + ' nap múlva' : 'holnap'} tér vissza).` : 'Nem ment: néhány mondat múlva újra előjön.') : v === 'hard' && card.interval < 1 ? 'Nehéz: hamarosan újra előjön.' : 'Következő ismétlés: ' + describeDue(card, now) + (speed === 'fast' ? ' (gyorsan ment – kicsit később jön újra)' : speed === 'slow' ? ' (lassan jött elő – kicsit hamarabb jön újra)' : '') + '.';
   if (!wasLeech && isLeech(card)) {
-    let added = 0; try { added = bvAdd([{ slug: it.slug, n: it.n, hu: it.hu, it: it.it }]).added; } catch {}
-    msg = `🔁 Ez a mondat már ${Math.max(card.againN || 0, card.lapses || 0)}× nem ment – ` + (added ? 'átkerült a 📌 Bevésésbe célzott gyakorlásra (a szigetben is megmarad), és kiemelve látod a 🎯 Focusban.' : 'kiemelve látod a 🎯 Focusban; a 📌 Bevésésben már ott van.');
+    msg = `🔁 Ez a mondat már ${Math.max(card.againN || 0, card.lapses || 0)}× nem ment – sűrűbben hozom vissza. Tipp: tanuld újra a 🚀 Okos tanulásban, ott a körkérdezés addig kérdezi, amíg nem megy.`;
   }
   advance();
   if (sess && !$('study').classList.contains('hidden')) $('status').textContent = msg;
@@ -6860,6 +6868,26 @@ function smPickOpen() {
   $('smPickQ').oninput = () => { const q = $('smPickQ').value.trim().toLowerCase(); $('smSheet').querySelectorAll('details').forEach(dd => { let any = false; dd.querySelectorAll('[data-sl]').forEach(b => { const hit = !q || b.dataset.nm.includes(q) || dd.querySelector('summary').textContent.toLowerCase().includes(q); b.style.display = hit ? '' : 'none'; any = any || hit; }); dd.style.display = any ? '' : 'none'; if (q && any) dd.open = true; }); };
 }
 (() => { if ($('smIslBtn')) $('smIslBtn').onclick = smPickOpen; })();
+
+
+// V74: első indítási bemutató
+var OB_KEY = 'nyelvisziget-onboard', OB_SLIDES = ["<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\"/><path d=\"M12 16V7\"/><path d=\"M12 7c-3 0-5 1-6 3 2 0 4 0 6-1\"/><path d=\"M12 7c3 0 5 1 6 3-2 0-4 0-6-1\"/></svg></div><h2>Üdv a Sayback Islandben!</h2><p>Itt <b>kifejezéseket</b> tanulsz <b>nyelvi szigeteken</b> – valós helyzeteken keresztül: boltban, étteremben, telefonon, beszélgetésben.</p><p>A módszer lényege: <b>fejből előhívod és hangosan kimondod</b> a mondatot – nem csak olvasod. Ez rögzít a legjobban.</p>", "<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/></svg></div><h2>A napi menet: 🚀 Okos tanulás</h2><ol><li><b>Ráhangolódás</b> – 2 perc, a tegnapi mondatok.</li><li><b>Bevésés lépésenként</b> – hallás, kezdőbetűk, fejből, írás, értékelés; közben körkérdezés.</li><li><b>Bevéső hanganyag</b> a mai mondatokból.</li><li><b>Hallgatás</b> este és reggel.</li><li><b>Esedékes ismétlések</b> minden szigetből.</li></ol><p class=\"muted\">Csak haladj fentről lefelé – a kiemelt lépés mindig a következő.</p>", "<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M3 15h18\"/><path d=\"M8 18h.01M12 18h.01M16 18h.01\"/></svg></div><h2>Hol mit találsz?</h2><ul><li><b>IL PIANO</b> – terv: a napi tanulás és a lejátszó</li><li><b>RIPASSO</b> – ismétlés és statisztika</li><li><b>ASCOLTA</b> – hanganyag készítése</li><li><b>ISOLE</b> – a szigeteid</li><li><b>SCRIVI</b> – írásgyakorlás</li><li><b>⚙️ SISTEMA</b> – beállítások</li></ul><p>Minden fül tetején ott a <b>? Súgó</b>: mi ez, miért jó, hogyan használd.</p>"];
+function obShow(i) {
+  let ov = $('obOv'); if (!ov) { ov = document.createElement('div'); ov.id = 'obOv'; ov.className = 'hidden'; ov.innerHTML = '<div id="obCard" role="dialog" aria-modal="true" aria-label="Bemutató"></div>'; document.body.appendChild(ov); }
+  i = Math.max(0, Math.min(OB_SLIDES.length - 1, i || 0)); const last = i === OB_SLIDES.length - 1;
+  $('obCard').innerHTML = OB_SLIDES[i] + '<div class="ob-dots">' + OB_SLIDES.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('') + '</div>' +
+    `<div class="ob-nav">${i ? '<button type="button" class="alt" id="obPrev">Vissza</button>' : '<button type="button" class="alt" id="obSkip">Kihagyom</button>'}<button type="button" id="obNext">${last ? 'Kezdjük!' : 'Tovább'}</button></div>`;
+  ov.classList.remove('hidden');
+  const done = () => { try { localStorage.setItem(OB_KEY, '1'); } catch {} ov.classList.add('hidden'); };
+  if ($('obPrev')) $('obPrev').onclick = () => obShow(i - 1);
+  if ($('obSkip')) $('obSkip').onclick = done;
+  $('obNext').onclick = () => last ? done() : obShow(i + 1);
+}
+(() => {
+  if ($('obAgain')) $('obAgain').onclick = () => obShow(0);
+  let seen = false; try { seen = localStorage.getItem(OB_KEY) === '1'; } catch {}
+  if (!seen) setTimeout(() => obShow(0), 600);
+})();
 
 // ============================================================
 // INDÍTÁS
