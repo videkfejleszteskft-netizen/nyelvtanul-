@@ -322,6 +322,32 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 .sm-row button{margin:0;white-space:nowrap}
 .sm-row.done button{opacity:.75}
 .istat-today{display:block;color:#1d8a6e;font-weight:600}
+/* V71 – letisztult menü */
+.tabs.v71{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
+.tabs.v71 button{grid-column:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:0!important;padding:10px 4px!important;border-radius:16px!important;background:#fff!important;color:#12303A!important;border:1px solid #e1eaed!important;box-shadow:none!important;position:relative}
+.tabs.v71 button .ti{display:flex;align-items:center;justify-content:center;font-style:normal;height:30px;width:44px;border-radius:12px}
+.tabs.v71 button .tl{font-size:.74rem!important;font-weight:800!important;letter-spacing:.5px!important;text-transform:uppercase}
+.tabs.v71 button .ts{display:block!important;font-size:.66rem!important;opacity:.7;margin:0!important;text-transform:lowercase}
+.tabs.v71 button[aria-selected="true"]{background:#0F6B78!important;color:#fff!important;border-color:#0F6B78!important}
+.tabs.v71 button .badge{position:absolute;top:4px;right:6px}
+#gearBtn{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:inherit;align-items:center;justify-content:center;cursor:pointer;padding:0}
+@media (max-width:720px){
+ .tabs.v71{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;height:auto!important;max-width:none!important;width:auto!important;z-index:60;margin:0!important;border-radius:0!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;background:#fff!important;border-top:1px solid #e1eaed;padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important;box-shadow:0 -4px 18px rgba(0,0,0,.07)!important}
+ .tabs.v71 button{border:0!important;background:transparent!important;color:#5B6B73!important;padding:4px 0!important;min-height:56px;border-radius:0!important}
+ .tabs.v71 button[aria-selected="true"]{background:transparent!important;color:#0F6B78!important}
+ .tabs.v71 button[aria-selected="true"] .ti{background:#DDEFF2}
+ .tabs.v71 button .tl{font-size:.6rem!important;letter-spacing:.2px!important}
+ .tabs.v71 button .ts{font-size:.56rem!important}
+ .tabs.v71 button[data-tab="beallitas"]{display:none!important}
+ #gearBtn{display:flex}
+ main{padding-bottom:92px}
+}
+#wpBox,#planList,#wkBox,#planSum,.plan-prog,#vmBox,#srTestBox,#useBox,#toBeves,#toVocab,#toVocabInfo,#drWeak,#plLesMap,#plLesMix,#plLesWalk,#plLesPal,#plLesDrill,#plLesPlain{display:none!important}
+/* egységes súgó */
+details.help>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#EAF4F6;color:#0B4F59;font-weight:700;font-size:.9rem;cursor:pointer}
+details.help>summary::-webkit-details-marker{display:none}
+details.help>summary::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#0F6B78;color:#fff;font-size:.8rem}
+.helpbox{background:transparent!important;box-shadow:none!important;border:0!important;padding:4px 0!important}
 .use-bar{display:inline-block;height:10px;border-radius:5px;background:#1d8a6e;vertical-align:middle;margin-right:6px}
 #wuIn{width:100%;max-width:520px;text-align:center}
 #wuIn h3{margin:0 0 6px}
@@ -402,21 +428,24 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 <header class="hero">
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff7a59"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#6b4423" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>IT</b> Italiano</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
- <span class="ver" title="Programverzió">V70</span>
+ <button type="button" id="gearBtn" aria-label="SISTEMA – beállítások"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+ <span class="ver" title="Programverzió">V71</span>
 </header>
-<nav class="tabs" id="tabs" role="tablist" aria-label="Menü">
- <button type="button" role="tab" data-tab="terv" class="plantab" title="a napi terv"><i class="ti">🗺️</i><span class="tl">IL PIANO</span><span class="ts" id="tbPlan">a mai terv</span></button>
- <button type="button" role="tab" class="main" data-tab="ma" title="a kihívás"><i class="ti">🔥</i><span class="tl">LA SFIDA</span><span class="ts">a kihívás</span></button>
- <button type="button" role="tab" class="main" data-tab="hallgatas" title="hallgass"><i class="ti">🎧</i><span class="tl">ASCOLTA</span><span class="ts">hallgass</span></button>
- <button type="button" role="tab" class="main" data-tab="konyvtar" title="szigetek"><i class="ti">🏝️</i><span class="tl">ISOLE</span><span class="ts">szigetek</span></button>
- <button type="button" role="tab" class="main" data-tab="beallitas" title="rendszer"><i class="ti">⚙️</i><span class="tl">SISTEMA</span><span class="ts">rendszer</span></button>
+<nav class="tabs v71" id="tabs" role="tablist" aria-label="Menü">
+ <button type="button" role="tab" class="main plantab" data-tab="terv" title="terv"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span class="tl">IL PIANO</span><span class="ts">terv</span><span id="tbPlan" hidden></span></button>
+ <button type="button" role="tab" class="main" data-tab="ma" title="ismétlés"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/></svg></i><span class="tl">RIPASSO</span><span class="ts">ismétlés</span></button>
+ <button type="button" role="tab" class="main" data-tab="hallgatas" title="hallgatás"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></i><span class="tl">ASCOLTA</span><span class="ts">hallgatás</span></button>
+ <button type="button" role="tab" class="main" data-tab="konyvtar" title="szigetek"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19c3-2 6-2 9 0s6 2 9 0"/><path d="M12 16V7"/><path d="M12 7c-3 0-5 1-6 3 2 0 4 0 6-1"/><path d="M12 7c3 0 5 1 6 3-2 0-4 0-6-1"/></svg></i><span class="tl">ISOLE</span><span class="ts">szigetek</span></button>
+ <button type="button" role="tab" class="main" data-tab="scrivi" title="írás"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13 7l4 4"/></svg></i><span class="tl">SCRIVI</span><span class="ts">írás</span><span class="badge" id="tbWrite"></span></button>
+ <button type="button" role="tab" class="main" data-tab="beallitas" title="beállítások"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></i><span class="tl">SISTEMA</span><span class="ts">beállítások</span></button>
+</nav>
+<div id="goneTabs" hidden>
  <button type="button" role="tab" class="sec" data-tab="nehez" title="koncentráció"><i class="ti">🎯</i><span class="tl">FOCUS</span><span class="ts">koncentráció</span><span class="badge" id="tbHard"></span></button>
  <button type="button" role="tab" class="sec" data-tab="beves" title="bevésés"><i class="ti">📌</i><span class="tl">MEMORIZZA</span><span class="ts">bevésés</span><span class="badge" id="tbBeves"></span></button>
  <button type="button" role="tab" class="sec" data-tab="beszelj" title="beszélj"><i class="ti">🗣️</i><span class="tl">PARLA</span><span class="ts">beszélj</span></button>
- <button type="button" role="tab" class="sec" data-tab="scrivi" title="írás"><i class="ti">✍️</i><span class="tl">SCRIVI</span><span class="ts">írás</span><span class="badge" id="tbWrite"></span></button>
  <button type="button" role="tab" class="sec" data-tab="palota" title="memóriapalota"><i class="ti">🏛️</i><span class="tl">PALAZZO</span><span class="ts">palota</span></button>
  <button type="button" role="tab" class="sec" data-tab="szavak" title="szókincs"><i class="ti">🧠</i><span class="tl">VOCABOLI</span><span class="ts">szókincs</span><span class="badge" id="tbWords"></span></button>
-</nav>
+</div>
 <main>
 <p id="status" class="muted"></p>
 <div id="resumeBar" class="hidden"><span id="resumeTxt"></span><span><button id="resumeBtn">▶ Gyakorlás folytatása</button><button id="resumeEnd" class="alt">Befejezés</button></span></div>
@@ -476,7 +505,6 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
    <p><b>3. Bevéső hanganyag</b> – ugyanaz a mai adag lépcsőzetes időközökkel, a végén teszt-körrel. Ez a nap folyamán ad még 3–5 ismétlést, gépezés nélkül.</p>
    <p><b>4. Hallgatás este és holnap reggel</b> – az alvás előtti és utáni ismétlés segíti a rögzülést; elég 5–10 perc, közben mondd előre a szünetekben.</p>
    <p><b>5. Esedékes ismétlések</b> – a korábbi napok mondatai pont akkor jönnek vissza, amikor már kezdenéd elfelejteni. Ez tartja meg a régit.</p>
-   <p><b>6. Holnap: szókincstérkép</b> – egy nap szünet után fejből felépíted; ez a „nehéz, de jó” felidézés, és kiderül, mi nem ragadt meg.</p>
    <p>Kép, ha van: a kártyán kép + magyar → olaszul – a kép és a szó együtt jobban megmarad (kettős kódolás).</p></div></details>
  </div>
  <div id="wuCard"><div><b>🌅 Ráhangolódás</b> <span class="muted" id="wuCardTxt">– 2 perc a tanulás elején: légzés, bal–jobb ébresztő, 5 mondat felidézése</span></div><button type="button" id="wuOpen">🌅 Indítom</button></div>
@@ -566,6 +594,9 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 <section data-tab="beallitas" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> Bejelentkezés és felhőmentés, a gyakorlás beállításai, a beszédfelismerés próbája és a mentés. <b>Miért?</b> Itt dől el, hogyan kérdez az app – ezeket egyszer kell jól beállítani.</p>
 <h4>Ajánlott beállítások</h4><ul><li><b>Mód:</b> „Esedékes ismétlés + új mondatok” a napi munkához; „Tanulás” csak egy sziget első átnézéséhez.</li><li><b>Okos ismétlés:</b> az app figyeli, milyen gyorsan jut eszedbe a mondat (a „Felfedem” gomb megnyomásáig), és a mondat hosszát is: ami gyorsan megy, kicsit később jön vissza, ami lassan, kicsit hamarabb; a hosszú mondatok lassabban távolodnak. A „Nehéz” csak óvatosabb ütemezést jelent, a „Nem ment” felejtés – utána nem a nulláról, hanem a korábbi köz negyedéről indul újra. Ha egy mondat sokszor nem megy (makacs mondat), magától átkerül a 📌 Bevésésbe, és a 🎯 Focusban 🔁 jellel látod.</li><li><b>„Bevéséses tanulás”:</b> mint az előző, de minden <b>új</b> mondatot 3 rövid lépésben vésel be (hallás + árnyékolás → kezdőbetűkkel → fejből, ha kéred: leírás), a végén még egyszer <b>kimondod vagy leírod</b>, az app összeveti, és csak utána értékelsz, 3 új mondatonként rövid körkérdezés jön, a végén pedig záró kör a mai összes új mondatból. Ami a körben nem megy, egy gombbal a 📌 Bevésésbe teheted. Lassabb, de sokkal több marad meg – akkor használd, ha az új mondatok nem ragadnak meg.</li><li><b>Irány:</b> magyar → idegen (ez fejleszti a beszédet). Hetente egyszer a fordított irány a megértéshez.</li><li><b>Új mondat naponta:</b> amennyit a 🗺️ terv javasol. Ha túl sok az ismétlés, csökkentsd.</li><li><b>Idegen hang sebessége:</b> eleinte 80–90%, később 100%.</li><li><b>Gépelős mód / diktálás:</b> hetente 1–2× a helyesíráshoz és a hallásértéshez.</li></ul>
 <h4>Biztonság</h4><ul><li>Jelentkezz be, hogy a haladás a felhőbe is mentődjön.</li><li>Havonta egyszer: „Haladás exportálása” (tartalék JSON-fájl).</li></ul></details></section>
+<section data-tab="beallitas" class="box hidden" id="mpExpBox"><h3>🏛️ Memóriapalota-jeleneteid mentése</h3>
+ <p class="muted">A memóriapalota kikerült az appból. A jeleneteid még megvannak ezen a készüléken – ha meg szeretnéd őrizni őket, töltsd le egy szövegfájlba.</p>
+ <div class="center"><button type="button" id="mpExp">⬇️ Jelenetek letöltése (txt)</button></div></section>
 <section data-tab="beallitas" class="box" id="useBox"><h3>📊 Mit használok? (az elmúlt 30 nap)</h3>
  <p class="muted">A program számolja, melyik funkciót hány napon használtad. Ebből derül ki, mi segít neked igazán – a végén ez alapján lesz letisztult az app.</p>
  <div id="useList"></div></section>
@@ -5958,12 +5989,13 @@ async function plLessonRender() {
     if (left === 0) h += `<p style="margin:6px 0">✅ <b>A mai lecke kész!</b> Az ismétléseket az esedékes körben kapod.</p>`;
     h += `<details style="margin:6px 0"><summary>👀 A lecke mondatai (${all})</summary>` + r.lessons.map(l => l.pairs.map(pp => { const c = getProg(l.slug).cards[pp.k], seen = c && c.reps; return `<div class="pl-sent"><span>${seen ? '✅' : '🆕'}</span><span><span>${cch(pp.it)}</span><br><span class="muted">${esc(pp.hu)}</span></span></div>`; }).join('')).join('') + '</details>';
     if (left > 0) h += `<div class="center"><button type="button" id="plLesDrill">📌 Bevéséses tanulás (lépésenként)</button><button type="button" class="alt" id="plLesPlain">▶ Tanulás értékeléssel</button></div>`;
-    h += `<div class="center"><button type="button" class="alt" id="plLesMix">📼 Bevéső hanganyag a leckéből</button><button type="button" class="alt" id="plLesMap">🗺️ Szókincstérkép</button></div>`;
+    h += `<div class="center"><button type="button" class="alt" id="plLesMix">📼 Bevéső hanganyag a leckéből</button><button type="button" class="alt" id="plLesMap">🗺️ Szókincstérkép</button></div><div class="center"><button type="button" id="plLesPrac">🔁 Gyakorlás a mai mondatokból</button></div><p class="muted center" style="margin:2px 0 0">A tanulás a fenti 🚀 Okos tanulásban megy. Ez itt csak gyakorlás – nem módosítja az ismétlési rendet.</p>`;
     { const ph = plLessonPalHtml(r.lessons); h += ph || `<div class="center"><button type="button" class="alt" id="plLesPal">🏛️ A lecke a memóriapalotába</button></div>`; }
     if (r.next) h += `<p class="muted" style="margin:6px 0 0">Utána jön: ${r.next.missing ? esc(r.next.it.c + ' ' + r.next.it.n) + ' (még fel kell tölteni)' : esc(plLessonTitle(r.next))}` + (left === 0 && !r.next.missing ? ` · <a href="#" id="plLesMore">ha van kedved, kezdd el most ›</a>` : '') + '</p>';
     host.classList.remove('muted'); host.innerHTML = h;
     if ($('plLesDrill')) $('plLesDrill').onclick = () => plStartLesson(r.lessons, true);
     if ($('plLesPlain')) $('plLesPlain').onclick = () => plStartLesson(r.lessons, false);
+    if ($('plLesPrac')) $('plLesPrac').onclick = () => { const sl = r.lessons[0].slug, pairs = r.lessons.filter(x => x.slug === sl).flatMap(x => x.pairs); startPractice(sl, pairs, '📅 Mai lecke · '); };
     if ($('plLesMap')) $('plLesMap').onclick = () => { const L0 = r.lessons[0]; vmOpen(L0.slug, L0.slug + '#' + (L0.no >= 1000 ? Math.floor(L0.no / 1000) : L0.no)); };
     if ($('plLesMix')) $('plLesMix').onclick = () => plGo('hallgatas', () => {
       $('mixSrc').value = 'lesson'; syncMixSrc(); $('mixOrder').value = 'pim3'; $('mixBack').value = '6'; $('mixPause').value = 'auto'; $('mixReps').value = '1'; if ($('mixDir')) $('mixDir').value = 'hu-it'; if ($('mixTest')) $('mixTest').checked = true;
@@ -6641,9 +6673,8 @@ async function smRender() {
     { id: 'mix', done: mixDone, t: '📼 Bevéső hanganyag a mai mondatokból', s: 'lépcsőzetes + teszt-kör a végén', b: 'Elkészítem' },
     { id: 'listen', done: lm >= 5, t: '🎧 Hallgatás ma este és holnap reggel', s: lm ? `ma eddig ${lm} perc` : 'a szünetekben mondd előre olaszul', b: 'Lejátszó' },
     { id: 'due', done: due === 0, t: '🔁 Esedékes ismétlések (minden szigetből)', s: due ? `${due} vár · értékeléssel` : 'nincs esedékes ✓', b: 'Ismétlem' },
-    { id: 'map', done: mapDone, t: '🗺️ Holnap: szókincstérkép', s: 'egy nap szünet után, fejből – a „nehéz, de jó” felidézés', b: 'Térkép' },
   ];
-  const nowIdx = steps.findIndex(x => !x.done && x.id !== 'map');
+  const nowIdx = steps.findIndex(x => !x.done);
   host.innerHTML = steps.map((x, i) => `<div class="sm-row${x.done ? ' done' : ''}${i === nowIdx ? ' now' : ''}"><span class="sm-n">${x.done ? '✓' : i + 1}</span><span class="sm-t"><b>${x.t}</b><small>${x.s}</small></span><button type="button" class="${i === nowIdx ? '' : 'alt'}" data-sm="${x.id}">${x.b}</button></div>`).join('') + (newToday ? `<p class="muted" style="margin:6px 0 0">Ma eddig ${newToday} új mondatot tanultál.</p>` : '');
   host.querySelectorAll('[data-sm]').forEach(b => b.onclick = () => smGo(b.dataset.sm, slug));
 }
@@ -6673,6 +6704,27 @@ async function smGo(id, slug) {
   if (id === 'map') { vmOpen(slug); return; }
 }
 
+
+// V71: kikerült funkciók – memóriapalota-jelenetek letöltése, fogaskerék, régi fülek átirányítása
+function mpExportText() {
+  try {
+    if (!mp || !Array.isArray(mp.as) || !mp.as.length) return '';
+    const pals = Array.isArray(mp.pals) ? mp.pals : []; let out = 'MEMÓRIAPALOTA – jeleneteim (' + studyDay() + ')\n';
+    for (const pl of pals) {
+      const as = mp.as.filter(a => a.pal === pl.id); if (!as.length) continue;
+      out += '\n=== ' + pl.name + ' ===\n';
+      const idx = id => (pl.loci || []).findIndex(l => l.id === id);
+      as.sort((a, b) => idx(a.loc) - idx(b.loc)).forEach(a => { const l = (pl.loci || []).find(x => x.id === a.loc); out += '\n[' + (l ? l.name : '?') + ']\n' + a.hu + ' – ' + a.it + '\n' + (a.scene ? 'Jelenet: ' + a.scene + '\n' : ''); });
+    }
+    return out;
+  } catch { return ''; }
+}
+(() => {
+  const box = $('mpExpBox'); if (box && mpExportText()) box.classList.remove('hidden');
+  if ($('mpExp')) $('mpExp').onclick = () => { const t = mpExportText(); if (!t) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' })); a.download = 'memoriapalota_jelenetek.txt'; document.body.appendChild(a); a.click(); a.remove(); };
+  if ($('gearBtn')) $('gearBtn').onclick = () => { try { const st = $('study'); if (!st.classList.contains('hidden') && !st.classList.contains('parked')) { try { stopHandsFree(); } catch {} try { stopActiveAudio(); } catch {} st.classList.add('parked'); } } catch {} showTab('beallitas'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+})();
+
 // ============================================================
 // INDÍTÁS
 // ============================================================
@@ -6680,6 +6732,7 @@ async function smGo(id, slug) {
   const btns = [...document.querySelectorAll('#tabs [data-tab]')];
   window.showTab = t => {
     if (!btns.some(b => b.dataset.tab === t)) t = 'terv';
+    try { if ($('gearBtn')) $('gearBtn').classList.toggle('on', t === 'beallitas'); } catch {}
     btns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
     document.querySelectorAll('main section[data-tab]').forEach(sec => sec.classList.toggle('tabhide', sec.dataset.tab !== t));
     try { localStorage.setItem('nyelvisziget-tab', t); } catch {}
