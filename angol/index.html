@@ -348,6 +348,8 @@ details.help>summary{list-style:none;display:inline-flex;align-items:center;gap:
 details.help>summary::-webkit-details-marker{display:none}
 details.help>summary::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#0F6B78;color:#fff;font-size:.8rem}
 .helpbox{background:transparent!important;box-shadow:none!important;border:0!important;padding:4px 0!important}
+#status:empty{display:none}
+#homePlayer #bigPlayer{margin-top:4px}
 .use-bar{display:inline-block;height:10px;border-radius:5px;background:#1d8a6e;vertical-align:middle;margin-right:6px}
 #wuIn{width:100%;max-width:520px;text-align:center}
 #wuIn h3{margin:0 0 6px}
@@ -429,7 +431,7 @@ details.help>summary::before{content:"?";display:inline-flex;align-items:center;
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff7a59"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#6b4423" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>EN</b> English</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
  <button type="button" id="gearBtn" aria-label="SETTINGS – beállítások"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
- <span class="ver" title="Programverzió">EN V49</span>
+ <span class="ver" title="Programverzió">EN V50</span>
 </header>
 <nav class="tabs v71" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" class="main plantab" data-tab="terv" title="terv"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span class="tl">PLAN</span><span class="ts">terv</span><span id="tbPlan" hidden></span></button>
@@ -495,6 +497,7 @@ details.help>summary::before{content:"?";display:inline-flex;align-items:center;
 <section data-tab="terv" class="box" id="planBox"><h3>A mai terv</h3>
  <div class="plan-head"><div class="plan-day" id="planDay"></div><div class="muted" id="planSum"></div></div>
  <div class="plan-prog"><i id="planBar"></i></div>
+ <div id="homePlayer" class="pl-card hidden"><h4>🎧 LISTEN – a hanganyagod</h4><div id="homePlayerSlot"></div></div>
  <div id="smCard" class="pl-card"><h4>🚀 Okos tanulás – egy gombbal</h4>
   <p class="muted" style="margin:0 0 6px">Válaszd ki a szigetet, és haladj fentről lefelé. Ez a leghatékonyabb sorrend az app eszközeiből – a pipák maguktól kerülnek ki.</p>
   <div class="row"><label style="flex:1">Sziget<br><select id="smIsl"></select></label></div>
@@ -1921,7 +1924,7 @@ async function openIsland(slug) {
   const { pairs, skipped } = parse(rec.txt);
   setCurrent(slug, pairs);
   const fk = Object.keys(rec.files || {}), nImg = fk.filter(k => k.includes('|IMG|')).length, nAudio = fk.length - nImg;
-  $('status').textContent = `Betöltve: ${niceName(slug)} – ${pairs.length} mondatpár, ${nAudio} hangfájl${nImg ? ', ' + nImg + ' kép' : ''}.` + (skipped.length ? ` Kihagyott sorok: ${skipped.join(', ')}.` : '');
+  $('status').textContent = skipped.length ? `⚠️ Kihagyott sorok a txt-ben (nincs „ - ”): ${skipped.join(', ')}.` : '';
 }
 function setCurrent(slug, pairs, extraLegacy) {
   current = { slug, pairs };
@@ -1956,7 +1959,7 @@ async function loadFromFiles() {
   const have = folder => new Set(Object.keys(rec.files).filter(k => k.includes('|' + folder + '|')).map(k => +k.split('|')[2]));
   const miss = set => pairs.filter(p => !set.has(p.n)).map(p => p.n);
   const m1 = miss(have('L1')), m2 = miss(have('L2'));
-  $('status').textContent = `Betöltve ${pairs.length} pár (${niceName(slug)}). Hiányzó magyar hang: ${m1.length ? m1.join(', ') : 'nincs'}; angol: ${m2.length ? m2.join(', ') : 'nincs'}.` + (skipped.length ? ` Kihagyott sorok: ${skipped.join(', ')}.` : '');
+  $('status').textContent = (m1.length || m2.length ? `⚠️ ${m1.length + m2.length} hangfájl hiányzik ebből a szigetből.` : '') + (skipped.length ? ` Kihagyott sorok: ${skipped.join(', ')}.` : '');
   startSession($('mode').value);
   listLibrary();
 }
@@ -6727,6 +6730,17 @@ function mpExportText() {
   if ($('gearBtn')) $('gearBtn').onclick = () => { try { const st = $('study'); if (!st.classList.contains('hidden') && !st.classList.contains('parked')) { try { stopHandsFree(); } catch {} try { stopActiveAudio(); } catch {} st.classList.add('parked'); } } catch {} showTab('beallitas'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 })();
 
+
+// V72: a lejátszó a főképernyőn – a hang elem helyben marad, csak a kezelőfelület vándorol
+(() => {
+  const out = $('mixOut'), au = $('mixAudio'), card = $('homePlayer'), slotH = $('homePlayerSlot'); if (!out || !au || !card || !slotH) return;
+  document.body.appendChild(au);
+  const slotA = document.createElement('div'); slotA.id = 'mixSlotA'; out.parentNode.insertBefore(slotA, out); slotA.appendChild(out);
+  const sync = () => card.classList.toggle('hidden', out.classList.contains('hidden') || out.parentNode !== slotH);
+  new MutationObserver(sync).observe(out, { attributes: true, attributeFilter: ['class'] });
+  window.__mixPlace = t => { (t === 'hallgatas' ? slotA : slotH).appendChild(out); sync(); };
+})();
+
 // ============================================================
 // INDÍTÁS
 // ============================================================
@@ -6734,6 +6748,7 @@ function mpExportText() {
   const btns = [...document.querySelectorAll('#tabs [data-tab]')];
   window.showTab = t => {
     if (!btns.some(b => b.dataset.tab === t)) t = 'terv';
+    try { if (window.__mixPlace) window.__mixPlace(t); } catch {}
     try { if ($('gearBtn')) $('gearBtn').classList.toggle('on', t === 'beallitas'); } catch {}
     btns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
     document.querySelectorAll('main section[data-tab]').forEach(sec => sec.classList.toggle('tabhide', sec.dataset.tab !== t));
