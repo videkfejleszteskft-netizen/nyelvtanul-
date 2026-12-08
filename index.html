@@ -350,6 +350,26 @@ details.help>summary::before{content:"?";display:inline-flex;align-items:center;
 .helpbox{background:transparent!important;box-shadow:none!important;border:0!important;padding:4px 0!important}
 #status:empty{display:none}
 #homePlayer #bigPlayer{margin-top:4px}
+/* V73 – Okos tanulás */
+#drillBox .bv-q{font-size:1.75rem;line-height:1.35;padding:14px 6px;min-height:3.2em;display:flex;align-items:center;justify-content:center}
+body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
+.wr-n{display:inline-flex;background:#EEF3F5;border-radius:10px;padding:3px;gap:2px;vertical-align:middle}
+.wr-n button{height:32px;min-width:40px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#5B6B73;font-weight:700;margin:0;box-shadow:none}
+.wr-n button.on{background:#fff;color:#0B4F59;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.kr-dots{display:flex;gap:4px;margin:6px 0 2px}.kr-dots i{flex:1;height:8px;border-radius:99px;background:#D6E2E6}
+.kr-dots i.ok{background:#2E9D6B}.kr-dots i.bad{background:#F07A4E}.kr-dots i.cur{background:#0F6B78}
+.kr-stub{background:#FFF3EC;border:1px solid #F6C8B3;border-radius:18px;padding:14px 16px;margin:10px 0}
+.kr-stub h4{margin:0 0 6px;color:#7A2E0E}
+#smIslBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:#fff;color:#12303A;border:1px solid #D6E2E6;border-radius:12px;padding:10px 14px;min-height:48px;font-weight:700;margin:0}
+#smOv{position:fixed;inset:0;z-index:9998;background:rgba(18,48,58,.45);display:flex;align-items:flex-end;justify-content:center}
+#smOv.hidden{display:none}
+#smSheet{background:#fff;width:100%;max-width:640px;max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;padding:12px 16px 24px;box-sizing:border-box}
+#smSheet details{border:1px solid #E1EAED;border-radius:14px;margin:8px 0;overflow:hidden}
+#smSheet summary{padding:12px 14px;cursor:pointer;font-weight:700;background:#F6FAFB}
+#smSheet summary small{display:block;font-weight:500;color:#5B6B73}
+#smSheet .sm-isl{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;border-top:1px solid #E1EAED;background:#fff;color:#12303A;padding:11px 14px 11px 28px;margin:0;border-radius:0;box-shadow:none;font-weight:500}
+#smSheet .sm-isl.sel{background:#FFF3EC;font-weight:700}
+#smSheet .sm-isl small{color:#5B6B73;white-space:nowrap}
 .use-bar{display:inline-block;height:10px;border-radius:5px;background:#1d8a6e;vertical-align:middle;margin-right:6px}
 #wuIn{width:100%;max-width:520px;text-align:center}
 #wuIn h3{margin:0 0 6px}
@@ -431,7 +451,7 @@ details.help>summary::before{content:"?";display:inline-flex;align-items:center;
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff7a59"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#6b4423" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#ff7a59" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>IT</b> Italiano</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
  <button type="button" id="gearBtn" aria-label="SISTEMA – beállítások"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
- <span class="ver" title="Programverzió">V72</span>
+ <span class="ver" title="Programverzió">V73</span>
 </header>
 <nav class="tabs v71" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" class="main plantab" data-tab="terv" title="terv"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span class="tl">IL PIANO</span><span class="ts">terv</span><span id="tbPlan" hidden></span></button>
@@ -487,7 +507,7 @@ details.help>summary::before{content:"?";display:inline-flex;align-items:center;
   <label class="muted">Értékelés <select id="hfRate"><option value="wait">a válasz után vár, amíg koppintok (ajánlott)</option><option value="auto">5 mp-ig vár, utána magától „Jól ment”</option><option value="none">nincs – csak hallgatás, a haladás NEM mentődik</option></select></label></div>
 <details class="help" style="margin-top:10px"><summary>A gyakorlóképernyő használata</summary>
 <ol><li>Nézd meg a kérdést, és <b>mondd ki hangosan</b> a választ – csak utána nyomd meg a „Válasz felfedése” gombot.</li><li>Hasonlítsd össze, és <b>értékelj őszintén</b>: ha gondolkodni kellett, az „Nehéz”.</li></ol>
-<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🏛️ <b>Memóriapalota</b> (PALAZZO csempe): a mondatokat egy ismert útvonal állomásaira teszed élénk jelenetekkel, aztán fejben végigsétálsz – előre és visszafelé. A mai lecke egy gombbal oda kerül.</li><li>⚡ <b>Mini-nap</b> (a terv tetején): ha csak 2 perced van – 3 palota-állomás vagy 5 ismétlés, és a lánc nem szakad meg.</li><li>📦 <b>Heti előkészítés</b> (vasárnapra ideális): a következő napok leckéi előre a palotákba, jelenetekkel.</li><li>🧯 <b>Adósságfék</b> (⚙️): ha sok ismétlés gyűlt fel, kevesebb új mondat jön, amíg le nem dolgozod; a 🎯 Focus egyszerre csak a 20 legfontosabbat mutatja.</li><li>📼 <b>Bevéső hanganyag</b> (Mai lecke kártya): a mai lecke mondataiból lépcsőzetes hanganyag, a hosszú mondatok a végükről felépítve, a végén teszt-körrel. A szünetben mindig mondd ki előre!</li><li>🖼️ <b>Képek a mondatokhoz</b> (Sayback Image Generator): a kártya fölött a kép. Választható: „kép + magyar → olaszul” vagy „csak kép → olaszul” (a magyar a válasznál jelenik meg). Koppintásra nagyobb.</li><li>🗺️ <b>Szókincstérkép</b> (🏝️ ISOLE fül és a Mai lecke kártya): a sziget szavait fejből rendezed ágakba; a program súg és ellenőriz. 📊 A ⚙️ SISTEMA fülön látod, melyik funkciót mennyit használod.</li><li>🚀 <b>Okos tanulás</b> (🗺️ terv teteje): válassz szigetet, és haladj fentről lefelé – ráhangolódás → bevésés → bevéső hanganyag → hallgatás → esedékes ismétlések → másnap szókincstérkép.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
+<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🏛️ <b>Memóriapalota</b> (PALAZZO csempe): a mondatokat egy ismert útvonal állomásaira teszed élénk jelenetekkel, aztán fejben végigsétálsz – előre és visszafelé. A mai lecke egy gombbal oda kerül.</li><li>⚡ <b>Mini-nap</b> (a terv tetején): ha csak 2 perced van – 3 palota-állomás vagy 5 ismétlés, és a lánc nem szakad meg.</li><li>📦 <b>Heti előkészítés</b> (vasárnapra ideális): a következő napok leckéi előre a palotákba, jelenetekkel.</li><li>🧯 <b>Adósságfék</b> (⚙️): ha sok ismétlés gyűlt fel, kevesebb új mondat jön, amíg le nem dolgozod; a 🎯 Focus egyszerre csak a 20 legfontosabbat mutatja.</li><li>📼 <b>Bevéső hanganyag</b> (Mai lecke kártya): a mai lecke mondataiból lépcsőzetes hanganyag, a hosszú mondatok a végükről felépítve, a végén teszt-körrel. A szünetben mindig mondd ki előre!</li><li>🖼️ <b>Képek a mondatokhoz</b> (Sayback Image Generator): a kártya fölött a kép. Választható: „kép + magyar → olaszul” vagy „csak kép → olaszul” (a magyar a válasznál jelenik meg). Koppintásra nagyobb.</li><li>🗺️ <b>Szókincstérkép</b> (🏝️ ISOLE fül és a Mai lecke kártya): a sziget szavait fejből rendezed ágakba; a program súg és ellenőriz. 📊 A ⚙️ SISTEMA fülön látod, melyik funkciót mennyit használod.</li><li>🚀 <b>Okos tanulás (V73)</b>: a bevésésben az írás 1×/3×/5× helyesen, szétszórva; „🖼️ Kép is” kapcsoló; körkérdezésben ha egy mondat kétszer egymás után sem megy, újra végigveszed az 1–5. lépésen (3 kör után átugorhatod – a következő szigetnél visszajön); a nap végén záró körkérdezés, a sziget utolsó részénél nagy záró kör az egész szigetre. Kész csak akkor, ha minden ment.</li><li>🚀 <b>Okos tanulás</b> (🗺️ terv teteje): válassz szigetet, és haladj fentről lefelé – ráhangolódás → bevésés → bevéső hanganyag → hallgatás → esedékes ismétlések → másnap szókincstérkép.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
 </section>
 
 <section data-tab="terv" class="box helpbox"><details class="help"><summary>Használati útmutató – mi ez, miért hasznos, milyen sorrendben</summary><p class="help-why"><b>Mi ez?</b> A mai teendőid a beállított szinted, célod és időkereted alapján – abban a sorrendben, ahogy a memória a legjobban rögzít. <b>Miért?</b> Nem kell gondolkodnod, mit csinálj: csak haladj fentről lefelé.</p>
@@ -500,7 +520,7 @@ details.help>summary::before{content:"?";display:inline-flex;align-items:center;
  <div id="homePlayer" class="pl-card hidden"><h4>🎧 ASCOLTA – a hanganyagod</h4><div id="homePlayerSlot"></div></div>
  <div id="smCard" class="pl-card"><h4>🚀 Okos tanulás – egy gombbal</h4>
   <p class="muted" style="margin:0 0 6px">Válaszd ki a szigetet, és haladj fentről lefelé. Ez a leghatékonyabb sorrend az app eszközeiből – a pipák maguktól kerülnek ki.</p>
-  <div class="row"><label style="flex:1">Sziget<br><select id="smIsl"></select></label></div>
+  <div class="row"><div style="flex:1"><div class="muted" style="font-size:.85rem;margin-bottom:4px">Sziget</div><button type="button" id="smIslBtn"><span id="smIslName">Válassz szigetet…</span><span aria-hidden="true">▾</span></button><select id="smIsl" class="hidden" aria-hidden="true" tabindex="-1"></select></div></div>
   <div id="smSteps"></div>
   <details style="margin-top:6px"><summary class="muted">Miért ez a sorrend?</summary><div class="muted" style="font-size:.93rem">
    <p><b>1. Ráhangolódás</b> – a tegnapi mondatok felidézése bemelegít, és egyben a tegnapi anyag első ismétlése (térközös ismétlés).</p>
@@ -2201,7 +2221,7 @@ function advance() {
   if (sess.drill) {
     const cur = sess.items[sess.pos];
     if (!cur.kor && sess.sinceKor.length >= 3) sess.items.splice(sess.pos + 1, 0, { kor: true, list: sess.sinceKor.splice(0) });
-    else if (sess.pos >= sess.items.length - 1 && !sess.finalDone && sess.drilled.length) { sess.finalDone = true; sess.sinceKor = []; sess.items.push({ kor: true, final: true, list: [...sess.drilled] }); }
+    else if (sess.pos >= sess.items.length - 1 && !sess.finalDone && sess.drilled.length) { sess.finalDone = true; sess.sinceKor = []; sess.items.push(drFinalItem()); }
   }
   if (sess.pos < sess.items.length - 1) {
     sess.pos++;
@@ -2228,9 +2248,10 @@ function advance() {
     prog.posAt = Date.now();
     saveProg(sess.single);
   }
-  const wasMini = !!(sess && sess.mini);
+  const wasMini = !!(sess && sess.mini), wasDrill = !!(sess && sess.drill && sess.finalDone);
   $('study').classList.add('hidden');
-  $('status').textContent = 'A kör végére értél. Szép munka! A következő indítás az első mondattal kezdődik.';
+  $('status').textContent = wasDrill ? '🎉 Kész a mai bevésés! Következő lépés az 🚀 Okos tanulásban: 📼 bevéső hanganyag a mai mondatokból.' : 'A kör végére értél. Szép munka! A következő indítás az első mondattal kezdődik.';
+  if (wasDrill) { try { sess = null; showTab('terv'); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch {} }
   if (wasMini) miniDone();
   renderStats(); loadDailyReview(); renderHard();
 }
@@ -4856,8 +4877,9 @@ function drillRender(it) {
   try { stopActiveAudio(); } catch {} try { srStop(); } catch {}
   document.querySelectorAll('#ratingArea .rate.suggest').forEach(b => b.classList.remove('suggest'));
   if (it.kor) return drillKor(it);
-  const box = $('drillBox'), x = drX(it), s = it.dstep || 0, nNew = sess.items.filter(y => y.drill && !y.kor).length, iNew = sess.drilled.length + 1;
-  const head = `<div class="bv-head"><b>📌 Bevéséses tanulás</b> · új mondat ${Math.min(iNew, nNew)} / ${nNew}</div>` + drChips(s)
+  if (!(it.dstep || 0) && drWrDue(false)) return drWrRender(() => drillRender(it));
+  const box = $('drillBox'), x = drX(it), s = it.dstep || 0, nNew = sess.items.filter(y => y.drill && !y.kor && !y.redo).length, iNew = sess.drilled.length + 1;
+  const head = `<div class="bv-head"><b>🚀 Okos tanulás · bevésés</b> · ${it.redo ? `🔁 makacs mondat – újra (${it.rounds || 1}. kör)` : `új mondat ${Math.min(iNew, nNew)} / ${nNew}`}</div>` + drChips(s) + drImgTgl(it)
     + (s < 3 ? `<label class="bv-chk muted" style="font-weight:600;margin:0 0 8px"><input type="checkbox" id="drWriteTgl"${$('drillWrite').checked ? ' checked' : ''}> ✍️ Leírás lépéssel (fejből leírod, amíg hibátlan nem lesz)</label>` : '');
   const L = $('drillWrite').checked ? 4 : 3; // az utolsó (ellenőrző) lépés sorszáma
   const go = () => { it.dstep = Math.min(s + 1, L); drillRender(it); };
@@ -4875,7 +4897,8 @@ function drillRender(it) {
     bvRetrieve(x, go, $('drRet'), s === 1, s === 1 ? 'A kezdőbetűk segítenek:' : 'Most semmi segítség:'); wt();
   } else if (s < L) {
     box.innerHTML = head + `<h4>4. Leírás fejből</h4><div class="bv-q">${bzEsc(it.hu)}</div><p class="center muted">Írd le fejből. Ha hibás, megmutatom a helyeset, és utána újra leírod – addig, amíg hibátlan nem lesz.</p><div id="drWr"></div><div class="center"><button id="drNext" disabled>Tovább →</button></div>`;
-    bvWrite(x, $('drWr'), () => { $('drNext').disabled = false; }); $('drNext').onclick = go;
+    { const h4 = box.querySelector('h4'); if (h4) h4.insertAdjacentHTML('beforeend', ' ' + drWrNHtml()); drWrNWire(); }
+    bvWrite(x, $('drWr'), () => { drWrQueue(x); $('drNext').disabled = false; }); $('drNext').onclick = go;
   } else drillCheck(it, head, L);
 }
 // Utolsó lépés: még egyszer fejből – KIMONDOD vagy LEÍROD –, az app összeveti, és csak utána értékelsz.
@@ -4912,7 +4935,7 @@ function drillCheck(it, head, L) {
 }
 function drillDone(it, res) {
   try { srStop(); } catch {}
-  it.drillDone = true; sess.drilled.push(it); sess.sinceKor.push(it);
+  it.drillDone = true; if (!it.redo || it.carry) sess.drilled.push(it); if (it.redo && it.orig) it.orig.rounds = it.rounds; sess.sinceKor.push(it);
   $('study').classList.remove('drilling'); $('drillBox').innerHTML = '';
   render(); revealAnswer(false);
   let sug = '';
@@ -4926,28 +4949,55 @@ function drillDone(it, res) {
 }
 function drillKor(it) {
   const box = $('drillBox');
-  if (!it.q) { it.q = bvShuffle(it.list); it.i = 0; it.weak = []; it.failed = new Set(); it.ok = 0; }
+  if (!it.q) {
+    if (drWrDue(!!it.final)) return drWrRender(() => drillKor(it));
+    const skK = sess.skippedK || new Set(); it.list = it.list.filter(y => !skK.has((y.orig || y).k));
+    it.q = bvShuffle(it.list); it.i = 0; it.failed = new Set(); it.okSet = new Set(); it.redo = []; it.skipped = [];
+    if (!it.list.length) { it.i = 0; }
+  }
+  const total = it.list.length, title = it.title || (it.final ? 'Záró körkérdezés – a mai új mondatok' : 'Körkérdezés – az utolsó mondatok');
+  const dots = () => '<div class="kr-dots" aria-hidden="true">' + it.list.map(y => `<i class="${it.okSet.has(y) ? 'ok' : (it.redo.includes(y) || it.skipped.includes(y)) ? 'bad' : y === it.q[it.i] ? 'cur' : ''}"></i>`).join('') + '</div>' +
+    `<div class="muted" style="font-size:.8rem">ment: ${it.okSet.size} · makacs: ${it.redo.length + it.skipped.length} · hátra: ${Math.max(0, total - it.okSet.size - it.redo.length - it.skipped.length)}</div>`;
   if (it.i >= it.q.length) {
-    const weak = it.weak;
-    box.innerHTML = `<div class="bv-head"><b>🔁 ${it.final ? 'Záró körkérdezés' : 'Körkérdezés'}</b></div><h4>✅ Kész</h4><p>Elsőre ment: <b>${it.ok}</b> / ${it.list.length}.</p>` +
-      (weak.length ? `<p>Ezek most nehezen jöttek – érdemes a 📌 Bevésésbe tenni őket:</p><ul>${weak.map(w => `<li>${bzEsc(w.hu)} – <i>${bzEsc(w.it)}</i></li>`).join('')}</ul><div class="center"><button class="alt" id="drWeak">📌 Ezek a Bevésésbe</button></div><p class="center muted" id="drWeakInfo"></p>` : '<p>Mind ment – szép munka!</p>') +
-      `<div class="center"><button id="drKorNext">${it.final ? 'A kör befejezése' : 'Tovább a gyakorlásban →'}</button></div>`;
-    if ($('drWeak')) $('drWeak').onclick = () => { const r = bvAdd(weak); $('drWeakInfo').textContent = r.added ? `📌 ${r.added} mondat átkerült a Bevésésbe (a szigetben is megmaradt).` : 'Már mind ott van.'; };
-    $('drKorNext').onclick = () => { $('study').classList.remove('drilling'); box.innerHTML = ''; advance(); };
+    const redo = it.redo, sk = it.skipped;
+    let h = `<div class="bv-head"><b>🔁 ${title}</b></div>${dots()}<h4>${redo.length ? '🔁 Még nincs kész' : (it.final ? '🎉 Minden ment!' : '✅ Kész')}</h4><p>Ment: <b>${it.okSet.size}</b> / ${total}${sk.length ? ` · átugorva: ${sk.length} (a következő sziget tanulásában visszajön)` : ''}.</p>`;
+    if (redo.length) h += `<p>Ezeket most újra végigvesszük (1–5. lépés), aztán ${it.final ? '<b>újra jön a záró körkérdezés</b>' : 'a következő körkérdezésben visszajönnek'}:</p><ul>${redo.map(w => `<li>${bzEsc(w.hu)} – <i>${bzEsc(w.it)}</i></li>`).join('')}</ul>`;
+    else if (it.final) h += `<p>${it.big ? 'Az <b>egész sziget</b> ment a nagy záró körben – ez a sziget kész!' : 'A mai adag minden mondata ment a körkérdezésben – a mai bevésés kész.'}</p>`;
+    h += `<div class="center"><button id="drKorNext">${redo.length ? 'Újra bevésem →' : (it.final ? 'A kör befejezése' : 'Tovább →')}</button></div>`;
+    box.innerHTML = h;
+    $('drKorNext').onclick = () => {
+      $('study').classList.remove('drilling'); box.innerHTML = '';
+      if (redo.length) {
+        const add = redo.map(y => drRedoItem(y));
+        sess.items.splice(sess.pos + 1, 0, ...add);
+        if (it.final) sess.items.splice(sess.pos + 1 + add.length, 0, { kor: true, final: true, big: it.big, title: it.title, list: it.list.filter(y => !sk.includes(y)) });
+      } else if (it.final) { try { smKorOk(); } catch {} }
+      advance();
+    };
     return;
   }
-  const y = it.q[it.i], x = drX(y);
-  box.innerHTML = `<div class="bv-head"><b>🔁 ${it.final ? 'Záró körkérdezés – a mai összes új mondat' : 'Körkérdezés – az utolsó 3 új mondat'}</b> · ${it.i + 1} / ${it.q.length}</div>
+  const y = it.q[it.i], x = drX(y), rounds = (y.orig || y).rounds || 0;
+  box.innerHTML = `<div class="bv-head"><b>🔁 ${title}</b> · ${Math.min(it.i + 1, it.q.length)} / ${it.q.length}</div>${dots()}
     <div class="bv-q">${bzEsc(y.hu)}</div><p class="center muted">Fejből, hangosan – csak utána fedd fel.</p>
     <div id="drKr"><div class="center"><button id="drRev">Kimondtam – felfedem</button></div></div>`;
   $('drRev').onclick = () => {
-    $('drKr').innerHTML = `<div class="bv-a">${bzEsc(y.it)}</div><div class="center"><button class="alt" id="drSnd">🔊</button></div><div class="center bv-rate"><button class="bv-good" id="drOk">✅ Ment</button><button class="bv-bad" id="drNo">❌ Nem / akadozva</button></div>`;
+    $('drKr').innerHTML = `<div class="bv-a">${ccH(y.it)}</div><div class="center"><button class="alt" id="drSnd">🔊</button></div><div class="center bv-rate"><button class="bv-good" id="drOk">✅ Ment</button><button class="bv-bad" id="drNo">❌ Nem / akadozva</button></div>`;
     bvPlay(x, 'it', 1); $('drSnd').onclick = () => bvPlay(x, 'it', 1);
-    $('drOk').onclick = () => { bvStopAudio(); if (!it.failed.has(y)) it.ok++; it.i++; drillKor(it); };
+    $('drOk').onclick = () => { bvStopAudio(); it.okSet.add(y); it.i++; drillKor(it); };
     $('drNo').onclick = () => {
-      bvStopAudio(); bvPlay(x, 'it', 1); let left = 8;
-      if (it.failed.has(y)) { if (!it.weak.includes(y)) it.weak.push(y); } else { it.failed.add(y); it.q.push(y); }
-      $('drKr').innerHTML = `<div class="bv-a">${bzEsc(y.it)}</div><p class="center">Olvasd el, mondd el magadban kétszer… <b id="drCd">8</b></p>`;
+      bvStopAudio(); bvPlay(x, 'it', 1);
+      if (it.failed.has(y)) {
+        // kétszer egymás után sem ment → makacs: újra 1–5. lépés, vagy átugrás
+        const brake = rounds >= 3;
+        $('drKr').innerHTML = `<div class="bv-a">${ccH(y.it)}</div><div class="kr-stub"><h4>Makacs kifejezés</h4>
+          <p style="margin:0 0 8px">${brake ? `Ezzel már ${rounds} kört mentünk – most jobb, ha <b>átugrod</b>: a következő sziget tanulásakor visszajön, és a napi ismétlésben is benne marad.` : 'Kétszer egymás után sem ment. Még egyszer végigvesszük az <b>1–5. lépésen</b>, aztán visszajön a körkérdezésbe.'}</p>
+          <div class="center"><button id="drRedo"${brake ? ' class="alt"' : ''}>🔁 Újra bevésem (1–5. lépés)</button><button id="drSkipK"${brake ? '' : ' class="alt"'}>⏭ Átugrom – a következő szigetnél jön</button></div></div>`;
+        $('drRedo').onclick = () => { it.redo.push(y); it.i++; drillKor(it); };
+        $('drSkipK').onclick = () => { drCarryAdd(y); it.skipped.push(y); (sess.skippedK || (sess.skippedK = new Set())).add((y.orig || y).k); it.i++; drillKor(it); };
+        return;
+      }
+      it.failed.add(y); it.q.push(y); let left = 8;
+      $('drKr').innerHTML = `<div class="bv-a">${ccH(y.it)}</div><p class="center">Olvasd el, mondd el magadban kétszer… <b id="drCd">8</b> – a kör végén még egyszer visszajön.</p>`;
       clearInterval(bvTimer); bvTimer = setInterval(() => { left--; if ($('drCd')) $('drCd').textContent = left; if (left <= 0) { clearInterval(bvTimer); it.i++; drillKor(it); } }, 1000);
     };
   };
@@ -6430,8 +6480,9 @@ function imgPrepare(it, dict) {
   $('imgModeWrap').classList.toggle('hidden', !has || dict);
   if (!has || dict) return;
   const mode = imgMode(); $('imgMode').value = mode;
-  if (mode === 'off') return;
   const drilling = !!(sess && sess.drill && (it.kor || (it.drill && !it.drillDone)));
+  document.body.classList.remove('dr-img');
+  if (drilling) { $('imgModeWrap').classList.add('hidden'); if (!drImgOn()) return; } else if (mode === 'off') return;
   const later = !drilling && it.dir !== 'hu-it';          // olasz → magyar: a kép csak a válasszal
   const onlyImg = !drilling && mode === 'only' && it.dir === 'hu-it';
   if (onlyImg) {
@@ -6443,7 +6494,7 @@ function imgPrepare(it, dict) {
     if (tok !== imgTok) return;
     if (!b) { if (onlyImg) { $('question').textContent = it.hu; } return; }
     imgUrl = URL.createObjectURL(b); $('qImgEl').src = imgUrl;
-    const box = $('qImg'); box.classList.toggle('later', later); if (!later) box.classList.remove('hidden'); try { useTrack('img', true); } catch {}
+    const box = $('qImg'); box.classList.toggle('later', later); if (!later) box.classList.remove('hidden'); if (drilling) document.body.classList.add('dr-img'); try { useTrack('img', true); } catch {}
   }).catch(() => {});
 }
 (() => {
@@ -6660,7 +6711,7 @@ async function smFill() {
   sel.innerHTML = all.map(x => `<option value="${vmEsc(x)}">${vmEsc(niceName(x))}</option>`).join('');
   if (def && all.includes(def)) sel.value = def;
   sel.onchange = () => { smSet('slug', sel.value); smSet('day', studyDay()); smRender(); };
-  smRender();
+  smIslLabel(); smRender();
 }
 async function smRender() {
   const host = $('smSteps'), sel = $('smIsl'); if (!host || !sel) return;
@@ -6672,7 +6723,7 @@ async function smRender() {
   const mixDone = st.mix === today && st.mixSlug === slug, mapDone = (() => { try { const k = vmAll(); return Object.entries(k).some(([kk, v]) => (kk === slug || kk.startsWith('f:')) && v && v.at && studyDay(v.at) === today); } catch { return false; } })();
   const steps = [
     { id: 'wu', done: wuDoneToday(), t: '🌅 Ráhangolódás', s: '2 perc · a tegnapi mondatok felidézése', b: 'Indítom' },
-    { id: 'drill', done: !!pairs && fresh === 0 && rev === 0, t: '📌 Bevésés lépésenként', s: pairs ? (fresh || rev ? `${fresh} új mondat${rev ? ' + ' + rev + ' esedékes ebből a szigetből' : ''} · hangosan mondd!` : (newLeftToday() <= 0 ? 'ma elérted a napi új mondat keretet ✓' : 'ebben a szigetben mára nincs több ✓')) : 'a sziget még nincs letöltve – az indítás letölti', b: 'Tanulom' },
+    { id: 'drill', done: !!pairs && fresh === 0 && rev === 0 && st.korPend !== today + '|' + slug, t: '📌 Bevésés lépésenként', s: st.korPend === today + '|' + slug && !fresh && !rev ? 'a záró körkérdezés még hátravan – folytasd!' : pairs ? (fresh || rev ? `${fresh} új mondat${rev ? ' + ' + rev + ' esedékes ebből a szigetből' : ''} · hangosan mondd!` : (newLeftToday() <= 0 ? 'ma elérted a napi új mondat keretet ✓' : 'ebben a szigetben mára nincs több ✓')) : 'a sziget még nincs letöltve – az indítás letölti', b: 'Tanulom' },
     { id: 'mix', done: mixDone, t: '📼 Bevéső hanganyag a mai mondatokból', s: 'lépcsőzetes + teszt-kör a végén', b: 'Elkészítem' },
     { id: 'listen', done: lm >= 5, t: '🎧 Hallgatás ma este és holnap reggel', s: lm ? `ma eddig ${lm} perc` : 'a szünetekben mondd előre olaszul', b: 'Lejátszó' },
     { id: 'due', done: due === 0, t: '🔁 Esedékes ismétlések (minden szigetből)', s: due ? `${due} vár · értékeléssel` : 'nincs esedékes ✓', b: 'Ismétlem' },
@@ -6686,7 +6737,7 @@ async function smGo(id, slug) {
   if (id === 'wu') { try { wuOpen(() => { try { smRender(); } catch {} }); } catch (e) { console.warn(e); } return; }
   if (id === 'drill') {
     smBusy = true; $('status').textContent = 'Sziget betöltése…';
-    try { await openIsland(slug); const m = $('mode'); if (m) { m.value = 'drill'; try { saveSettings(); } catch {} } startSession('drill', true); }
+    try { await openIsland(slug); const m = $('mode'); if (m) { m.value = 'drill'; try { saveSettings(); } catch {} } startSession('drill', true); drAfterStart(slug); }
     catch (e) { $('status').textContent = '⚠️ ' + (e && e.message ? e.message : e); alert('Nem sikerült megnyitni: ' + (e && e.message ? e.message : e)); }
     finally { smBusy = false; }
     return;
@@ -6738,6 +6789,77 @@ function mpExportText() {
   new MutationObserver(sync).observe(out, { attributes: true, attributeFilter: ['class'] });
   window.__mixPlace = t => { (t === 'hallgatas' ? slotA : slotH).appendChild(out); sync(); };
 })();
+
+
+// ============================================================
+// V73 – Okos tanulás: ismételt írás (N×, szétszórva), kép-kapcsoló, makacs mondatok, átvitel, záró kör
+// ============================================================
+var DRW_KEY = 'nyelvisziget-wrn', DRIMG_KEY = 'nyelvisziget-drimg', CARRY_KEY = 'nyelvisziget-carry';
+function drWrN() { let n = 3; try { const v = localStorage.getItem(DRW_KEY); if (v) n = Number(v); } catch {} return [1, 3, 5].includes(n) ? n : 3; }
+function drWrNHtml() { const n = drWrN(); return '<span class="wr-n" role="group" aria-label="Hányszor írd le helyesen">' + [1, 3, 5].map(k => `<button type="button" data-wrn="${k}" class="${k === n ? 'on' : ''}">${k}×</button>`).join('') + '</span>'; }
+function drWrNWire() { document.querySelectorAll('[data-wrn]').forEach(b => b.onclick = () => { try { localStorage.setItem(DRW_KEY, b.dataset.wrn); } catch {} document.querySelectorAll('[data-wrn]').forEach(x => x.classList.toggle('on', x === b)); }); }
+function drWrQueue(x) {
+  if (!sess) return; sess.wrTick = (sess.wrTick || 0) + 1; const n = drWrN();
+  if (n > 1) (sess.wrQ || (sess.wrQ = [])).push({ x, done: 1, n, at: sess.wrTick + 2 });
+}
+function drWrDue(all) { return !!(sess && sess.wrQ && sess.wrQ.some(q => all || q.at <= (sess.wrTick || 0))); }
+function drWrRender(next) {
+  const box = $('drillBox'), q = sess.wrQ[0]; $('study').classList.add('drilling');
+  box.innerHTML = `<div class="bv-head"><b>✍️ Ismételt írás</b> · ${q.done + 1}. a ${q.n}-ből</div><div class="bv-q">${bzEsc(q.x.hu)}</div><p class="center muted">Néhány másik mondat után most újra – fejből, helyesen. Így rögzül igazán.</p><div id="drWr2"></div><div class="center"><button id="drWrNext" disabled>Tovább →</button></div>`;
+  bvWrite(q.x, $('drWr2'), () => { $('drWrNext').disabled = false; });
+  $('drWrNext').onclick = () => { q.done++; sess.wrQ.shift(); if (q.done < q.n) { q.at = (sess.wrTick || 0) + 2; sess.wrQ.push(q); } next(); };
+}
+function drImgOn() { try { return localStorage.getItem(DRIMG_KEY) === '1'; } catch { return false; } }
+function drImgTgl(it) { return it && it.slug && imgHas(it.slug, it.n) ? `<label class="bv-chk muted" style="margin:0 0 6px"><input type="checkbox" id="drImg"${drImgOn() ? ' checked' : ''} onchange="try{localStorage.setItem('nyelvisziget-drimg',this.checked?'1':'0')}catch(e){};window.__drImgRefresh&&window.__drImgRefresh()"> 🖼️ Kép is</label>` : ''; }
+window.__drImgRefresh = () => { try { const d = sess.items[sess.pos]; imgPrepare(d, false); } catch {} };
+function drRedoItem(y) {
+  const o = y.orig || y, b = toItem(o.slug, { hu: o.hu, it: o.it, n: o.n, k: o.k || cardKey(o.hu, o.it) });
+  return Object.assign(b, { dir: 'hu-it', drill: true, dstep: 0, redo: true, orig: o, rounds: (o.rounds || 0) + 1, carry: !!o.carry });
+}
+function drFinalItem() {
+  let list = [...sess.drilled], big = false, title = 'Záró körkérdezés – a mai új mondatok';
+  try {
+    const sl = current && current.slug;
+    if (sl && list.length && list.every(y => y.slug === sl || y.carry)) { const c = countDue(sl); if (c.total && c.seen >= c.total) { list = current.pairs.map(p => Object.assign(toItem(sl, p), { dir: 'hu-it' })).concat(list.filter(y => y.carry)); big = true; title = '🏁 Nagy záró kör – az egész sziget'; } }
+  } catch {}
+  return { kor: true, final: true, big, title, list };
+}
+function drCarryList() { try { const v = JSON.parse(localStorage.getItem(CARRY_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
+function drCarryAdd(y) { const o = y.orig || y, l = drCarryList(), k = o.k || cardKey(o.hu, o.it); if (!l.some(c => c.k === k)) l.push({ slug: o.slug, n: o.n, hu: o.hu, it: o.it, k }); try { localStorage.setItem(CARRY_KEY, JSON.stringify(l)); } catch {} }
+function drAfterStart(slug) {
+  if (!sess || !sess.drill) return;
+  const today = studyDay(), fresh = sess.items.filter(x => x.drill && !x.kor).length;
+  const carry = drCarryList();
+  if (carry.length) {
+    const add = carry.map(c => Object.assign(toItem(c.slug, c), { dir: 'hu-it', drill: true, dstep: 0, redo: true, carry: true, rounds: 0 }));
+    sess.items.unshift(...add); sess.pos = 0; try { localStorage.setItem(CARRY_KEY, '[]'); } catch {}
+    $('status').textContent = `⏭ ${add.length} átvitt makacs mondat jön először (egy korábbi szigetről), utána a mai új mondatok.`;
+    render();
+  }
+  if (fresh || carry.length) smSet('korPend', today + '|' + slug);
+}
+function smKorOk() { const st = smLoad(); if (st.korPend) smSet('korPend', ''); try { smRender(); } catch {} }
+// mappás szigetválasztó
+function smIslLabel() { const sel = $('smIsl'), n = $('smIslName'); if (sel && n) n.textContent = sel.value ? niceName(sel.value) : 'Válassz szigetet…'; }
+function smPickOpen() {
+  const sel = $('smIsl'); if (!sel) return; const all = [...sel.options].map(o => o.value);
+  const groups = new Map();
+  for (const sl of all) { let f = ''; try { f = folderOf(sl); } catch {} const key = f ? (folderPath(f) || folderName(f)) : '📦 Egyéb szigetek'; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(sl); }
+  const keys = [...groups.keys()].sort((a, b) => a.localeCompare(b, 'hu', { numeric: true }));
+  const today = studyDay();
+  let ov = $('smOv'); if (!ov) { ov = document.createElement('div'); ov.id = 'smOv'; ov.className = 'hidden'; ov.innerHTML = '<div id="smSheet" role="dialog" aria-modal="true" aria-label="Szigetválasztó"></div>'; document.body.appendChild(ov); ov.onclick = e => { if (e.target === ov) ov.classList.add('hidden'); }; }
+  const st = l => { try { const x = islandStats(l); return x; } catch { return { seen: 0, total: 0, due: 0, tn: 0, tr: 0 }; } };
+  const tag = sl => { const x = st([sl]); return x.tn || x.tr ? `<small style="color:#9A3A12">ma · ${x.seen}/${x.total || '?'}</small>` : x.total && x.seen >= x.total ? `<small style="color:#1E6B48">${x.seen}/${x.total} ✓</small>` : `<small>${x.seen ? x.seen + '/' + (x.total || '?') : 'új'}</small>`; };
+  $('smSheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:4px 0">Melyik szigetet tanulod?</h3><button type="button" class="alt" id="smPickX" aria-label="Bezárás">✕</button></div>
+    <input type="search" id="smPickQ" placeholder="Keresés: bolt, étterem, telefon…" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #D6E2E6;border-radius:12px;font-size:1rem;margin:6px 0">
+    <div id="smPickL">` + keys.map(k => { const l = groups.get(k).sort((a, b) => niceName(a).localeCompare(niceName(b), 'hu', { numeric: true })), x = st(l), open = l.includes(sel.value);
+      return `<details${open ? ' open' : ''}><summary>${vmEsc(k)}<small>${l.length} sziget · ${x.seen}/${x.total || '?'} gyakorolt</small></summary>` + l.map(sl => `<button type="button" class="sm-isl${sl === sel.value ? ' sel' : ''}" data-sl="${vmEsc(sl)}" data-nm="${vmEsc(niceName(sl).toLowerCase())}"><span>${vmEsc(niceName(sl))}</span>${tag(sl)}</button>`).join('') + '</details>'; }).join('') + '</div>';
+  ov.classList.remove('hidden');
+  $('smPickX').onclick = () => ov.classList.add('hidden');
+  $('smSheet').querySelectorAll('[data-sl]').forEach(b => b.onclick = () => { sel.value = b.dataset.sl; ov.classList.add('hidden'); smSet('slug', sel.value); smSet('day', studyDay()); smIslLabel(); smRender(); });
+  $('smPickQ').oninput = () => { const q = $('smPickQ').value.trim().toLowerCase(); $('smSheet').querySelectorAll('details').forEach(dd => { let any = false; dd.querySelectorAll('[data-sl]').forEach(b => { const hit = !q || b.dataset.nm.includes(q) || dd.querySelector('summary').textContent.toLowerCase().includes(q); b.style.display = hit ? '' : 'none'; any = any || hit; }); dd.style.display = any ? '' : 'none'; if (q && any) dd.open = true; }); };
+}
+(() => { if ($('smIslBtn')) $('smIslBtn').onclick = smPickOpen; })();
 
 // ============================================================
 // INDÍTÁS
