@@ -1,5 +1,5 @@
 // Kétnyelvű olvasó – offline gyorsítótár
-var VERSION = "olvaso-v1";
+var VERSION = "olvaso-v2";
 var CORE = [
   "./",
   "index.html",

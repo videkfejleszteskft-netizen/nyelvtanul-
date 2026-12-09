@@ -88,6 +88,11 @@ select { border: 1px solid var(--line); border-radius: 8px; background: var(--su
 .note { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
 pre.fmt { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 12.5px; overflow-x: auto; margin: 6px 0 0; }
 .msg { font-size: 13px; color: var(--accent); min-height: 1em; }
+.lib { display: grid; gap: 8px; }
+.lib button { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; }
+.lib button.cur { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.lib .t { font-weight: 600; }
+.lib .s { color: var(--muted); font-size: 12.5px; }
 .toast { position: fixed; left: 50%; bottom: calc(110px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
   background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 10px; font-size: 13px; z-index: 30; max-width: 90vw; }
 @media (prefers-reduced-motion: no-preference) { .pair { animation: fade .18s ease-out; } @keyframes fade { from { opacity: .3 } to { opacity: 1 } } }
@@ -131,6 +136,14 @@ pre.fmt { background: var(--surface); border: 1px solid var(--line); border-radi
       <h2>Könyv és beállítások</h2>
       <button class="btn" id="closePanel">Bezár</button>
     </div>
+
+    <section>
+      <h3>Könyvtár</h3>
+      <div id="libList" class="lib"></div>
+      <div class="row" style="margin-top:8px"><button class="btn" id="libRefresh">Lista frissítése</button></div>
+      <p class="msg" id="libMsg"></p>
+      <p class="note">Az itt látható könyvek a GitHub-repó <code>konyvek</code> mappájából jönnek. Amit oda feltöltesz a gépről, minden eszközön megjelenik.</p>
+    </section>
 
     <section id="installSec" hidden>
       <h3>Telepítés</h3>
@@ -271,7 +284,7 @@ Kint esett az eső.</pre>
   try { Object.assign(prefs, JSON.parse(store("olv.prefs") || "{}")); } catch (e) {}
   pos = parseInt(store("olv.pos") || "0", 10) || 0;
 
-  function savePos() { store("olv.pos", String(pos)); }
+  function savePos() { store("olv.pos", String(pos)); if (book.src) store("olv.pos:" + book.src, String(pos)); }
   function savePrefs() { store("olv.prefs", JSON.stringify(prefs)); }
   function saveBook() {
     if (book.sample) return Promise.resolve(true);
@@ -368,6 +381,99 @@ Kint esett az eső.</pre>
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
 
+  // ---- library: books from the GitHub repo's "konyvek" folder ----
+  var LIB = (function () {
+    var m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    var parts = location.pathname.split("/").filter(Boolean);
+    if (parts.length && /\.html?$/i.test(parts[parts.length - 1])) parts.pop();
+    if (m && parts.length) return { owner: m[1], repo: parts[0], dir: parts.slice(1).concat("konyvek").join("/") };
+    return { owner: "videkfejleszteskft-netizen", repo: "nyelvtanul-", dir: "Ketnyelvu-olvaso-PWA/konyvek" };
+  })();
+  var library = [];
+  try { library = JSON.parse(store("olv.lib") || "[]") || []; } catch (e) { library = []; }
+
+  function baseName(name) {
+    return name.replace(/\.[^.]+$/, "").replace(/[_\- ]*(rész|resz|part)?[_\- ]*\d+$/i, "").trim() || name;
+  }
+  function pretty(s) { return s.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim(); }
+
+  function fetchLibrary() {
+    var url = "https://api.github.com/repos/" + encodeURIComponent(LIB.owner) + "/" + encodeURIComponent(LIB.repo) +
+      "/contents/" + LIB.dir.split("/").map(encodeURIComponent).join("/");
+    return fetch(url, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } }).then(function (r) {
+      if (r.status === 404) return [];
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (list) {
+      var groups = {};
+      (Array.isArray(list) ? list : []).forEach(function (f) {
+        if (f.type !== "file" || !/\.(txt|json)$/i.test(f.name) || /^(olvass|readme)/i.test(f.name)) return;
+        var id = baseName(f.name);
+        (groups[id] = groups[id] || []).push({ name: f.name, url: f.download_url, sha: f.sha });
+      });
+      library = Object.keys(groups).sort(function (a, b) { return a.localeCompare(b, "hu"); }).map(function (id) {
+        var files = groups[id].sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); });
+        return { id: id, title: pretty(id), files: files, sig: files.map(function (f) { return f.sha; }).join(",") };
+      });
+      store("olv.lib", JSON.stringify(library));
+      renderLibrary();
+      return library;
+    });
+  }
+
+  function renderLibrary() {
+    var box = $("libList"); box.innerHTML = "";
+    if (!library.length) {
+      var p = document.createElement("p"); p.className = "note";
+      p.textContent = "Még nincs könyv a konyvek mappában.";
+      box.appendChild(p); return;
+    }
+    library.forEach(function (b) {
+      var btn = document.createElement("button");
+      if (book.src === b.id) btn.className = "cur";
+      var t = document.createElement("span"); t.className = "t"; t.textContent = (book.src === b.id && book.title) ? book.title : b.title;
+      var s = document.createElement("span"); s.className = "s";
+      var saved = parseInt(store("olv.pos:" + b.id) || "", 10);
+      s.textContent = b.files.length + (b.files.length > 1 ? " rész" : " fájl") +
+        (book.src === b.id ? " · most ezt olvasod" : (saved >= 0 ? " · elkezdve" : ""));
+      btn.appendChild(t); btn.appendChild(s);
+      btn.addEventListener("click", function () {
+        $("libMsg").textContent = "Betöltés…";
+        openLibBook(b).then(function () { $("libMsg").textContent = ""; closePanel(); })
+          .catch(function () { $("libMsg").textContent = "Nem sikerült letölteni. Van internet?"; });
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function openLibBook(entry) {
+    return Promise.all(entry.files.map(function (f) {
+      return fetch(f.url + "?v=" + f.sha, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("http"); return r.text(); });
+    })).then(function (texts) {
+      var title = "", items = [];
+      texts.forEach(function (t) { var p = parseText(t); if (!title) title = p.title; items = items.concat(p.items); });
+      if (!items.length) throw new Error("empty");
+      var same = book.src === entry.id;
+      book = { title: title || entry.title, items: items, src: entry.id, sig: entry.sig };
+      pos = same ? pos : (parseInt(store("olv.pos:" + entry.id) || "0", 10) || 0);
+      revealed = false; savePos(); buildChapters(); render(); renderLibrary();
+      return saveBook();
+    });
+  }
+
+  function syncLibrary(startup) {
+    $("libMsg").textContent = startup ? "" : "Frissítés…";
+    return fetchLibrary().then(function () {
+      $("libMsg").textContent = startup ? "" : (library.length ? "" : "A konyvek mappa üres vagy még nincs létrehozva.");
+      var cur = book.src && library.filter(function (b) { return b.id === book.src; })[0];
+      if (cur && cur.sig !== book.sig) {
+        return openLibBook(cur).then(function () { toast("A könyv frissült: " + book.items.length + " mondatpár."); });
+      }
+      if (startup && book.sample && library.length === 1) return openLibBook(library[0]);
+      if (startup && book.sample && library.length > 1) openPanel();
+    }).catch(function () { if (!startup) $("libMsg").textContent = "Most nem érem el a könyvtárat (nincs internet?)."; });
+  }
+
   // ---- view ----
   var toastTimer = null;
   function toast(t) { var el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; }, 3000); }
@@ -428,7 +534,7 @@ Kint esett az eső.</pre>
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
   }, { passive: true });
 
-  function openPanel() { $("panel").hidden = false; $("chapSelect").selectedIndex = -1; }
+  function openPanel() { $("panel").hidden = false; $("chapSelect").selectedIndex = -1; renderLibrary(); }
   function closePanel() { $("panel").hidden = true; }
   $("openPanel").addEventListener("click", openPanel);
   $("closePanel").addEventListener("click", closePanel);
@@ -472,7 +578,11 @@ Kint esett az eső.</pre>
   openDB().then(function () { return idbGet("book"); }).then(function (b) {
     if (!b) { try { b = JSON.parse(store("olv.book") || "null"); } catch (e) { b = null; } }
     if (b && b.items && b.items.length) { book = b; buildChapters(); render(); }
+    renderLibrary();
+    syncLibrary(true);
   });
+  $("libRefresh").addEventListener("click", function () { syncLibrary(false); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && book.src) syncLibrary(true); });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
