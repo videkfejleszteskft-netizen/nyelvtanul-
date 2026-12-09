@@ -1,0 +1,33 @@
+# Kétnyelvű olvasó – telefonos app (PWA)
+
+## Mi van a csomagban
+- `index.html` – maga az app
+- `manifest.webmanifest` – név, ikon, teljes képernyős megjelenés
+- `sw.js` – offline működés (az első megnyitás után internet nélkül is fut)
+- `icons/` – a kezdőképernyő ikonjai
+
+## 1. Feltöltés egy webcímre (egyszer kell)
+A telefon csak **https** címről telepít appot, ezért a mappát fel kell tenni egy ingyenes tárhelyre. A fájlokat egyben, a mappaszerkezetet megtartva töltsd fel.
+
+**GitHub Pages:**
+1. Hozz létre egy új, nyilvános repót (pl. `olvaso`).
+2. *Add file → Upload files*: húzd be a csomag tartalmát (az `icons` mappát is).
+3. *Settings → Pages → Branch: main / (root) → Save*.
+4. Pár perc múlva elérhető itt: `https://<felhasználónév>.github.io/olvaso/`
+
+Más statikus tárhely (Netlify, Cloudflare Pages stb.) is jó.
+
+## 2. Telepítés a telefonra
+- **Android (Chrome):** nyisd meg a címet → *Menü* gomb az appban → **Hozzáadás a kezdőképernyőhöz**, vagy a Chrome ⋮ menüjében *Alkalmazás telepítése*.
+- **iPhone (Safari):** nyisd meg a címet → Megosztás ikon → **Főképernyőhöz adás**.
+
+Ezután saját ikonnal, böngészősáv nélkül indul, és offline is működik.
+
+## Különbség az eredeti artifacthoz képest
+- A könyv és az olvasási hely **a telefonon** tárolódik, nincs automatikus szinkron a claude.ai-on keresztül.
+- Másik eszközre vinni: *Menü → Könyv és hely mentése fájlba*, majd a másik eszközön *Új könyv megnyitása* ezzel a fájllal – ott folytatod, ahol abbahagytad.
+- Új: téma választó (rendszer / világos / sötét).
+- A fájlformátum ugyanaz: a meglévő .txt és .json könyveid változtatás nélkül betölthetők.
+
+## Frissítés
+Ha módosítod az appot, a `sw.js` elején írd át a `VERSION` értékét (pl. `olvaso-v2`), és töltsd fel újra. A telefon a következő megnyitáskor frissít.
