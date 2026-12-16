@@ -494,7 +494,7 @@ input,select,textarea{border-radius:10px}
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#35BCAE"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#184B46" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#35BCAE" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#35BCAE" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>EN</b> English</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
  <button type="button" id="gearBtn" aria-label="SETTINGS – beállítások"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
- <span class="ver" title="Programverzió">EN V58</span>
+ <span class="ver" title="Programverzió">EN V59</span>
 </header>
 <nav class="tabs v71" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" class="main plantab" data-tab="terv" title="terv"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span class="tl">PLAN</span><span class="ts">terv</span><span id="tbPlan" hidden></span></button>
@@ -5963,6 +5963,23 @@ const stEsc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
 const stRich = t => stEsc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
 const stPlain = t => String(t || '').replace(/\*\*?/g, '');
 var stCur = null;
+function stAutoBold(c) {
+  const story = String(c.story || ''); if (/\*\*[^*]+\*\*/.test(story)) return story;
+  const strip = t => stPlain(t).replace(/^[«»"„”“¿¡\s]+|[.!?…,;:«»"„”“\s]+$/g, '').trim();
+  const cands = new Set();
+  for (const l of c.lines || []) { const t = strip(l.it); cands.add(t); t.split(/[.?!:;]\s+/).forEach(q => cands.add(strip(q))); }
+  try { const ss = stCur && stCur.all && stCur.all.get(c.src || stCur.slug); if (ss) ss.forEach(x => x.pairs.forEach(p => { const t = strip(p.it); cands.add(t); t.split(/[.?!:;]\s+/).forEach(q => cands.add(strip(q))); })); } catch {}
+  for (const g of c.gloss || []) { const w = strip(g.w); cands.add(w); const core = w.replace(/^(il|lo|la|i|gli|le|un|uno|una|the|a|an|to)\s+|^(l'|un')/i, ''); if (core.length > 3) cands.add(core); }
+  const low = story.toLowerCase(), mark = new Array(story.length).fill(false), spans = [], L = ch => /[\p{L}\p{N}]/u.test(ch || '');
+  [...cands].filter(x => x && x.length > 2).sort((a, b) => b.length - a.length).forEach(t => {
+    const tl = t.toLowerCase(); let i = 0;
+    while ((i = low.indexOf(tl, i)) >= 0) { const e = i + tl.length;
+      if (!L(story[i - 1]) && !L(story[e]) && !mark.slice(i, e).some(Boolean)) { for (let k = i; k < e; k++) mark[k] = true; spans.push([i, e]); }
+      i = e; }
+  });
+  let out = story; spans.sort((a, b) => b[0] - a[0]); for (const [a, b] of spans) out = out.slice(0, a) + '**' + out.slice(a, b) + '**' + out.slice(b);
+  return out;
+}
 function stSibs(slug) {
   const f = (() => { try { return folderOf(slug); } catch { return ''; } })(); if (!f) return { key: slug, members: [slug] };
   let sibs = []; try { sibs = uniqueSlugs([...librarySlugs(), ...allProgSlugs(), ...Object.keys(stData.isl)]).filter(x => { try { return folderOf(x) === f; } catch { return false; } }); } catch {}
@@ -5995,7 +6012,7 @@ async function stOpen(slug) {
   const sp = stKeyFor(slug);
   stEnsureDom(); stCur = { slug, key: sp.key, members: sp.members, secs: null, all: null }; $('stOv').classList.remove('hidden'); stRender();
   const all = new Map(); for (const m of sp.members) { try { const ss = await plSections(m); if (ss && ss.length) all.set(m, ss); } catch {} }
-  if (stCur && stCur.slug === slug) { stCur.all = all; stCur.secs = all.get(slug) || []; stRenderNew(); }
+  if (stCur && stCur.slug === slug) { stCur.all = all; stCur.secs = all.get(slug) || []; const op = [...document.querySelectorAll('#stSheet details.st-ch')].map(x => x.open), sc = $('stSheet').scrollTop; stRender(); document.querySelectorAll('#stSheet details.st-ch').forEach((x, i) => { if (i < op.length) x.open = op[i]; }); $('stSheet').scrollTop = sc; }
   try { useMark && useMark('ai'); } catch {}
 }
 function stParse(raw) {
@@ -6075,7 +6092,7 @@ function stRender() {
     const last = i === chs.length - 1;
     h += `<details class="st-ch" data-ci="${i}"${last ? ' open' : ''}><summary>${i + 1}. fejezet – ${stEsc(c.title || 'cím nélkül')}<small>${c.src && key.startsWith('f:') ? stEsc(niceName(c.src)) + ' · ' : ''}${new Date(c.at).toLocaleDateString('hu-HU')} · ${c.gloss.length} szó · ${c.lines.length} mondat</small></summary><div class="st-in">`;
     h += `<div class="center"><button type="button" class="alt" data-a="read">🔊 Felolvasás</button><button type="button" class="alt" data-a="blur">🙈 Csak hallgatom</button><button type="button" class="alt" data-a="cz">🕳 Kihagyásos olvasás</button></div>`;
-    h += `<div class="ai-story" data-a="txt">${c.story.split(/\n+/).filter(x => x.trim()).map(pp => `<p style="margin:0 0 8px">${stRich(pp)}</p>`).join('')}</div>`;
+    h += `<div class="ai-story" data-a="txt">${stAutoBold(c).split(/\n+/).filter(x => x.trim()).map(pp => `<p style="margin:0 0 8px">${stRich(pp)}</p>`).join('')}</div>`;
     if (c.gloss.length) h += `<h4>🔑 Szójegyzék</h4><table class="st-gl">${c.gloss.map((g, k) => `<tr><td><button type="button" class="alt" data-w="${k}" style="margin:0 4px 0 0;padding:2px 8px;min-height:0">🔊</button>${stEsc(g.w)}</td><td>${stEsc(g.hu)}${g.mem ? `<div class="st-mem">🧠 ${stRich(g.mem)}</div>` : ''}</td></tr>`).join('')}</table><div class="center"><button type="button" class="alt" data-a="voc">🧠 Szavak a Szótanulóba (mondattal + emlékeztetővel)</button></div>`;
     if (c.gram) h += `<h4>📐 Nyelvtan</h4><div style="white-space:pre-wrap;line-height:1.5">${stRich(c.gram)}</div>`;
     if (c.quiz.length) h += `<h4>❓ Kvíz – válaszolj ${'angolul'}, egész mondatban</h4>${c.quiz.map((q, k) => `<div class="st-q"><button type="button" class="alt" data-q="${k}" style="margin:0">🔊</button><div style="flex:1"><div>${stRich(q)}</div><input type="text" data-qa="${k}" value="${stEsc((c.ans || [])[k] || '')}" placeholder="A válaszod…" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>`).join('')}<div class="center"><button type="button" class="alt" data-a="quiz">📋 Válaszaim ellenőrzése a Claude-dal</button></div>`;
