@@ -363,6 +363,40 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
 #smOv{position:fixed;inset:0;z-index:9998;background:rgba(18,48,58,.45);display:flex;align-items:flex-end;justify-content:center}
 #smOv.hidden{display:none}
 /* V77 – 📖 Történetek a szigethez (LoreBind-módszer) */
+/* V83 – 📚 Kétnyelvű olvasó a Sayback-ben */
+#rdOv{position:fixed;inset:0;z-index:9997;background:#F3F7F8;display:flex;justify-content:center}
+#rdOv.hidden{display:none}
+#rdApp{width:100%;max-width:760px;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top,0) 16px 0;box-sizing:border-box}
+#rdApp .rd-head{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #D6E2E6}
+#rdApp .rd-where{flex:1;min-width:0}
+#rdApp .rd-book{font-weight:700;color:#12303A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rdApp .rd-chap{color:#5B6B73;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rdApp .rd-head button{margin:0;padding:8px 10px;min-height:40px}
+#rdStage{min-height:0;width:100%;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:20px 0;touch-action:pan-y}
+#rdPrevCtx{color:#5B6B73;font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--rdsize,1.45rem)*.68);line-height:1.5;opacity:.75}
+#rdApp .rd-lang{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#5B6B73;font-weight:700}
+#rdIt{font-family:Georgia,"Times New Roman",serif;font-size:var(--rdsize,1.45rem);line-height:1.5;color:#12303A}
+#rdHu{font-size:calc(var(--rdsize,1.45rem)*.86);line-height:1.55;color:#0B4F59;cursor:pointer}
+#rdHu.veiled{color:transparent;background:#D6E2E6;border-radius:8px;user-select:none}
+#rdHu.veiled::after{content:"Koppints a fordításhoz";color:#5B6B73;font-size:13px;display:block;padding:8px 10px}
+#rdHu.veiled>span{display:none}
+#rdApp .rd-rule{height:1px;background:#D6E2E6;width:48px}
+#rdChapMark{font-family:Georgia,serif;font-style:italic;color:#0F6B78}
+#rdApp .rd-foot{display:grid;gap:8px;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0));border-top:1px solid #D6E2E6}
+#rdApp .rd-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+#rdApp .rd-nav button{margin:0;min-height:48px}
+#rdCount{font-variant-numeric:tabular-nums;color:#5B6B73;font-size:.85rem;text-align:center;min-width:7ch}
+#rdSeek{width:100%;accent-color:#0F6B78}
+#rdApp .rd-tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#rdApp .rd-tools button{margin:0;padding:6px 10px;min-height:38px;font-size:.9rem}
+#rdSheet{position:absolute;inset:0;background:rgba(18,48,58,.45);display:flex;justify-content:flex-end;z-index:2}
+#rdSheet.hidden{display:none}
+#rdSheet>div{background:#fff;width:min(420px,100%);height:100%;overflow:auto;padding:16px 18px 28px;box-sizing:border-box}
+#rdSheet h4{margin:16px 0 6px}
+#rdLib{display:grid;gap:8px}
+#rdLib button{text-align:left;display:grid;gap:2px;margin:0;background:#fff;color:#12303A;border:1px solid #D6E2E6;border-radius:12px;padding:12px 14px;box-shadow:none}
+#rdLib button.cur{border-color:#0F6B78;box-shadow:inset 3px 0 0 #0F6B78}
+#rdLib small{color:#5B6B73}
 #stOv{position:fixed;inset:0;z-index:9998;background:rgba(18,48,58,.45);display:flex;align-items:flex-end;justify-content:center}
 #stOv.hidden{display:none}
 #stSheet{background:#fff;width:100%;max-width:720px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:12px 16px 28px;box-sizing:border-box}
@@ -494,7 +528,7 @@ input,select,textarea{border-radius:10px}
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#35BCAE"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#184B46" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#35BCAE" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#35BCAE" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>IT</b> Italiano</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
  <button type="button" id="gearBtn" aria-label="SISTEMA – beállítások"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
- <span class="ver" title="Programverzió">V82</span>
+ <span class="ver" title="Programverzió">V83</span>
 </header>
 <nav class="tabs v71" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" class="main plantab" data-tab="terv" title="terv"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span class="tl">IL PIANO</span><span class="ts">terv</span><span id="tbPlan" hidden></span></button>
@@ -550,7 +584,7 @@ input,select,textarea{border-radius:10px}
   <label class="muted">Értékelés <select id="hfRate"><option value="wait">a válasz után vár, amíg koppintok (ajánlott)</option><option value="auto">5 mp-ig vár, utána magától „Jól ment”</option><option value="none">nincs – csak hallgatás, a haladás NEM mentődik</option></select></label></div>
 <details class="help" style="margin-top:10px"><summary>A gyakorlóképernyő használata</summary>
 <ol><li>Nézd meg a kérdést, és <b>mondd ki hangosan</b> a választ – csak utána nyomd meg a „Válasz felfedése” gombot.</li><li>Hasonlítsd össze, és <b>értékelj őszintén</b>: ha gondolkodni kellett, az „Nehéz”.</li></ol>
-<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>📌 <b>Bevésés csoportokban (V82)</b>: az Okos tanulásban a mondatok 3-as csoportokban jönnek (a maradék 1–2 az utolsó csoporthoz kerül, pl. 11 mondat = 3+3+5). Csoportonként: lépésenként bevésés → a beállított számú leírás → záró kör; csak ha minden ment, jön a következő csoport. Ha félbehagyod, legközelebb onnan folytatja (a félkész csoport kész mondatai a záró körbe kerülnek). A 🔁 RIPASSO-ban csak a már átvett mondatok vannak.</li><li>🎧 <b>Hallgatás ismétlésből (V80)</b>: a „Mai ismétlések” és az „esedékes” hanganyag csak a már átvett mondatokat tartalmazza – a mai új mondatokat előbb az 🚀 Okos tanulásban vésd be, utána kerülnek a hallgatásba (a „ma átvettek” közé).</li><li>📖 <b>Történetek a szigethez</b> (V79: az emlékeztetők a kiejtésre épülnek, a hangsúlyos szótag nagybetűvel) (🏝️ ISOLE → a sziget sorában „📖 Történetek”; egy mappán belül – pl. 06D 1., 2., 3. rész – egy közös történet, fejezetenként választod a részt): folytatásos, LoreBind-stílusú fejezetek a sziget kifejezéseiből – Claude írja (kérés másolása → válasz visszamásolása). A fejezetek a szigethez tartoznak, a szereplők visszatérnek; felolvasás, szójegyzék emlékeztetőkkel, kvíz (a válaszaidat a Claude ellenőrzi), az új mondatok egy gombbal a 📌 Bevésésbe – a sziget nevével.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🏛️ <b>Memóriapalota</b> (PALAZZO csempe): a mondatokat egy ismert útvonal állomásaira teszed élénk jelenetekkel, aztán fejben végigsétálsz – előre és visszafelé. A mai lecke egy gombbal oda kerül.</li><li>⚡ <b>Mini-nap</b> (a terv tetején): ha csak 2 perced van – 3 palota-állomás vagy 5 ismétlés, és a lánc nem szakad meg.</li><li>📦 <b>Heti előkészítés</b> (vasárnapra ideális): a következő napok leckéi előre a palotákba, jelenetekkel.</li><li>🧯 <b>Adósságfék</b> (⚙️): ha sok ismétlés gyűlt fel, kevesebb új mondat jön, amíg le nem dolgozod; a 🎯 Focus egyszerre csak a 20 legfontosabbat mutatja.</li><li>📼 <b>Bevéső hanganyag</b> (Mai lecke kártya): a mai lecke mondataiból lépcsőzetes hanganyag, a hosszú mondatok a végükről felépítve, a végén teszt-körrel. A szünetben mindig mondd ki előre!</li><li>🖼️ <b>Képek a mondatokhoz</b> (Sayback Image Generator): a kártya fölött a kép. Választható: „kép + magyar → olaszul” vagy „csak kép → olaszul” (a magyar a válasznál jelenik meg). Koppintásra nagyobb.</li><li>🗺️ <b>Szókincstérkép</b> (🏝️ ISOLE fül és a Mai lecke kártya): a sziget szavait fejből rendezed ágakba; a program súg és ellenőriz. 📊 A ⚙️ SISTEMA fülön látod, melyik funkciót mennyit használod.</li><li>🚀 <b>Okos tanulás (V73)</b>: a bevésésben az írás 1×/3×/5× helyesen, szétszórva; „🖼️ Kép is” kapcsoló; körkérdezésben ha egy mondat kétszer egymás után sem megy, újra végigveszed az 1–5. lépésen (3 kör után átugorhatod – a következő szigetnél visszajön); a nap végén záró körkérdezés, a sziget utolsó részénél nagy záró kör az egész szigetre. Kész csak akkor, ha minden ment.</li><li>🚀 <b>Okos tanulás</b> (🗺️ terv teteje): válassz szigetet, és haladj fentről lefelé – ráhangolódás → bevésés → bevéső hanganyag → hallgatás → esedékes ismétlések → másnap szókincstérkép.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
+<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>📚 <b>Kétnyelvű olvasó (V83)</b> (🏝️ ISOLE fül teteje): olasz–magyar könyvek mondatpáronként, a GitHub <code>Ketnyelvu-olvaso-PWA/konyvek</code> mappájából. Lapozás gombbal, húzással vagy nyilakkal; 🔊 felolvasás; magyar elrejtése; 📌 a mondat a Bevésésbe; a hely bejelentkezve gépen és telefonon is ugyanott van.</li><li>📌 <b>Bevésés csoportokban (V82)</b>: az Okos tanulásban a mondatok 3-as csoportokban jönnek (a maradék 1–2 az utolsó csoporthoz kerül, pl. 11 mondat = 3+3+5). Csoportonként: lépésenként bevésés → a beállított számú leírás → záró kör; csak ha minden ment, jön a következő csoport. Ha félbehagyod, legközelebb onnan folytatja (a félkész csoport kész mondatai a záró körbe kerülnek). A 🔁 RIPASSO-ban csak a már átvett mondatok vannak.</li><li>🎧 <b>Hallgatás ismétlésből (V80)</b>: a „Mai ismétlések” és az „esedékes” hanganyag csak a már átvett mondatokat tartalmazza – a mai új mondatokat előbb az 🚀 Okos tanulásban vésd be, utána kerülnek a hallgatásba (a „ma átvettek” közé).</li><li>📖 <b>Történetek a szigethez</b> (V79: az emlékeztetők a kiejtésre épülnek, a hangsúlyos szótag nagybetűvel) (🏝️ ISOLE → a sziget sorában „📖 Történetek”; egy mappán belül – pl. 06D 1., 2., 3. rész – egy közös történet, fejezetenként választod a részt): folytatásos, LoreBind-stílusú fejezetek a sziget kifejezéseiből – Claude írja (kérés másolása → válasz visszamásolása). A fejezetek a szigethez tartoznak, a szereplők visszatérnek; felolvasás, szójegyzék emlékeztetőkkel, kvíz (a válaszaidat a Claude ellenőrzi), az új mondatok egy gombbal a 📌 Bevésésbe – a sziget nevével.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🏛️ <b>Memóriapalota</b> (PALAZZO csempe): a mondatokat egy ismert útvonal állomásaira teszed élénk jelenetekkel, aztán fejben végigsétálsz – előre és visszafelé. A mai lecke egy gombbal oda kerül.</li><li>⚡ <b>Mini-nap</b> (a terv tetején): ha csak 2 perced van – 3 palota-állomás vagy 5 ismétlés, és a lánc nem szakad meg.</li><li>📦 <b>Heti előkészítés</b> (vasárnapra ideális): a következő napok leckéi előre a palotákba, jelenetekkel.</li><li>🧯 <b>Adósságfék</b> (⚙️): ha sok ismétlés gyűlt fel, kevesebb új mondat jön, amíg le nem dolgozod; a 🎯 Focus egyszerre csak a 20 legfontosabbat mutatja.</li><li>📼 <b>Bevéső hanganyag</b> (Mai lecke kártya): a mai lecke mondataiból lépcsőzetes hanganyag, a hosszú mondatok a végükről felépítve, a végén teszt-körrel. A szünetben mindig mondd ki előre!</li><li>🖼️ <b>Képek a mondatokhoz</b> (Sayback Image Generator): a kártya fölött a kép. Választható: „kép + magyar → olaszul” vagy „csak kép → olaszul” (a magyar a válasznál jelenik meg). Koppintásra nagyobb.</li><li>🗺️ <b>Szókincstérkép</b> (🏝️ ISOLE fül és a Mai lecke kártya): a sziget szavait fejből rendezed ágakba; a program súg és ellenőriz. 📊 A ⚙️ SISTEMA fülön látod, melyik funkciót mennyit használod.</li><li>🚀 <b>Okos tanulás (V73)</b>: a bevésésben az írás 1×/3×/5× helyesen, szétszórva; „🖼️ Kép is” kapcsoló; körkérdezésben ha egy mondat kétszer egymás után sem megy, újra végigveszed az 1–5. lépésen (3 kör után átugorhatod – a következő szigetnél visszajön); a nap végén záró körkérdezés, a sziget utolsó részénél nagy záró kör az egész szigetre. Kész csak akkor, ha minden ment.</li><li>🚀 <b>Okos tanulás</b> (🗺️ terv teteje): válassz szigetet, és haladj fentről lefelé – ráhangolódás → bevésés → bevéső hanganyag → hallgatás → esedékes ismétlések → másnap szókincstérkép.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
 </section>
 
 <section data-tab="terv" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>A napi tanulásod egy helyen: a hanganyagod lejátszója, a 🚀 Okos tanulás öt lépése, a mai lecke, a napi cél és az, hogy mikorra éred el a szinted.</p><span class="hb">Miért jó?</span><p>Nem kell azon gondolkodnod, mit csinálj: a lépések sorrendje a leghatékonyabb – fejből előhívás, térközös ismétlés, összekevert kérdezés, hallgatás alvás előtt és után.</p><span class="hb">Hogyan használd?</span><ol><li>A sziget nevére koppintva válaszd ki, mit tanulsz – alapból a mai lecke szigete van kiválasztva.</li><li>Haladj fentről lefelé, mindig a kiemelt lépéssel. A pipák maguktól kerülnek ki.</li><li>A bevésés akkor kész, ha a záró körkérdezésben minden mondat ment. Ami kétszer egymás után sem megy, azt újra végigveszed; 3 kör után átugorhatod.</li><li>Kevés időd van? „Csak 2 percem van – mini-nap”: így sem szakad meg a sorozatod.</li><li>A „Hol tartok?” résznél állítod be, melyik szigetnél tartasz és milyen sorrendben haladsz.</li></ol></div></details></section>
@@ -989,6 +1023,7 @@ input,select,textarea{border-radius:10px}
  <div class="row"><label>Sziget<br><select id="vmIsl"></select></label></div>
  <div class="center"><button type="button" id="vmGo">🗺️ Térkép megnyitása</button></div>
  <p class="muted" id="vmList"></p></section>
+<section data-tab="konyvtar" class="box" id="rdCard"><h3>📚 Kétnyelvű olvasó</h3><p class="muted" style="margin:4px 0 10px">Olasz–magyar mondatpárok mondatonként – könyvek a GitHub <code>Ketnyelvu-olvaso-PWA/konyvek</code> mappájából. Felolvasás, magyar elrejtése, a mondat egy gombbal a Bevésésbe; az olvasási hely bejelentkezve minden eszközön megmarad.</p><div class="center"><button type="button" id="rdOpenBtn">📚 Olvasás folytatása</button></div><p class="muted center" id="rdCardInfo" style="margin:6px 0 0"></p></section>
 <section data-tab="konyvtar" class="box"><h3>Nyelvi sziget-könyvtár (felhő)</h3>
  <div class="row" id="quickMode"><label>Tanulási mód – ezzel nyílnak meg a szigetek<br><select id="modeQ"></select></label><label style="max-width:150px">Új mondat naponta<br><input id="newLimitQ" type="number" min="0" max="100"></label></div>
  <p class="muted">Az egyszer megnyitott sziget a készüléken marad, és internet nélkül is használható.</p>
@@ -1465,7 +1500,7 @@ async function flush() {
   const ids = [...dirty]; dirty.clear(); saveJSON('nyelvisziget-dirty', []);
   try {
     const now = new Date().toISOString();
-    const rows = ids.map(id => ({ user_id: auth.user.id, island_id: id, progress: id === STATS_ID ? stats : id === FOLDERS_ID ? folderData : id === BEVES_ID ? bv : id === STORY_ID ? stData : id.startsWith('vocab:') ? vCloudPayload(id) : getProg(id), updated_at: now }));
+    const rows = ids.map(id => ({ user_id: auth.user.id, island_id: id, progress: id === STATS_ID ? stats : id === FOLDERS_ID ? folderData : id === BEVES_ID ? bv : id === STORY_ID ? stData : id === RD_ID ? rdPos : id.startsWith('vocab:') ? vCloudPayload(id) : getProg(id), updated_at: now }));
     const { error } = await client.from('learning_progress').upsert(rows, { onConflict: 'user_id,island_id' });
     if (error) throw error;
     $('authStatus').textContent = 'Bejelentkezve: ' + auth.user.email + '. Felhőbe mentve: ' + new Date().toLocaleTimeString();
@@ -1489,6 +1524,7 @@ async function pullAll() {
     if (r.island_id === FOLDERS_ID) { applyRemoteFolders(r.progress); continue; }
     if (r.island_id === BEVES_ID) { bvMerge(r.progress); continue; }
     if (r.island_id === STORY_ID) { stMerge(r.progress); continue; }
+    if (r.island_id === RD_ID) { rdMerge(r.progress); continue; }
     if (String(r.island_id).startsWith('vocab:')) { vApplyRemote(r.island_id, r.progress); continue; }
     const { merged, remoteStale } = mergeProg(getProg(r.island_id), normalizeRemote(r.progress));
     progress[r.island_id] = merged;
@@ -1501,6 +1537,7 @@ async function pullAll() {
   for (const id of vLocalCloudIds()) if (!remoteIds.has(id)) markDirty(id);
   if (!remoteIds.has(BEVES_ID) && Object.keys(bv.items).length) markDirty(BEVES_ID);
   if (!remoteIds.has(STORY_ID) && Object.keys(stData.isl).length) markDirty(STORY_ID);
+  if (!remoteIds.has(RD_ID) && Object.keys(rdPos.books).length) markDirty(RD_ID);
   bvRender();
   vRenderDecks();
   renderStats();
@@ -4306,6 +4343,8 @@ function setMixSession() {
 // BEVÉSÉS – kijelölt mondatok lépésenkénti rögzítése és ütemezett ismétlése
 // ============================================================
 const BV_KEY = 'nyelvisziget-beves', BEVES_ID = '__beves__', BV_DAILY = 7;
+var RD_ID = '__olvaso__', RD_KEY = 'nyelvisziget-olvaso';
+var rdPos = (function () { try { const o = JSON.parse(localStorage.getItem(RD_KEY) || 'null'); return o && o.books ? o : { books: {}, cur: '', prefs: {} }; } catch { return { books: {}, cur: '', prefs: {} }; } })();
 var STORY_ID = '__storie__', ST_KEY = 'nyelvisziget-storie';
 var stData = (function () { try { const o = JSON.parse(localStorage.getItem(ST_KEY) || 'null'); return o && o.isl ? o : { v: 1, isl: {} }; } catch { return { v: 1, isl: {} }; } })();
 const BV_LANG = { it: 'it-IT', hu: 'hu-HU' };
@@ -6211,6 +6250,167 @@ function stRenderNew() {
 
 
 // ============================================================
+// 📚 KÉTNYELVŰ OLVASÓ (V83) – a korábbi önálló „Kétnyelvű olvasó” PWA beépítve
+// Könyvek: GitHub repó Ketnyelvu-olvaso-PWA/konyvek mappája (GitHub API, hitelesítés nélkül), részekre bontva (_01, _02…).
+// Könyvszöveg: külön IndexedDB („sayback-olvaso”), hely: <pfx>-olvaso + felhő (__olvaso__ sor).
+// ============================================================
+const RD_DIR = 'Ketnyelvu-olvaso-PWA/konyvek', RD_L2 = 'Olasz';
+let rdLib = [], rdBook = null, rdIdx = 0, rdRev = false, rdDb = null;
+try { rdLib = JSON.parse(localStorage.getItem(RD_KEY + '-lib') || '[]') || []; } catch { rdLib = []; }
+function rdSave(cloud = true) { rdPos.at = Date.now(); saveJSON(RD_KEY, rdPos); if (cloud) markDirty(RD_ID); }
+function rdMerge(remote) {
+  if (!remote || !remote.books) return; let ch = false;
+  for (const [id, r] of Object.entries(remote.books)) { const l = rdPos.books[id]; if (!l || (r.at || 0) > (l.at || 0)) { rdPos.books[id] = r; ch = true; } }
+  if ((remote.at || 0) > (rdPos.at || 0) && remote.cur) { rdPos.cur = remote.cur; ch = true; }
+  saveJSON(RD_KEY, rdPos);
+  if (Object.keys(rdPos.books).some(id => !remote.books[id] || (rdPos.books[id].at || 0) > (remote.books[id].at || 0))) markDirty(RD_ID);
+  if (ch && rdBook && rdPos.books[rdBook.id] && $('rdOv') && !$('rdOv').classList.contains('hidden')) { const np = rdPos.books[rdBook.id].p; if (np !== rdIdx) { rdIdx = np; rdRender(); } }
+  try { rdCardInfo(); } catch {}
+}
+function rdDbOpen() { return new Promise(res => { if (rdDb) return res(rdDb); try { const r = indexedDB.open('sayback-olvaso', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { rdDb = r.result; res(rdDb); }; r.onerror = () => res(null); } catch { res(null); } }); }
+async function rdGet(k) { const db = await rdDbOpen(); return new Promise(res => { if (!db) return res(null); try { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch { res(null); } }); }
+async function rdPut(k, v) { const db = await rdDbOpen(); return new Promise(res => { if (!db) return res(false); try { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(true); t.onerror = () => res(false); } catch { res(false); } }); }
+function rdParse(text) {
+  text = String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
+  if (/^[\[{]/.test(text)) { try { const d = JSON.parse(text), arr = Array.isArray(d) ? d : (d.items || d.sentences || []); let ch = ''; return { title: Array.isArray(d) ? '' : (d.title || ''), items: arr.map(x => { if (Array.isArray(x)) { if (x[2]) ch = x[2]; return { ch, it: String(x[0] || ''), hu: String(x[1] || '') }; } if (x.ch || x.chapter) ch = x.ch || x.chapter; return { ch, it: String(x.it || x.en || ''), hu: String(x.hu || '') }; }).filter(x => x.it || x.hu) }; } catch {} }
+  const items = []; let ch = '', title = '';
+  text.split(/\n\s*\n+/).forEach(block => {
+    const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+    while (lines.length && /^#/.test(lines[0])) { const h = lines.shift(); if (/^#\s*cím:/i.test(h)) title = h.replace(/^#\s*cím:\s*/i, ''); else ch = h.replace(/^#+\s*/, ''); }
+    if (lines.length) items.push({ ch, it: lines[0].replace(/^(IT|EN):\s*/i, ''), hu: lines.slice(1).join(' ').replace(/^HU:\s*/i, '') });
+  });
+  return { title, items };
+}
+const rdBase = n => n.replace(/\.[^.]+$/, '').replace(/[_\- ]*(rész|resz|part)?[_\- ]*\d+$/i, '').trim() || n;
+const rdPretty = s => s.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+async function rdFetchLib() {
+  const url = 'https://api.github.com/repos/videkfejleszteskft-netizen/nyelvtanul-/contents/' + RD_DIR.split('/').map(encodeURIComponent).join('/');
+  const r = await fetch(url, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
+  if (r.status === 404) { rdLib = []; } else { if (!r.ok) throw new Error('http ' + r.status);
+    const list = await r.json(), groups = {};
+    (Array.isArray(list) ? list : []).forEach(f => { if (f.type !== 'file' || !/\.(txt|json)$/i.test(f.name) || /^(olvass|readme)/i.test(f.name)) return; const id = rdBase(f.name); (groups[id] = groups[id] || []).push({ name: f.name, url: f.download_url, sha: f.sha }); });
+    rdLib = Object.keys(groups).sort((a, b) => a.localeCompare(b, 'hu')).map(id => { const files = groups[id].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })); return { id, title: rdPretty(id), files, sig: files.map(f => f.sha).join(',') }; }); }
+  try { localStorage.setItem(RD_KEY + '-lib', JSON.stringify(rdLib)); } catch {}
+  return rdLib;
+}
+async function rdLoadBook(entry, force) {
+  let cached = await rdGet('book:' + entry.id);
+  if (cached && !force && (!entry.sig || cached.sig === entry.sig)) return cached;
+  const texts = await Promise.all(entry.files.map(f => fetch(f.url + '?v=' + f.sha, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('http'); return r.text(); })));
+  let title = '', items = []; texts.forEach(t => { const p = rdParse(t); if (!title) title = p.title; items = items.concat(p.items); });
+  if (!items.length) throw new Error('Üres könyv');
+  const b = { id: entry.id, title: title || entry.title, items, sig: entry.sig, parts: entry.files.length }; await rdPut('book:' + entry.id, b); return b;
+}
+function rdEnsureDom() {
+  if ($('rdOv')) return;
+  const ov = document.createElement('div'); ov.id = 'rdOv'; ov.className = 'hidden';
+  ov.innerHTML = `<div id="rdApp"><div class="rd-head"><div class="rd-where"><div class="rd-book" id="rdTitle">📚 Olvasó</div><div class="rd-chap" id="rdChap"></div></div><button type="button" class="alt" id="rdMenuBtn">☰ Könyvek</button><button type="button" class="alt" id="rdX" aria-label="Bezárás">✕</button></div>
+  <div id="rdStage"><div id="rdPrevCtx"></div><div style="display:flex;flex-direction:column;gap:12px"><div id="rdChapMark" hidden></div><div class="rd-lang">${RD_L2}</div><div id="rdIt"></div><div class="rd-rule"></div><div class="rd-lang">Magyar</div><div id="rdHu"><span id="rdHuT"></span></div></div></div>
+  <div class="rd-foot"><div class="rd-tools"><button type="button" class="alt" id="rdSay">🔊 ${RD_L2}</button><button type="button" class="alt" id="rdVeilBtn">🙈 Magyar elrejtése</button><button type="button" class="alt" id="rdBv">📌 Bevésésbe</button></div><input type="range" id="rdSeek" min="0" max="0" value="0" aria-label="Ugrás a könyvben"><div class="rd-nav"><button type="button" class="alt" id="rdPrev">‹ Előző</button><div id="rdCount">0 / 0</div><button type="button" id="rdNext">Következő ›</button></div><p class="muted center" id="rdMsg" style="margin:0;min-height:1em;font-size:.85rem"></p></div></div>
+  <div id="rdSheet" class="hidden"><div><div style="display:flex;justify-content:space-between;align-items:center"><b>📚 Könyvek</b><button type="button" class="alt" id="rdSheetX" style="margin:0">Bezár</button></div>
+  <div id="rdLib" style="margin-top:10px"></div><div class="center"><button type="button" class="alt" id="rdLibRef">↻ Lista frissítése</button></div><p class="muted" id="rdLibMsg"></p>
+  <h4>Ugrás fejezetre</h4><select id="rdChapSel" style="width:100%"></select>
+  <h4>Megjelenítés</h4><div class="row" style="gap:8px;align-items:center"><span class="muted">Betűméret</span><button type="button" class="alt" id="rdSm" style="margin:0">A−</button><button type="button" class="alt" id="rdBg" style="margin:0">A+</button></div>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="rdPrevChk"> Előző mondat halványan felül</label>
+  <p class="muted" style="margin-top:14px">Új könyv: a GitHub-repó <code>${RD_DIR}</code> mappájába töltsd fel (.txt: soronként ${RD_L2.toLowerCase()} mondat, alatta a magyar, üres sor; <code>#</code> sor = fejezet; a <code>_01</code>, <code>_02</code> végű fájlok egy könyv részei).</p></div></div>`;
+  document.body.append(ov);
+  const P = () => rdPos.prefs || (rdPos.prefs = {});
+  $('rdX').onclick = rdClose; $('rdMenuBtn').onclick = rdOpenSheet; $('rdSheetX').onclick = () => $('rdSheet').classList.add('hidden');
+  $('rdSheet').addEventListener('click', e => { if (e.target === $('rdSheet')) $('rdSheet').classList.add('hidden'); });
+  $('rdNext').onclick = () => rdGo(1); $('rdPrev').onclick = () => rdGo(-1);
+  $('rdSeek').oninput = e => { rdIdx = +e.target.value; rdRev = false; rdRender(false); }; $('rdSeek').onchange = () => rdStore();
+  $('rdHu').onclick = () => { if (P().veil) { rdRev = true; rdRender(false); } };
+  $('rdVeilBtn').onclick = () => { P().veil = !P().veil; rdRev = false; rdSave(false); rdRender(false); };
+  $('rdSay').onclick = () => { const x = rdBook && rdBook.items[rdIdx]; if (x) aiSay(x.it); };
+  $('rdBv').onclick = () => {
+    const x = rdBook && rdBook.items[rdIdx]; if (!x) return;
+    const slug = 'Olvaso', n = 'r' + hash(x.it.trim()).slice(0, 10); let r = { added: 0 };
+    try { r = bvAdd([{ slug, n, hu: x.hu, it: x.it }]); const b = bv.items[slug + '|' + n]; if (b) { b.src = '📚 ' + (rdBook.title || 'Olvasó'); b.updated = Date.now(); bvSave(); } } catch {}
+    rdMsg(r.added ? '📌 A mondat bekerült a Bevésésbe.' : 'Ez a mondat már a Bevésésben van.');
+  };
+  $('rdLibRef').onclick = () => rdRefreshLib(true);
+  $('rdChapSel').onchange = e => { rdIdx = +e.target.value; rdRev = false; rdStore(); rdRender(); $('rdSheet').classList.add('hidden'); };
+  $('rdSm').onclick = () => { P().size = Math.max(1, +((P().size || 1.45) - .1).toFixed(2)); rdSave(false); rdRender(false); };
+  $('rdBg').onclick = () => { P().size = Math.min(2.6, +((P().size || 1.45) + .1).toFixed(2)); rdSave(false); rdRender(false); };
+  $('rdPrevChk').onchange = e => { P().noPrev = !e.target.checked; rdSave(false); rdRender(false); };
+  let sx = null, sy = null;
+  $('rdStage').addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+  $('rdStage').addEventListener('touchend', e => { if (sx === null) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) rdGo(dx < 0 ? 1 : -1); }, { passive: true });
+  document.addEventListener('keydown', e => {
+    if ($('rdOv').classList.contains('hidden') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'Escape') { if (!$('rdSheet').classList.contains('hidden')) $('rdSheet').classList.add('hidden'); else rdClose(); return; }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); rdGo(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); rdGo(-1); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); rdRev = true; rdRender(false); }
+  });
+}
+function rdMsg(t) { if ($('rdMsg')) { $('rdMsg').textContent = t; clearTimeout(rdMsg.t); rdMsg.t = setTimeout(() => { if ($('rdMsg')) $('rdMsg').textContent = ''; }, 3500); } }
+function rdStore() { if (!rdBook) return; rdPos.books[rdBook.id] = { p: rdIdx, n: rdBook.items.length, title: rdBook.title, at: Date.now() }; rdPos.cur = rdBook.id; rdSave(); }
+function rdGo(dd) {
+  if (!rdBook) return; const P = rdPos.prefs || {};
+  if (P.veil && dd > 0 && !rdRev) { rdRev = true; rdRender(false); return; }
+  const np = Math.max(0, Math.min(rdBook.items.length - 1, rdIdx + dd)); if (np === rdIdx) return;
+  rdIdx = np; rdRev = false; rdStore(); rdRender();
+}
+function rdRender() {
+  if (!rdBook) { $('rdTitle').textContent = '📚 Olvasó'; $('rdIt').textContent = 'Válassz könyvet a ☰ Könyvek menüben.'; $('rdHuT').textContent = ''; $('rdCount').textContent = '0 / 0'; return; }
+  const P = rdPos.prefs || {}, n = rdBook.items.length; rdIdx = Math.max(0, Math.min(rdIdx, n - 1));
+  const x = rdBook.items[rdIdx] || { it: '', hu: '', ch: '' }, pv = rdBook.items[rdIdx - 1], starts = x.ch && (rdIdx === 0 || (pv && pv.ch !== x.ch));
+  $('rdTitle').textContent = rdBook.title || 'Könyv'; $('rdChap').textContent = x.ch || '';
+  $('rdIt').textContent = x.it; $('rdHuT').textContent = x.hu || '—';
+  $('rdChapMark').hidden = !starts; $('rdChapMark').textContent = x.ch || '';
+  $('rdPrevCtx').hidden = !!P.noPrev || !pv || starts; $('rdPrevCtx').textContent = pv ? pv.it : '';
+  $('rdHu').classList.toggle('veiled', !!P.veil && !rdRev);
+  $('rdVeilBtn').textContent = P.veil ? '👀 Magyar mindig látszik' : '🙈 Magyar elrejtése';
+  $('rdCount').textContent = (rdIdx + 1) + ' / ' + n; $('rdSeek').max = Math.max(0, n - 1); $('rdSeek').value = rdIdx;
+  $('rdPrev').disabled = rdIdx <= 0; $('rdNext').disabled = rdIdx >= n - 1; $('rdPrevChk').checked = !P.noPrev;
+  $('rdApp').style.setProperty('--rdsize', (P.size || 1.45) + 'rem');
+}
+function rdBuildChapters() {
+  const sel = $('rdChapSel'); sel.innerHTML = ''; let last = null;
+  (rdBook ? rdBook.items : []).forEach((x, i) => { if (x.ch && x.ch !== last) { const o = document.createElement('option'); o.value = i; o.textContent = x.ch; sel.append(o); last = x.ch; } });
+  if (!sel.options.length) { const o = document.createElement('option'); o.textContent = 'Nincsenek fejezetek'; o.disabled = true; sel.append(o); }
+  sel.selectedIndex = -1;
+}
+function rdRenderLib() {
+  const box = $('rdLib'); box.innerHTML = '';
+  if (!rdLib.length) { box.innerHTML = `<p class="muted">Még nincs könyv a <code>${RD_DIR}</code> mappában.</p>`; return; }
+  rdLib.forEach(b => {
+    const st = rdPos.books[b.id], btn = document.createElement('button'); if (rdBook && rdBook.id === b.id) btn.className = 'cur';
+    btn.innerHTML = `<b></b><small></small>`; btn.firstChild.textContent = (st && st.title) || b.title;
+    btn.lastChild.textContent = b.files.length + (b.files.length > 1 ? ' rész' : ' fájl') + (st ? ` · itt tartasz: ${st.p + 1}${st.n ? ' / ' + st.n : ''}` : '') + (rdBook && rdBook.id === b.id ? ' · most ezt olvasod' : '');
+    btn.onclick = async () => { $('rdLibMsg').textContent = 'Betöltés…'; try { await rdOpenBook(b); $('rdLibMsg').textContent = ''; $('rdSheet').classList.add('hidden'); } catch (e) { $('rdLibMsg').textContent = 'Nem sikerült letölteni (' + (e.message || e) + '). Van internet?'; } };
+    box.append(btn);
+  });
+}
+async function rdOpenBook(entry) {
+  const b = await rdLoadBook(entry); rdBook = b; const st = rdPos.books[b.id]; rdIdx = st ? st.p : 0; rdRev = false;
+  rdStore(); rdBuildChapters(); rdRender(); rdRenderLib(); try { useTrack('reader'); } catch {}
+}
+async function rdRefreshLib(manual) {
+  if (manual) $('rdLibMsg').textContent = 'Frissítés…';
+  try {
+    await rdFetchLib(); if (manual) $('rdLibMsg').textContent = rdLib.length ? '' : 'A könyvtár üres.';
+    rdRenderLib();
+    if (rdBook) { const e = rdLib.find(x => x.id === rdBook.id); if (e && e.sig !== rdBook.sig) { const keep = rdIdx; rdBook = await rdLoadBook(e, true); rdIdx = keep; rdBuildChapters(); rdRender(); rdMsg('A könyv frissült: ' + rdBook.items.length + ' mondatpár.'); } }
+  } catch (e) { if (manual) $('rdLibMsg').textContent = 'Most nem érem el a könyvtárat (nincs internet?).'; }
+}
+function rdOpenSheet() { $('rdSheet').classList.remove('hidden'); rdRenderLib(); }
+async function rdOpen() {
+  rdEnsureDom(); $('rdOv').classList.remove('hidden'); document.body.style.overflow = 'hidden'; rdRender();
+  try { if (signedIn() && online()) await pullAll(); } catch {}
+  if (!rdBook && rdPos.cur) { const e = rdLib.find(x => x.id === rdPos.cur); const c = await rdGet('book:' + rdPos.cur); if (c) { rdBook = c; rdIdx = (rdPos.books[c.id] || {}).p || 0; rdBuildChapters(); rdRender(); } else if (e) { try { await rdOpenBook(e); } catch {} } }
+  await rdRefreshLib(false);
+  if (!rdBook) { if (rdPos.cur) { const e = rdLib.find(x => x.id === rdPos.cur); if (e) { try { await rdOpenBook(e); } catch {} } } }
+  if (!rdBook) { if (rdLib.length === 1) { try { await rdOpenBook(rdLib[0]); } catch {} } else rdOpenSheet(); }
+}
+function rdClose() { $('rdOv').classList.add('hidden'); document.body.style.overflow = ''; try { bvStopAudio(); } catch {} rdCardInfo(); }
+function rdCardInfo() { const el = $('rdCardInfo'); if (!el) return; const st = rdPos.cur && rdPos.books[rdPos.cur]; el.textContent = st ? `Legutóbb: ${st.title || rdPos.cur} – ${st.p + 1}${st.n ? ' / ' + st.n : ''}. mondatpár` : ''; $('rdOpenBtn').textContent = st ? '📚 Olvasás folytatása' : '📚 Olvasó megnyitása'; }
+$('rdOpenBtn').onclick = rdOpen; rdCardInfo();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('rdOv') && !$('rdOv').classList.contains('hidden')) rdRefreshLib(false); });
+
+
+// ============================================================
 // 📅 MAI LECKE + 🎯 MIKORRA + 📊 HETI VISSZATEKINTÉS
 // ============================================================
 const PL_SEC = new Map();
@@ -6830,7 +7030,7 @@ function imgPrepare(it, dict) {
 // 📊 FUNKCIÓHASZNÁLAT – melyik funkciót hány napon használtad (csak a készüléken)
 // ============================================================
 var USE_KEY = 'nyelvisziget-usage';
-var USE_NAMES = { lesson: '📅 Mai lecke', island: '🏝️ Szigetgyakorlás (értékeléssel)', drill: '📌 Bevéséses tanulás (szigeten)', beves: '📌 MEMORIZZA fül', multi: '🔁 Napi ismétlés / vegyes / Focus', mini: '⚡ Mini-nap', vocab: '🧠 VOCABOLI (szavak)', mix: '🎧 ASCOLTA – hanganyag készítése', listen: '🎧 Hallgatás (meghallgatott percek)', parla: '🗣️ PARLA – Beszélj!', scrivi: '✍️ SCRIVI – írás', warm: '🌅 Ráhangolódás', walk: '🏛️ Palota-séta', vmap: '🗺️ Szókincstérkép', img: '🖼️ Képes kártyák', ai: '🤖 Claude-segéd (történet, Hogyan mondjam?)', week: '📊 Heti visszatekintés' };
+var USE_NAMES = { lesson: '📅 Mai lecke', island: '🏝️ Szigetgyakorlás (értékeléssel)', drill: '📌 Bevéséses tanulás (szigeten)', beves: '📌 MEMORIZZA fül', multi: '🔁 Napi ismétlés / vegyes / Focus', mini: '⚡ Mini-nap', vocab: '🧠 VOCABOLI (szavak)', mix: '🎧 ASCOLTA – hanganyag készítése', listen: '🎧 Hallgatás (meghallgatott percek)', parla: '🗣️ PARLA – Beszélj!', scrivi: '✍️ SCRIVI – írás', warm: '🌅 Ráhangolódás', walk: '🏛️ Palota-séta', vmap: '🗺️ Szókincstérkép', img: '🖼️ Képes kártyák', ai: '🤖 Claude-segéd (történet, Hogyan mondjam?)', week: '📊 Heti visszatekintés', reader: '📚 Kétnyelvű olvasó' };
 function useLoad() { try { return JSON.parse(localStorage.getItem(USE_KEY) || '{}') || {}; } catch { return {}; } }
 function useTrack(k, oncePerDay) {
   try {
