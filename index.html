@@ -322,7 +322,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 .sm-row.done button{opacity:.75}
 .istat-today{display:block;color:#1d8a6e;font-weight:600}
 /* V71 – letisztult menü */
-.tabs.v71{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
+.tabs.v71{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:8px!important}
 .tabs.v71 button{grid-column:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:0!important;padding:10px 4px!important;border-radius:16px!important;background:#fff!important;color:#12303A!important;border:1px solid #e1eaed!important;box-shadow:none!important;position:relative}
 .tabs.v71 button .ti{display:flex;align-items:center;justify-content:center;font-style:normal;height:30px;width:44px;border-radius:12px}
 .tabs.v71 button .tl{font-size:.74rem!important;font-weight:800!important;letter-spacing:.5px!important;text-transform:uppercase}
@@ -331,7 +331,7 @@ body.cc-on.cc-edit .cc-w{cursor:pointer;outline:1px dashed #9aa5b1;outline-offse
 .tabs.v71 button .badge{position:absolute;top:4px;right:6px}
 #gearBtn{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:inherit;align-items:center;justify-content:center;cursor:pointer;padding:0}
 @media (max-width:720px){
- .tabs.v71{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;height:auto!important;max-width:none!important;width:auto!important;z-index:60;margin:0!important;border-radius:0!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;background:#fff!important;border-top:1px solid #e1eaed;padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important;box-shadow:0 -4px 18px rgba(0,0,0,.07)!important}
+ .tabs.v71{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;height:auto!important;max-width:none!important;width:auto!important;z-index:60;margin:0!important;border-radius:0!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0!important;background:#fff!important;border-top:1px solid #e1eaed;padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important;box-shadow:0 -4px 18px rgba(0,0,0,.07)!important}
  .tabs.v71 button{border:0!important;background:transparent!important;color:#5B6B73!important;padding:4px 0!important;min-height:56px;border-radius:0!important}
  .tabs.v71 button[aria-selected="true"]{background:transparent!important;color:#0F6B78!important}
  .tabs.v71 button[aria-selected="true"] .ti{background:#DDEFF2}
@@ -363,6 +363,39 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
 #smOv{position:fixed;inset:0;z-index:9998;background:rgba(18,48,58,.45);display:flex;align-items:flex-end;justify-content:center}
 #smOv.hidden{display:none}
 /* V77 – 📖 Történetek a szigethez (LoreBind-módszer) */
+/* V84 – 📖 Olvasókönyv (hangoskönyv kiemeléssel) */
+#bkOv{position:fixed;inset:0;z-index:9997;background:#FBFAF6;display:flex;justify-content:center}
+#bkOv.hidden{display:none}
+#bkApp{width:100%;max-width:760px;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top,0) 16px 0;box-sizing:border-box}
+#bkApp .bk-head{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #E3E0D6}
+#bkApp .bk-head button{margin:0;padding:8px 10px;min-height:40px}
+#bkTxt{overflow-y:auto;padding:18px 2px 40px;font-family:Georgia,"Times New Roman",serif;font-size:var(--bksize,1.25rem);line-height:1.75;color:#1F2A2E}
+#bkTxt h2{font-family:inherit;font-size:1.3em;margin:4px 0 2px;color:#0B4F59}
+#bkTxt .bk-sub{font-family:Inter,system-ui,sans-serif;font-size:.8rem;color:#5B6B73;margin:0 0 14px}
+#bkTxt .s{cursor:pointer;border-radius:6px;padding:1px 0;transition:background .2s}
+#bkTxt .s.on{background:#FFF0A6;box-shadow:0 0 0 3px #FFF0A6}
+#bkTxt .s .hu{display:block;font-family:Inter,system-ui,sans-serif;font-size:.72em;line-height:1.45;color:#0F6B78;margin:2px 0 8px}
+#bkTxt.nohu .s .hu{display:none}
+#bkTxt.nohu .s.show .hu{display:block}
+#bkTxt.blk .s{display:block;margin-bottom:6px}
+#bkTxt .nw{border-bottom:2px dotted #2FA99F}
+#bkTxt .bk-end{font-family:Inter,system-ui,sans-serif;font-size:.95rem;line-height:1.5;border-top:1px solid #E3E0D6;margin-top:18px;padding-top:10px}
+#bkTxt .bk-end table{width:100%;border-collapse:collapse}
+#bkTxt .bk-end td{border-bottom:1px solid #EEEBE2;padding:5px 3px;vertical-align:top}
+#bkTxt .bk-end td:first-child{font-weight:700;color:#0B4F59;white-space:nowrap}
+#bkApp .bk-foot{display:grid;gap:6px;padding:8px 0 calc(10px + env(safe-area-inset-bottom,0));border-top:1px solid #E3E0D6;background:#FBFAF6}
+#bkApp .bk-ctl{display:flex;gap:6px;justify-content:center;align-items:center}
+#bkApp .bk-ctl button{margin:0;min-height:46px;min-width:52px}
+#bkPlay{min-width:110px!important}
+#bkApp .bk-opt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:.85rem}
+#bkApp .bk-opt select{padding:4px 6px;border-radius:8px;border:1px solid #D6E2E6;background:#fff}
+#bkApp .bk-opt label{display:flex;gap:4px;align-items:center}
+#bkPop{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#12303A;color:#fff;border-radius:14px;padding:10px 14px;z-index:9999;max-width:90vw;font-size:.9rem;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#bkPop button{margin:6px 0 0;padding:4px 10px;min-height:0}
+.bk-chs{display:grid;gap:6px;margin:8px 0}
+.bk-chs button{text-align:left;margin:0;background:#fff;color:#12303A;border:1px solid #D6E2E6;border-radius:12px;padding:10px 12px;box-shadow:none;display:flex;justify-content:space-between;gap:8px}
+.bk-chs button small{color:#5B6B73;white-space:nowrap}
+.bk-chs button.cur{border-color:#0F6B78;box-shadow:inset 3px 0 0 #0F6B78}
 /* V83 – 📚 Kétnyelvű olvasó a Sayback-ben */
 #rdOv{position:fixed;inset:0;z-index:9997;background:#F3F7F8;display:flex;justify-content:center}
 #rdOv.hidden{display:none}
@@ -528,14 +561,15 @@ input,select,textarea{border-radius:10px}
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#35BCAE"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#184B46" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#35BCAE" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#35BCAE" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>IT</b> Italiano</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
  <button type="button" id="gearBtn" aria-label="SISTEMA – beállítások"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
- <span class="ver" title="Programverzió">V83</span>
+ <span class="ver" title="Programverzió">V84</span>
 </header>
 <nav class="tabs v71" id="tabs" role="tablist" aria-label="Menü">
- <button type="button" role="tab" class="main plantab" data-tab="terv" title="terv"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span class="tl">IL PIANO</span><span class="ts">terv</span><span id="tbPlan" hidden></span></button>
+ <button type="button" role="tab" class="main plantab" data-tab="terv" title="tanulás"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span class="tl">STUDIO</span><span class="ts">tanulás</span><span id="tbPlan" hidden></span></button>
  <button type="button" role="tab" class="main" data-tab="ma" title="ismétlés"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/></svg></i><span class="tl">RIPASSO</span><span class="ts">ismétlés</span></button>
  <button type="button" role="tab" class="main" data-tab="hallgatas" title="hallgatás"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></i><span class="tl">ASCOLTA</span><span class="ts">hallgatás</span></button>
- <button type="button" role="tab" class="main" data-tab="konyvtar" title="szigetek"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19c3-2 6-2 9 0s6 2 9 0"/><path d="M12 16V7"/><path d="M12 7c-3 0-5 1-6 3 2 0 4 0 6-1"/><path d="M12 7c3 0 5 1 6 3-2 0-4 0-6-1"/></svg></i><span class="tl">ISOLE</span><span class="ts">szigetek</span></button>
+ <button type="button" role="tab" class="main" data-tab="olvasas" title="olvasás"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></i><span class="tl">LEGGI</span><span class="ts">olvasás</span></button>
  <button type="button" role="tab" class="main" data-tab="scrivi" title="írás"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13 7l4 4"/></svg></i><span class="tl">SCRIVI</span><span class="ts">írás</span><span class="badge" id="tbWrite"></span></button>
+ <button type="button" role="tab" class="main" data-tab="konyvtar" title="szigetek"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19c3-2 6-2 9 0s6 2 9 0"/><path d="M12 16V7"/><path d="M12 7c-3 0-5 1-6 3 2 0 4 0 6-1"/><path d="M12 7c3 0 5 1 6 3-2 0-4 0-6-1"/></svg></i><span class="tl">ISOLE</span><span class="ts">szigetek</span></button>
  <button type="button" role="tab" class="main" data-tab="beallitas" title="beállítások"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></i><span class="tl">SISTEMA</span><span class="ts">beállítások</span></button>
 </nav>
 <div id="goneTabs" hidden>
@@ -584,7 +618,7 @@ input,select,textarea{border-radius:10px}
   <label class="muted">Értékelés <select id="hfRate"><option value="wait">a válasz után vár, amíg koppintok (ajánlott)</option><option value="auto">5 mp-ig vár, utána magától „Jól ment”</option><option value="none">nincs – csak hallgatás, a haladás NEM mentődik</option></select></label></div>
 <details class="help" style="margin-top:10px"><summary>A gyakorlóképernyő használata</summary>
 <ol><li>Nézd meg a kérdést, és <b>mondd ki hangosan</b> a választ – csak utána nyomd meg a „Válasz felfedése” gombot.</li><li>Hasonlítsd össze, és <b>értékelj őszintén</b>: ha gondolkodni kellett, az „Nehéz”.</li></ol>
-<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>📚 <b>Kétnyelvű olvasó (V83)</b> (🏝️ ISOLE fül teteje): olasz–magyar könyvek mondatpáronként, a GitHub <code>Ketnyelvu-olvaso-PWA/konyvek</code> mappájából. Lapozás gombbal, húzással vagy nyilakkal; 🔊 felolvasás; magyar elrejtése; 📌 a mondat a Bevésésbe; a hely bejelentkezve gépen és telefonon is ugyanott van.</li><li>📌 <b>Bevésés csoportokban (V82)</b>: az Okos tanulásban a mondatok 3-as csoportokban jönnek (a maradék 1–2 az utolsó csoporthoz kerül, pl. 11 mondat = 3+3+5). Csoportonként: lépésenként bevésés → a beállított számú leírás → záró kör; csak ha minden ment, jön a következő csoport. Ha félbehagyod, legközelebb onnan folytatja (a félkész csoport kész mondatai a záró körbe kerülnek). A 🔁 RIPASSO-ban csak a már átvett mondatok vannak.</li><li>🎧 <b>Hallgatás ismétlésből (V80)</b>: a „Mai ismétlések” és az „esedékes” hanganyag csak a már átvett mondatokat tartalmazza – a mai új mondatokat előbb az 🚀 Okos tanulásban vésd be, utána kerülnek a hallgatásba (a „ma átvettek” közé).</li><li>📖 <b>Történetek a szigethez</b> (V79: az emlékeztetők a kiejtésre épülnek, a hangsúlyos szótag nagybetűvel) (🏝️ ISOLE → a sziget sorában „📖 Történetek”; egy mappán belül – pl. 06D 1., 2., 3. rész – egy közös történet, fejezetenként választod a részt): folytatásos, LoreBind-stílusú fejezetek a sziget kifejezéseiből – Claude írja (kérés másolása → válasz visszamásolása). A fejezetek a szigethez tartoznak, a szereplők visszatérnek; felolvasás, szójegyzék emlékeztetőkkel, kvíz (a válaszaidat a Claude ellenőrzi), az új mondatok egy gombbal a 📌 Bevésésbe – a sziget nevével.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🏛️ <b>Memóriapalota</b> (PALAZZO csempe): a mondatokat egy ismert útvonal állomásaira teszed élénk jelenetekkel, aztán fejben végigsétálsz – előre és visszafelé. A mai lecke egy gombbal oda kerül.</li><li>⚡ <b>Mini-nap</b> (a terv tetején): ha csak 2 perced van – 3 palota-állomás vagy 5 ismétlés, és a lánc nem szakad meg.</li><li>📦 <b>Heti előkészítés</b> (vasárnapra ideális): a következő napok leckéi előre a palotákba, jelenetekkel.</li><li>🧯 <b>Adósságfék</b> (⚙️): ha sok ismétlés gyűlt fel, kevesebb új mondat jön, amíg le nem dolgozod; a 🎯 Focus egyszerre csak a 20 legfontosabbat mutatja.</li><li>📼 <b>Bevéső hanganyag</b> (Mai lecke kártya): a mai lecke mondataiból lépcsőzetes hanganyag, a hosszú mondatok a végükről felépítve, a végén teszt-körrel. A szünetben mindig mondd ki előre!</li><li>🖼️ <b>Képek a mondatokhoz</b> (Sayback Image Generator): a kártya fölött a kép. Választható: „kép + magyar → olaszul” vagy „csak kép → olaszul” (a magyar a válasznál jelenik meg). Koppintásra nagyobb.</li><li>🗺️ <b>Szókincstérkép</b> (🏝️ ISOLE fül és a Mai lecke kártya): a sziget szavait fejből rendezed ágakba; a program súg és ellenőriz. 📊 A ⚙️ SISTEMA fülön látod, melyik funkciót mennyit használod.</li><li>🚀 <b>Okos tanulás (V73)</b>: a bevésésben az írás 1×/3×/5× helyesen, szétszórva; „🖼️ Kép is” kapcsoló; körkérdezésben ha egy mondat kétszer egymás után sem megy, újra végigveszed az 1–5. lépésen (3 kör után átugorhatod – a következő szigetnél visszajön); a nap végén záró körkérdezés, a sziget utolsó részénél nagy záró kör az egész szigetre. Kész csak akkor, ha minden ment.</li><li>🚀 <b>Okos tanulás</b> (🗺️ terv teteje): válassz szigetet, és haladj fentről lefelé – ráhangolódás → bevésés → bevéső hanganyag → hallgatás → esedékes ismétlések → másnap szókincstérkép.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
+<h4>Eszközök – mikor melyiket?</h4><ul><li>🔊 <b>Hangok:</b> a kérdés és a válasz meghallgatása.</li><li>📌 <b>Bevésésre:</b> fontos vagy makacs mondat – a 📌 fülön lépésenként rögzíted (a szigetben is megmarad).</li><li>🧠 <b>Szótanulóba:</b> ha csak egy-egy szó nem megy – ott emlékeztetőt kaphat.</li><li>🎙 <b>Felvétel → Saját + eredeti:</b> egymás után hallod a saját hangodat és az eredetit; a dallamot és a tempót így tudod összevetni.</li><li>🗣️ <b>Kiejtés-ellenőrzés:</b> mondd ki az idegen nyelvű mondatot – a telefon leírja, mit értett belőle. A zöld szavakat felismerte, a pirosakat nem: azokat hallgasd meg újra, és mondd utána. Ez érthetőséget mér, nem hangonkénti kiejtést.</li><li>📖 <b>Olvasókönyv (V84)</b> (📖 LEGGI / olvasás fül): hosszabb krimi a szintednek megfelelő szókincsből, hangoskönyvként – a felolvasott mondat sárgán világít; folyamatos vagy árnyékolós mód (szünet a mondatok után), tempó, 2× ismétlés, új szavak koppintásra, fejezet végén szójegyzék és kérdések.</li><li>📚 <b>Kétnyelvű olvasó (V83)</b> (📖 LEGGI fül): olasz–magyar könyvek mondatpáronként, a GitHub <code>Ketnyelvu-olvaso-PWA/konyvek</code> mappájából. Lapozás gombbal, húzással vagy nyilakkal; 🔊 felolvasás; magyar elrejtése; 📌 a mondat a Bevésésbe; a hely bejelentkezve gépen és telefonon is ugyanott van.</li><li>📌 <b>Bevésés csoportokban (V82)</b>: az Okos tanulásban a mondatok 3-as csoportokban jönnek (a maradék 1–2 az utolsó csoporthoz kerül, pl. 11 mondat = 3+3+5). Csoportonként: lépésenként bevésés → a beállított számú leírás → záró kör; csak ha minden ment, jön a következő csoport. Ha félbehagyod, legközelebb onnan folytatja (a félkész csoport kész mondatai a záró körbe kerülnek). A 🔁 RIPASSO-ban csak a már átvett mondatok vannak.</li><li>🎧 <b>Hallgatás ismétlésből (V80)</b>: a „Mai ismétlések” és az „esedékes” hanganyag csak a már átvett mondatokat tartalmazza – a mai új mondatokat előbb az 🚀 Okos tanulásban vésd be, utána kerülnek a hallgatásba (a „ma átvettek” közé).</li><li>📖 <b>Történetek a szigethez</b> (V79: az emlékeztetők a kiejtésre épülnek, a hangsúlyos szótag nagybetűvel) (🏝️ ISOLE → a sziget sorában „📖 Történetek”; egy mappán belül – pl. 06D 1., 2., 3. rész – egy közös történet, fejezetenként választod a részt): folytatásos, LoreBind-stílusú fejezetek a sziget kifejezéseiből – Claude írja (kérés másolása → válasz visszamásolása). A fejezetek a szigethez tartoznak, a szereplők visszatérnek; felolvasás, szójegyzék emlékeztetőkkel, kvíz (a válaszaidat a Claude ellenőrzi), az új mondatok egy gombbal a 📌 Bevésésbe – a sziget nevével.</li><li>🤖 <b>Claude-segéd</b> (🗣️ PARLA fül alján): 📖 történet a tanult mondataidból a te szinteden, kérdésekkel és kifejezésekkel; 💬 „Hogyan mondjam?” – 4 természetes változat, a kiválasztott mehet a Bevésésbe.</li><li>🏛️ <b>Memóriapalota</b> (PALAZZO csempe): a mondatokat egy ismert útvonal állomásaira teszed élénk jelenetekkel, aztán fejben végigsétálsz – előre és visszafelé. A mai lecke egy gombbal oda kerül.</li><li>⚡ <b>Mini-nap</b> (a terv tetején): ha csak 2 perced van – 3 palota-állomás vagy 5 ismétlés, és a lánc nem szakad meg.</li><li>📦 <b>Heti előkészítés</b> (vasárnapra ideális): a következő napok leckéi előre a palotákba, jelenetekkel.</li><li>🧯 <b>Adósságfék</b> (⚙️): ha sok ismétlés gyűlt fel, kevesebb új mondat jön, amíg le nem dolgozod; a 🎯 Focus egyszerre csak a 20 legfontosabbat mutatja.</li><li>📼 <b>Bevéső hanganyag</b> (Mai lecke kártya): a mai lecke mondataiból lépcsőzetes hanganyag, a hosszú mondatok a végükről felépítve, a végén teszt-körrel. A szünetben mindig mondd ki előre!</li><li>🖼️ <b>Képek a mondatokhoz</b> (Sayback Image Generator): a kártya fölött a kép. Választható: „kép + magyar → olaszul” vagy „csak kép → olaszul” (a magyar a válasznál jelenik meg). Koppintásra nagyobb.</li><li>🗺️ <b>Szókincstérkép</b> (🏝️ ISOLE fül és a Mai lecke kártya): a sziget szavait fejből rendezed ágakba; a program súg és ellenőriz. 📊 A ⚙️ SISTEMA fülön látod, melyik funkciót mennyit használod.</li><li>🚀 <b>Okos tanulás (V73)</b>: a bevésésben az írás 1×/3×/5× helyesen, szétszórva; „🖼️ Kép is” kapcsoló; körkérdezésben ha egy mondat kétszer egymás után sem megy, újra végigveszed az 1–5. lépésen (3 kör után átugorhatod – a következő szigetnél visszajön); a nap végén záró körkérdezés, a sziget utolsó részénél nagy záró kör az egész szigetre. Kész csak akkor, ha minden ment.</li><li>🚀 <b>Okos tanulás</b> (🗺️ terv teteje): válassz szigetet, és haladj fentről lefelé – ráhangolódás → bevésés → bevéső hanganyag → hallgatás → esedékes ismétlések → másnap szókincstérkép.</li><li>🌅 <b>Ráhangolódás</b> (a terv tetején): 2 perc a tanulás elején – légzés, bal–jobb ébresztő (kísérleti), és 5 tegnapi mondat felidézése. Kérésre minden tanulás előtt felajánlja (naponta egyszer).</li><li>🔔 <b>Napi emlékeztető</b> (⚙️ fül): értesítést küld a telefonra, amíg nincs meg a napi cél – kedves, poénos vagy szigorú hangnemben.</li><li>📌 <b>Bevéséses tanulás</b> (⚙️ → Mód): az új mondatoknál az app lépésenként végigvezet, a körkérdezés pedig visszakérdezi őket.</li><li>🎧 <b>Kézmentes mód:</b> autóban, kertben – kérdés, szünet (mondd ki), válasz; a „kétszer mondja” a beívódást segíti.</li></ul></details>
 </section>
 
 <section data-tab="terv" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>A napi tanulásod egy helyen: a hanganyagod lejátszója, a 🚀 Okos tanulás öt lépése, a mai lecke, a napi cél és az, hogy mikorra éred el a szinted.</p><span class="hb">Miért jó?</span><p>Nem kell azon gondolkodnod, mit csinálj: a lépések sorrendje a leghatékonyabb – fejből előhívás, térközös ismétlés, összekevert kérdezés, hallgatás alvás előtt és után.</p><span class="hb">Hogyan használd?</span><ol><li>A sziget nevére koppintva válaszd ki, mit tanulsz – alapból a mai lecke szigete van kiválasztva.</li><li>Haladj fentről lefelé, mindig a kiemelt lépéssel. A pipák maguktól kerülnek ki.</li><li>A bevésés akkor kész, ha a záró körkérdezésben minden mondat ment. Ami kétszer egymás után sem megy, azt újra végigveszed; 3 kör után átugorhatod.</li><li>Kevés időd van? „Csak 2 percem van – mini-nap”: így sem szakad meg a sorozatod.</li><li>A „Hol tartok?” résznél állítod be, melyik szigetnél tartasz és milyen sorrendben haladsz.</li></ol></div></details></section>
@@ -712,7 +746,7 @@ input,select,textarea{border-radius:10px}
  <p id="dailyStatus" class="muted"></p><div id="dailyList"></div>
 </section>
 
-<section data-tab="hallgatas" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>Hanganyag a mondataidból: magyar → szünet → olasz, lépcsőzetes visszatéréssel, a magyar és a olasz hang a fülekben mozogva, a végén teszt-körrel.</p><span class="hb">Miért jó?</span><p>Séta, autózás, házimunka közben is ismételsz – és mivel a szünetben előre kimondod a mondatot, ez is felidézés, nem csak hallgatás.</p><span class="hb">Hogyan használd?</span><ol><li>Válaszd ki, miből készüljön: a ma tanult új mondatok, a mai lecke, egy sziget…</li><li>„Hanganyag elkészítése” – a kész hanganyag a készüléken marad, és a főképernyőn (IL PIANO) is lejátszhatod.</li><li>Hallgasd meg este és másnap reggel. A szünetben mindig mondd előre!</li><li>A meghallgatott percek beszámítanak a napi célba.</li></ol></div></details></section>
+<section data-tab="hallgatas" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>Hanganyag a mondataidból: magyar → szünet → olasz, lépcsőzetes visszatéréssel, a magyar és a olasz hang a fülekben mozogva, a végén teszt-körrel.</p><span class="hb">Miért jó?</span><p>Séta, autózás, házimunka közben is ismételsz – és mivel a szünetben előre kimondod a mondatot, ez is felidézés, nem csak hallgatás.</p><span class="hb">Hogyan használd?</span><ol><li>Válaszd ki, miből készüljön: a ma tanult új mondatok, a mai lecke, egy sziget…</li><li>„Hanganyag elkészítése” – a kész hanganyag a készüléken marad, és a főképernyőn (STUDIO) is lejátszhatod.</li><li>Hallgasd meg este és másnap reggel. A szünetben mindig mondd előre!</li><li>A meghallgatott percek beszámítanak a napi célba.</li></ol></div></details></section>
 <section data-tab="hallgatas" class="box" id="mixBox"><h3>🎧 Hallgatható összeállítás</h3>
  <p class="muted">A kiválasztott mondatok hangfájljaiból egyetlen folyamatos MP3 készül: magyar mondat → szünet (ilyenkor mondd ki olaszul) → olasz mondat, beállítható ismétléssel. Lezárt képernyővel is szól, és le is töltheted.</p>
  <div class="row">
@@ -1023,7 +1057,9 @@ input,select,textarea{border-radius:10px}
  <div class="row"><label>Sziget<br><select id="vmIsl"></select></label></div>
  <div class="center"><button type="button" id="vmGo">🗺️ Térkép megnyitása</button></div>
  <p class="muted" id="vmList"></p></section>
-<section data-tab="konyvtar" class="box" id="rdCard"><h3>📚 Kétnyelvű olvasó</h3><p class="muted" style="margin:4px 0 10px">Olasz–magyar mondatpárok mondatonként – könyvek a GitHub <code>Ketnyelvu-olvaso-PWA/konyvek</code> mappájából. Felolvasás, magyar elrejtése, a mondat egy gombbal a Bevésésbe; az olvasási hely bejelentkezve minden eszközön megmarad.</p><div class="center"><button type="button" id="rdOpenBtn">📚 Olvasás folytatása</button></div><p class="muted center" id="rdCardInfo" style="margin:6px 0 0"></p></section>
+<section data-tab="olvasas" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>Hosszabb, izgalmas olvasmány a szintednek megfelelő szókincsből (kb. 95% ismert szó, a többi új – a fejezet végén szójegyzékkel), hangoskönyvként is: a felolvasott mondat sárgán világít.</p><span class="hb">Miért jó?</span><p>Sok érthető szöveg + hallás egyszerre: a szigeteken tanult szavak új helyzetekben ismétlődnek, az új szavak pedig a történetből rögzülnek.</p><span class="hb">Hogyan használd?</span><ol><li>Nyisd meg a könyvet, és válassz fejezetet.</li><li>▶ Folyamatos felolvasás – vagy „Árnyékolás”: minden mondat után szünet, hogy hangosan utána mondd.</li><li>A sebesség állítható; egy mondatra koppintva onnan olvas tovább.</li><li>A pontozottan aláhúzott szavak újak: koppints rájuk a jelentésért.</li><li>A fejezet végén: szójegyzék és kérdések.</li></ol></div></details></section>
+<section data-tab="olvasas" class="box" id="bkCard"><h3>📖 Olvasókönyv <span id="bkLvlBadge" class="st-badge"></span></h3><p class="muted" id="bkCardSub" style="margin:4px 0 8px">Betöltés…</p><div class="bk-chs" id="bkChs"></div><div class="center"><button type="button" id="bkGo">▶ Olvasás folytatása</button></div><p class="muted center" style="font-size:.8rem;margin:6px 0 0">Szint: <select id="bkLvl" style="padding:2px 6px"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select> (alapból a tervben beállított szint)</p></section>
+<section data-tab="olvasas" class="box" id="rdCard"><h3>📚 Kétnyelvű olvasó</h3><p class="muted" style="margin:4px 0 10px">Olasz–magyar mondatpárok mondatonként – könyvek a GitHub <code>Ketnyelvu-olvaso-PWA/konyvek</code> mappájából. Felolvasás, magyar elrejtése, a mondat egy gombbal a Bevésésbe; az olvasási hely bejelentkezve minden eszközön megmarad.</p><div class="center"><button type="button" id="rdOpenBtn">📚 Olvasás folytatása</button></div><p class="muted center" id="rdCardInfo" style="margin:6px 0 0"></p></section>
 <section data-tab="konyvtar" class="box"><h3>Nyelvi sziget-könyvtár (felhő)</h3>
  <div class="row" id="quickMode"><label>Tanulási mód – ezzel nyílnak meg a szigetek<br><select id="modeQ"></select></label><label style="max-width:150px">Új mondat naponta<br><input id="newLimitQ" type="number" min="0" max="100"></label></div>
  <p class="muted">Az egyszer megnyitott sziget a készüléken marad, és internet nélkül is használható.</p>
@@ -1500,7 +1536,7 @@ async function flush() {
   const ids = [...dirty]; dirty.clear(); saveJSON('nyelvisziget-dirty', []);
   try {
     const now = new Date().toISOString();
-    const rows = ids.map(id => ({ user_id: auth.user.id, island_id: id, progress: id === STATS_ID ? stats : id === FOLDERS_ID ? folderData : id === BEVES_ID ? bv : id === STORY_ID ? stData : id === RD_ID ? rdPos : id.startsWith('vocab:') ? vCloudPayload(id) : getProg(id), updated_at: now }));
+    const rows = ids.map(id => ({ user_id: auth.user.id, island_id: id, progress: id === STATS_ID ? stats : id === FOLDERS_ID ? folderData : id === BEVES_ID ? bv : id === STORY_ID ? stData : id === RD_ID ? rdPos : id === BK_ID ? bkPos : id.startsWith('vocab:') ? vCloudPayload(id) : getProg(id), updated_at: now }));
     const { error } = await client.from('learning_progress').upsert(rows, { onConflict: 'user_id,island_id' });
     if (error) throw error;
     $('authStatus').textContent = 'Bejelentkezve: ' + auth.user.email + '. Felhőbe mentve: ' + new Date().toLocaleTimeString();
@@ -1525,6 +1561,7 @@ async function pullAll() {
     if (r.island_id === BEVES_ID) { bvMerge(r.progress); continue; }
     if (r.island_id === STORY_ID) { stMerge(r.progress); continue; }
     if (r.island_id === RD_ID) { rdMerge(r.progress); continue; }
+    if (r.island_id === BK_ID) { bkMerge(r.progress); continue; }
     if (String(r.island_id).startsWith('vocab:')) { vApplyRemote(r.island_id, r.progress); continue; }
     const { merged, remoteStale } = mergeProg(getProg(r.island_id), normalizeRemote(r.progress));
     progress[r.island_id] = merged;
@@ -1538,6 +1575,7 @@ async function pullAll() {
   if (!remoteIds.has(BEVES_ID) && Object.keys(bv.items).length) markDirty(BEVES_ID);
   if (!remoteIds.has(STORY_ID) && Object.keys(stData.isl).length) markDirty(STORY_ID);
   if (!remoteIds.has(RD_ID) && Object.keys(rdPos.books).length) markDirty(RD_ID);
+  if (!remoteIds.has(BK_ID) && Object.keys(bkPos.lv).length) markDirty(BK_ID);
   bvRender();
   vRenderDecks();
   renderStats();
@@ -2756,7 +2794,7 @@ function renderHard() {
 
 
 // ============================================================
-// IL PIANO – cél, időbeosztás és napi terv
+// STUDIO – cél, időbeosztás és napi terv
 // ============================================================
 /*CURR_START*/const CURRICULUM = [{"lv": "B1", "f": "B1 · 1. Túlélés, ismerkedés", "ready": true, "i": [{"c": "TA", "n": "Ha nem ertek", "s": 40}, {"c": "TB", "n": "Hidak", "s": 40}, {"c": "T15", "n": "Bemutatkozas", "s": 40}, {"c": "01", "n": "Beszelgetes olaszokkal", "s": 80}, {"c": "03a", "n": "Etterem foglalas es rendeles", "s": 70}, {"c": "03b", "n": "Etterem allergia panasz fizetes", "s": 50}, {"c": "T29", "n": "Al bar", "s": 40}, {"c": "08c", "n": "Fagyizo es pizzaszelet", "s": 40}, {"c": "06a", "n": "Turista utbaigazitas", "s": 40}, {"c": "09b", "n": "Apartman erkezes", "s": 50}, {"c": "09c", "n": "Apartman problemak", "s": 40}, {"c": "07a", "n": "Utazas autopalya es benzinkut", "s": 50}, {"c": "07d", "n": "Utazas parkolas es ZTL", "s": 40}, {"c": "06d", "n": "Turista orvosnal es gyogyszertarban", "s": 50}]}, {"lv": "B1", "f": "B1 · 2. Magamról beszélek", "ready": true, "i": [{"c": "02", "n": "Egy napom", "s": 80}, {"c": "T16", "n": "A csaladom", "s": 40}, {"c": "T17", "n": "A munkam", "s": 40}, {"c": "T19", "n": "Ahol lakom", "s": 40}, {"c": "T20", "n": "Allataink", "s": 40}, {"c": "T24", "n": "Olaszorszagi nyaralasaink", "s": 40}, {"c": "T26", "n": "Terveink nyarra", "s": 40}, {"c": "T05", "n": "Helyiekkel", "s": 40}, {"c": "T09", "n": "Barati meghivas", "s": 40}, {"c": "T14", "n": "Velemeny es dontes", "s": 40}, {"c": "T36", "n": "Come mi sento", "s": 40}, {"c": "T18", "n": "Miert tanulok olaszul", "s": 40}, {"c": "T21", "n": "Magyar konyha", "s": 40}, {"c": "T23", "n": "Gyere Magyarorszagra", "s": 40}]}, {"lv": "B1", "f": "B1 · 3. Az egész utazás", "ready": true, "i": [{"c": "05", "n": "Tengerpart es strand", "s": 80}, {"c": "08a", "n": "Pekseg csemege gyumolcs", "s": 50}, {"c": "08b", "n": "Etteremben negyen", "s": 50}, {"c": "06b", "n": "Turista boltban es ajandekvasarlas", "s": 50}, {"c": "06c", "n": "Turista ruhavasarlas", "s": 30}, {"c": "06e", "n": "Turista muzeum es veszhelyzet", "s": 40}, {"c": "07b", "n": "Utazas piheno es repuloter", "s": 50}, {"c": "07c", "n": "Utazas busz vonat komp", "s": 40}, {"c": "07e", "n": "Utazas utkozbeni gondok", "s": 40}, {"c": "09a", "n": "Apartman foglalas", "s": 50}, {"c": "09d", "n": "Apartman kornyek es tavozas", "s": 40}, {"c": "10", "n": "Varatlan helyzetek", "s": 50}, {"c": "T30", "n": "Farmacia medico", "s": 40}, {"c": "T31", "n": "Autoberles", "s": 40}, {"c": "T32", "n": "In treno", "s": 40}, {"c": "T33", "n": "In albergo", "s": 40}, {"c": "T34", "n": "Banca bancomat", "s": 40}, {"c": "T01", "n": "Piac", "s": 40}, {"c": "T02", "n": "Vasarlas uzletekben", "s": 40}, {"c": "T04", "n": "Varosnezes", "s": 40}]}, {"lv": "B1", "f": "B1 · 4. Ráadás-témák", "ready": true, "i": [{"c": "04", "n": "Telefonalas es uzenetvaltas", "s": 80}, {"c": "T03", "n": "Kirandulas", "s": 40}, {"c": "T06", "n": "Napi program", "s": 40}, {"c": "T07", "n": "Muzeum", "s": 40}, {"c": "T08", "n": "Szabadido", "s": 40}, {"c": "T10", "n": "Autos kirandulas", "s": 40}, {"c": "T11", "n": "Fesztivalok", "s": 40}, {"c": "T12", "n": "Haz es kert", "s": 40}, {"c": "T13", "n": "Fozes otthon", "s": 40}, {"c": "T22", "n": "Magyar unnepek", "s": 40}, {"c": "T25", "n": "Gyerekkoromban", "s": 40}, {"c": "T27", "n": "Hetvegem", "s": 40}, {"c": "T28", "n": "Ha lehetne", "s": 40}, {"c": "T35", "n": "Tecnologia", "s": 40}]}, {"lv": "B2", "f": "B2 · 1. Vita, élmények, munka", "ready": true, "i": [{"c": "B01", "n": "Vita es erveles", "s": 40}, {"c": "B02", "n": "Hivatalos panasz", "s": 40}, {"c": "B03", "n": "Vita a szallasadoval", "s": 40}, {"c": "B04", "n": "Egy utazas elmesele", "s": 40}, {"c": "B05", "n": "Egy kellemetlen elmeny", "s": 40}, {"c": "B06", "n": "Hirek", "s": 40}, {"c": "B07", "n": "Tavmunka", "s": 40}, {"c": "B08", "n": "Technologia es MI", "s": 40}, {"c": "B09", "n": "Kornyezetvedelem", "s": 40}, {"c": "B10", "n": "Egeszseges eletmod", "s": 40}, {"c": "B11", "n": "Olasz magyar szokasok", "s": 40}, {"c": "B12", "n": "Regionalis konyha", "s": 40}, {"c": "B13", "n": "Borkostolo agriturismo", "s": 40}, {"c": "B14", "n": "Film konyv ajanlas", "s": 40}, {"c": "B15", "n": "Olasz zene", "s": 40}]}, {"lv": "B2", "f": "B2 · 2. Kultúra, élet, ügyintézés", "ready": true, "i": [{"c": "B16", "n": "Tortenelem kultura", "s": 40}, {"c": "B17", "n": "Generaciok", "s": 40}, {"c": "B18", "n": "Baratsag", "s": 40}, {"c": "B19", "n": "Nyelvtanulas felnottkent", "s": 40}, {"c": "B20", "n": "Auto szerviz biztosito", "s": 40}, {"c": "B21", "n": "Burokracia", "s": 40}, {"c": "B22", "n": "Haz Olaszorszagban", "s": 40}, {"c": "B23", "n": "Varos vagy videk", "s": 40}, {"c": "B24", "n": "Tomegturizmus", "s": 40}, {"c": "B25", "n": "Penz es sporolas", "s": 40}, {"c": "B26", "n": "Small talk es humor", "s": 40}, {"c": "B27", "n": "Almok es tervek", "s": 40}, {"c": "B28", "n": "Olasz unnepek", "s": 40}, {"c": "B29", "n": "Sport", "s": 40}, {"c": "B30", "n": "Ugyfelszolgalat telefonon", "s": 40}]}, {"lv": "C1", "f": "C1 · 1. Szakmai és közéleti nyelv", "ready": true, "i": [{"c": "C101", "n": "Arnyalt velemeny", "s": 40}, {"c": "C102", "n": "Targyalas es alkudozas", "s": 40}, {"c": "C103", "n": "Mernoki projekt", "s": 40}, {"c": "C104", "n": "Prezentacio tartasa", "s": 40}, {"c": "C105", "n": "Hivatalos levelek", "s": 40}, {"c": "C106", "n": "Fogyasztoi jogok", "s": 40}, {"c": "C107", "n": "Orvosi konzultacio", "s": 40}, {"c": "C108", "n": "Politika es kozelet", "s": 40}, {"c": "C109", "n": "Gazdasag es munkaeropiac", "s": 40}, {"c": "C110", "n": "Oktatasi rendszerek", "s": 40}, {"c": "C111", "n": "Bevandorlas es beilleszkedes", "s": 40}, {"c": "C112", "n": "Media es alhirek", "s": 40}, {"c": "C113", "n": "Tudomany es kutatas", "s": 40}]}, {"lv": "C1", "f": "C1 · 2. Kultúra és árnyalt kifejezés", "ready": true, "i": [{"c": "C114", "n": "Klimavaltozas", "s": 40}, {"c": "C115", "n": "Muveszet es epiteszet", "s": 40}, {"c": "C116", "n": "Irodalmi klasszikusok", "s": 40}, {"c": "C117", "n": "Filmkritika", "s": 40}, {"c": "C118", "n": "Borok regiok slow food", "s": 40}, {"c": "C119", "n": "Ingatlanvasarlas", "s": 40}, {"c": "C120", "n": "Adok codice fiscale", "s": 40}, {"c": "C121", "n": "Konfliktuskezeles", "s": 40}, {"c": "C122", "n": "Erzelmek arnyaltan", "s": 40}, {"c": "C123", "n": "Szolasok es idiomak", "s": 40}, {"c": "C124", "n": "Tortenetmeseles passato remoto", "s": 40}, {"c": "C125", "n": "Felteteles mondatok", "s": 40}]}, {"lv": "C2", "f": "C2 · Mesterszint", "ready": true, "i": [{"c": "C201", "n": "Retorika es meggyozes", "s": 40}, {"c": "C202", "n": "Ironia szarkazmus humor", "s": 40}, {"c": "C203", "n": "Nyelvjarasok", "s": 40}, {"c": "C204", "n": "Filozofiai kerdesek", "s": 40}, {"c": "C205", "n": "Etika es MI", "s": 40}, {"c": "C206", "n": "Szerzodesek jogi nyelv", "s": 40}, {"c": "C207", "n": "Penzugy es befektetes", "s": 40}, {"c": "C208", "n": "Diplomaciai nyelv", "s": 40}, {"c": "C209", "n": "Irodalmi stilus", "s": 40}, {"c": "C210", "n": "Tortenelem melyebben", "s": 40}, {"c": "C211", "n": "Vallas es kultura", "s": 40}, {"c": "C212", "n": "Publicisztika sajtonyelv", "s": 40}, {"c": "C213", "n": "Tudomanyos ismeretterjesztes", "s": 40}, {"c": "C214", "n": "Szakmai vita mernoki", "s": 40}, {"c": "C215", "n": "Unnepi beszed poharkoszonto", "s": 40}, {"c": "C216", "n": "Reszvet es egyutterzes", "s": 40}, {"c": "C217", "n": "Halado targyalas", "s": 40}, {"c": "C218", "n": "Szleng fiatalos nyelv", "s": 40}, {"c": "C219", "n": "Hamis baratok arnyalatok", "s": 40}, {"c": "C220", "n": "Az eletem tortenete", "s": 40}]}];/*CURR_END*/
 const PL_KEY = 'nyelvisziget-plan', PL_DONE = 'nyelvisziget-plandone';
@@ -4343,6 +4381,8 @@ function setMixSession() {
 // BEVÉSÉS – kijelölt mondatok lépésenkénti rögzítése és ütemezett ismétlése
 // ============================================================
 const BV_KEY = 'nyelvisziget-beves', BEVES_ID = '__beves__', BV_DAILY = 7;
+var BK_ID = '__konyv__', BK_KEY = 'nyelvisziget-konyv';
+var bkPos = (function () { try { const o = JSON.parse(localStorage.getItem(BK_KEY) || 'null'); return o && o.lv ? o : { lv: {}, prefs: {} }; } catch { return { lv: {}, prefs: {} }; } })();
 var RD_ID = '__olvaso__', RD_KEY = 'nyelvisziget-olvaso';
 var rdPos = (function () { try { const o = JSON.parse(localStorage.getItem(RD_KEY) || 'null'); return o && o.books ? o : { books: {}, cur: '', prefs: {} }; } catch { return { books: {}, cur: '', prefs: {} }; } })();
 var STORY_ID = '__storie__', ST_KEY = 'nyelvisziget-storie';
@@ -6411,6 +6451,164 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && $(
 
 
 // ============================================================
+// 📖 OLVASÓKÖNYV (V84) – szintenkénti könyv, hangoskönyv mondatkiemeléssel
+// Könyv: olvasokonyv/<szint>/konyv.json  ·  hang: olvasokonyv/<szint>/hang/<FF>/<MMM>.mp3 (000 = fejezetcím)
+// Hang híján a készülék beépített hangja olvas fel. Hely: <pfx>-konyv + felhő (__konyv__).
+// ============================================================
+let bkBook = null, bkLv = '', bkCh = 0, bkS = -1, bkPlaying = false, bkTok = 0, bkNoAudio = {};
+const bkAud = new Audio(); bkAud.preload = 'auto';
+const bkP = () => bkPos.prefs || (bkPos.prefs = {});
+const bkEsc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function bkSave(cloud = true) { bkPos.at = Date.now(); saveJSON(BK_KEY, bkPos); if (cloud) markDirty(BK_ID); }
+function bkMerge(remote) {
+  if (!remote || !remote.lv) return; let ch = false;
+  for (const [lv, r] of Object.entries(remote.lv)) { const l = bkPos.lv[lv]; if (!l || (r.at || 0) > (l.at || 0)) { bkPos.lv[lv] = r; ch = true; } }
+  saveJSON(BK_KEY, bkPos);
+  if (Object.keys(bkPos.lv).some(k => !remote.lv[k] || (bkPos.lv[k].at || 0) > (remote.lv[k].at || 0))) markDirty(BK_ID);
+  if (ch) try { bkCardRender(); } catch {}
+}
+function bkLevel() { const sel = $('bkLvl'); const v = bkP().lvl || ((typeof plan !== 'undefined' && plan && /^(A1|A2|B1|B2|C1|C2)$/.test(plan.level)) ? plan.level : 'B1'); return v; }
+const bkPad = (n, w) => String(n).padStart(w, '0');
+async function bkLoad(lv) {
+  if (bkBook && bkLv === lv) return bkBook;
+  let b = null;
+  try { const r = await fetch(`olvasokonyv/${lv}/konyv.json`, { cache: 'no-cache' }); if (r.ok) { b = await r.json(); try { await rdPut('konyv:' + lv, b); } catch {} } } catch {}
+  if (!b) { try { b = await rdGet('konyv:' + lv); } catch {} }
+  bkBook = b; bkLv = lv; return b;
+}
+async function bkCardRender() {
+  const lv = bkLevel(); $('bkLvl').value = lv; $('bkLvlBadge').textContent = lv;
+  $('bkLvl').onchange = () => { bkP().lvl = $('bkLvl').value; bkSave(false); bkBook = null; bkCardRender(); };
+  let b = await bkLoad(lv), note = '';
+  if (!b && !bkP().lvl) { for (const alt of ['B1', 'A2', 'B2', 'A1', 'C1', 'C2']) { if (alt === lv) continue; const bb = await bkLoad(alt); if (bb) { note = ` <span class="muted">(a tervben beállított szinted ${lv} – ahhoz még nincs könyv, ezért a ${alt}-es látszik)</span>`; b = bb; $('bkLvl').value = alt; $('bkLvlBadge').textContent = alt; break; } } }
+  const box = $('bkChs'), st = bkPos.lv[bkLv] || {};
+  if (!b) { $('bkCardSub').textContent = `Ehhez a szinthez (${lv}) még nincs könyv feltöltve.`; box.innerHTML = ''; $('bkGo').hidden = true; return; }
+  $('bkGo').hidden = false;
+  const total = b.chapters.reduce((a, c) => a + c.sents.length, 0);
+  $('bkCardSub').innerHTML = `<b>${bkEsc(b.title)}</b> <span class="muted">(${bkEsc(b.title_hu || '')})</span> · ${b.chapters.length} fejezet · ${total} mondat` + note;
+  box.innerHTML = b.chapters.map((c, i) => { const done = (st.done || []).includes(c.n), cur = (st.ch || 0) === i; return `<button type="button" data-bkc="${i}" class="${cur ? 'cur' : ''}"><span>${c.n}. ${bkEsc(c.title)}<br><small style="white-space:normal">${bkEsc(c.title_hu || '')}</small></span><small>${done ? '✓ kész' : cur && st.s > 0 ? `${st.s + 1}/${c.sents.length}` : c.sents.length + ' mondat'}</small></button>`; }).join('');
+  box.querySelectorAll('[data-bkc]').forEach(x => x.onclick = () => bkOpen(+x.dataset.bkc));
+  $('bkGo').textContent = st.s > 0 || st.ch > 0 ? '▶ Olvasás folytatása' : '▶ Olvasás kezdése';
+  $('bkGo').onclick = () => bkOpen(st.ch || 0, st.s || 0);
+}
+function bkEnsureDom() {
+  if ($('bkOv')) return;
+  const ov = document.createElement('div'); ov.id = 'bkOv'; ov.className = 'hidden';
+  ov.innerHTML = `<div id="bkApp"><div class="bk-head"><div style="flex:1;min-width:0"><div style="font-weight:700;color:#12303A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="bkTitle"></div><div class="muted" style="font-size:.8rem" id="bkSubT"></div></div><button type="button" class="alt" id="bkHuBtn">🇭🇺 Magyar</button><button type="button" class="alt" id="bkX" aria-label="Bezárás">✕</button></div>
+  <div id="bkTxt"></div>
+  <div class="bk-foot"><div class="bk-ctl"><button type="button" class="alt" id="bkPrev" aria-label="Előző mondat">⏮</button><button type="button" id="bkPlay">▶ Felolvasás</button><button type="button" class="alt" id="bkNext" aria-label="Következő mondat">⏭</button></div>
+  <div class="bk-opt"><label>Tempó <select id="bkSpd"><option value="0.6">0,6×</option><option value="0.75">0,75×</option><option value="0.85">0,85×</option><option value="1">1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option></select></label>
+  <label>Mód <select id="bkMode"><option value="0">Folyamatos</option><option value="1">Árnyékolás – 1 mp</option><option value="2">Árnyékolás – 2 mp</option><option value="3">Árnyékolás – 3 mp</option><option value="L">Árnyékolás – mondathossznyi szünet</option></select></label>
+  <label><input type="checkbox" id="bkTwice"> 2×</label><button type="button" class="alt" id="bkSm" style="margin:0;padding:2px 8px;min-height:0">A−</button><button type="button" class="alt" id="bkBg" style="margin:0;padding:2px 8px;min-height:0">A+</button></div></div></div>`;
+  document.body.append(ov);
+  $('bkX').onclick = bkClose; $('bkPlay').onclick = () => bkPlaying ? bkStop() : bkStart();
+  $('bkPrev').onclick = () => bkJump(bkS - 1); $('bkNext').onclick = () => bkJump(bkS + 1);
+  $('bkSpd').onchange = () => { bkP().spd = +$('bkSpd').value; bkAud.playbackRate = bkP().spd; bkSave(false); };
+  $('bkMode').onchange = () => { bkP().mode = $('bkMode').value; bkSave(false); };
+  $('bkTwice').onchange = () => { bkP().twice = $('bkTwice').checked; bkSave(false); };
+  $('bkHuBtn').onclick = () => { bkP().hu = ((bkP().hu || 0) + 1) % 3; bkSave(false); bkHuMode(); };
+  $('bkSm').onclick = () => { bkP().size = Math.max(.9, +((bkP().size || 1.25) - .1).toFixed(2)); bkSave(false); bkApplySize(); };
+  $('bkBg').onclick = () => { bkP().size = Math.min(2.2, +((bkP().size || 1.25) + .1).toFixed(2)); bkSave(false); bkApplySize(); };
+  $('bkTxt').addEventListener('click', e => {
+    const w = e.target.closest('.nw'); if (w) { e.stopPropagation(); return bkWord(w.dataset.w); }
+    const sp = e.target.closest('.s'); if (!sp) return; const i = +sp.dataset.i;
+    if ((bkP().hu || 0) === 0) sp.classList.toggle('show');
+    bkJump(i, true);
+  });
+  document.addEventListener('keydown', e => { if ($('bkOv').classList.contains('hidden') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'Escape') bkClose(); else if (e.key === ' ') { e.preventDefault(); bkPlaying ? bkStop() : bkStart(); } else if (e.key === 'ArrowRight') bkJump(bkS + 1); else if (e.key === 'ArrowLeft') bkJump(bkS - 1); });
+}
+function bkApplySize() { $('bkApp').style.setProperty('--bksize', (bkP().size || 1.25) + 'rem'); }
+function bkHuMode() { const m = bkP().hu || 0, t = $('bkTxt'); t.classList.toggle('nohu', m !== 2); t.classList.toggle('blk', m === 2); $('bkHuBtn').textContent = ['🇭🇺 Koppintásra', '🇭🇺 Nincs magyar', '🇭🇺 Mindig'][m]; if (m === 1) t.querySelectorAll('.s.show').forEach(x => x.classList.remove('show')); }
+function bkMarkWords(it, words) {
+  let h = bkEsc(it);
+  for (const w of words) { const core = w.w.replace(/^(il|lo|la|i|gli|le|un|uno|una|the|a|an|to)\s+|^(l'|un')/i, ''); const stem = core.length > 5 ? core.slice(0, core.length - 2) : core;
+    const re = new RegExp('(^|[^\\p{L}])(' + stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\p{L}*)', 'iu');
+    if (re.test(h)) { h = h.replace(re, (m0, a, b) => `${a}<span class="nw" data-w="${bkEsc(w.w)}">${b}</span>`); } }
+  return h;
+}
+function bkRenderCh() {
+  const c = bkBook.chapters[bkCh], st = bkPos.lv[bkLv] || {};
+  $('bkTitle').textContent = bkBook.title; $('bkSubT').textContent = `${c.n}. fejezet · ${c.sents.length} mondat`;
+  let h = `<h2 class="s" data-i="-1">${c.n}. ${bkEsc(c.title)}</h2><p class="bk-sub">${bkEsc(c.title_hu || '')}</p><p>`;
+  c.sents.forEach(([it, hu], i) => { h += `<span class="s" data-i="${i}">${bkMarkWords(it, c.words || [])}<span class="hu">${bkEsc(hu)}</span></span> `; });
+  h += `</p><div class="bk-end"><h3>🔑 Új szavak</h3><table>${(c.words || []).map(w => `<tr><td>${bkEsc(w.w)}</td><td>${bkEsc(w.hu)}<div class="muted" style="font-size:.85rem">[${bkEsc(w.pr || '')}] 🧠 ${bkEsc(w.mem || '')}</div></td></tr>`).join('')}</table><div class="center"><button type="button" class="alt" id="bkVoc">🧠 A szavak a Szótanulóba</button></div>
+  <h3>❓ Kérdések – válaszolj ${'olasz'}ul, fejből, hangosan</h3><ol>${(c.quiz || []).map(q => `<li>${bkEsc(q)}</li>`).join('')}</ol><p class="muted" id="bkEndSt"></p><div class="center">${bkCh < bkBook.chapters.length - 1 ? '<button type="button" id="bkNextCh">Következő fejezet →</button>' : '<b>🏁 A könyv végére értél!</b>'}</div></div>`;
+  $('bkTxt').innerHTML = h; $('bkTxt').scrollTop = 0; bkHuMode();
+  $('bkVoc').onclick = () => { const r = bkToVocab(c); $('bkEndSt').textContent = r ? `🧠 ${r} szó a Szótanulóba került („📖 ${bkBook.title}” lista).` : 'Ezek a szavak már a Szótanulóban vannak.'; };
+  if ($('bkNextCh')) $('bkNextCh').onclick = () => { bkDone(); bkStop(); bkCh++; bkS = -1; bkStore(); bkRenderCh(); };
+}
+function bkToVocab(c) {
+  try { const id = 'konyv_' + bkLv, d = vMeta.decks[id] && !vMeta.decks[id].deleted ? vMeta.decks[id] : { name: '📖 ' + bkBook.title + ' (' + bkLv + ')', group: 'Olvasókönyv', txt: '' };
+    const have = new Set(parseVocabList(d.txt || '').map(n => n.nk)), cl = x => String(x || '').replace(/\s+/g, ' ').replace(/\s+[-–]\s+/g, ' – ').replace(/\s*\|\|\s*/g, ' ').trim(), out = [];
+    for (const w of c.words || []) { if (have.has(vNoteKey(cl(w.hu), cl(w.w)))) continue; const core = w.w.replace(/^(il|lo|la|i|gli|le|un|uno|una|the|a|an|to)\s+|^(l'|un')/i, '').slice(0, 5).toLowerCase(); const sent = c.sents.find(x => x[0].toLowerCase().includes(core));
+      out.push(cl(w.hu) + ' - ' + cl(w.w) + (sent ? ' || ' + cl(sent[1]) + ' - ' + cl(sent[0]) : '')); if (w.mem) out.push('# 🧠 [' + cl(w.pr) + '] ' + cl(w.mem)); }
+    if (!out.length) return 0; vMeta.decks[id] = { ...d, deleted: false, txt: (d.txt ? d.txt.replace(/\s*$/, '') + '\n' : '') + out.join('\n'), at: Date.now() }; vSaveMeta(); try { vRefreshAndRender(); } catch {}
+    return out.filter(x => !x.startsWith('#')).length; } catch { return 0; }
+}
+function bkWord(w) {
+  const c = bkBook.chapters[bkCh], x = (c.words || []).find(y => y.w === w); if (!x) return;
+  let pop = $('bkPop'); if (!pop) { pop = document.createElement('div'); pop.id = 'bkPop'; document.body.append(pop); }
+  pop.innerHTML = `<b>${bkEsc(x.w)}</b> – ${bkEsc(x.hu)}<br><small>[${bkEsc(x.pr || '')}] 🧠 ${bkEsc(x.mem || '')}</small><br><button type="button" class="alt" id="bkPopSay">🔊</button> <button type="button" class="alt" id="bkPopX">OK</button>`;
+  pop.hidden = false; $('bkPopX').onclick = () => pop.hidden = true; $('bkPopSay').onclick = () => bkTts(x.w);
+  clearTimeout(bkWord.t); bkWord.t = setTimeout(() => { pop.hidden = true; }, 9000);
+}
+function bkHighlight(scroll = true) {
+  $('bkTxt').querySelectorAll('.s.on').forEach(x => x.classList.remove('on'));
+  const el = $('bkTxt').querySelector(`.s[data-i="${bkS}"]`); if (el) { el.classList.add('on'); if (scroll) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+}
+function bkStore() { const st = bkPos.lv[bkLv] || (bkPos.lv[bkLv] = {}); st.ch = bkCh; st.s = Math.max(0, bkS); st.at = Date.now(); bkSave(); }
+function bkDone() { const st = bkPos.lv[bkLv] || (bkPos.lv[bkLv] = {}); const n = bkBook.chapters[bkCh].n; st.done = st.done || []; if (!st.done.includes(n)) st.done.push(n); bkSave(); }
+function bkTts(text) {
+  return new Promise(res => { if (!('speechSynthesis' in window)) return res(false);
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'it-IT'; const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith('it-IT'.slice(0, 2))); if (v) u.voice = v;
+      u.rate = Math.max(.5, Math.min(1.4, bkP().spd || 1)); let f = false; const end = ok => { if (!f) { f = true; clearTimeout(g); res(ok); } }; const g = setTimeout(() => end(true), text.length * 130 / u.rate + 4000); u.onend = () => end(true); u.onerror = () => end(false); speechSynthesis.speak(u); } catch { res(false); } });
+}
+function bkPlayOne(i) {
+  const c = bkBook.chapters[bkCh], text = i < 0 ? `Capitolo ${c.n}. ${c.title}.` : c.sents[i][0], key = bkLv + '|' + c.n;
+  const url = `olvasokonyv/${bkLv}/hang/${bkPad(c.n, 2)}/${bkPad(i + 1, 3)}.mp3`;
+  if (bkNoAudio[key]) return bkTts(text).then(ok => ({ ok, dur: text.length * 0.065 }));
+  return new Promise(res => {
+    let fin = false; const done = (ok, dur) => { if (fin) return; fin = true; bkAud.onended = bkAud.onerror = null; res({ ok, dur }); };
+    bkAud.onended = () => done(true, bkAud.duration || 2);
+    bkAud.onerror = () => { bkNoAudio[key] = true; bkTts(text).then(ok => done(ok, text.length * 0.065)); };
+    bkAud.src = url; bkAud.playbackRate = bkP().spd || 1; try { bkAud.preservesPitch = true; } catch {}
+    const pr = bkAud.play(); if (pr) pr.catch(err => { if (err && err.name === 'NotAllowedError') done(false, 0); });
+  });
+}
+async function bkStart() {
+  if (!bkBook) return; bkPlaying = true; const tok = ++bkTok; $('bkPlay').textContent = '⏸ Szünet';
+  const c = () => bkBook.chapters[bkCh];
+  if (bkS < -1 || bkS >= c().sents.length) bkS = -1;
+  while (bkPlaying && tok === bkTok) {
+    bkHighlight(); bkStore();
+    const reps = bkP().twice && bkS >= 0 ? 2 : 1;
+    for (let r = 0; r < reps && tok === bkTok; r++) {
+      const res = await bkPlayOne(bkS); if (tok !== bkTok) return; if (!res.ok) { bkStop(); return; }
+      const m = bkP().mode || '0', gap = m === 'L' ? Math.min(8, (res.dur || 2) / (bkP().spd || 1) * 1.1) : +m;
+      await sleep(Math.max(250, gap * 1000)); if (tok !== bkTok) return;
+    }
+    if (bkS >= c().sents.length - 1) { bkDone(); bkStop(); const e = $('bkTxt').querySelector('.bk-end'); if (e) e.scrollIntoView({ behavior: 'smooth' }); try { bkCardRender(); } catch {} return; }
+    bkS++;
+  }
+}
+function bkStop() { bkPlaying = false; bkTok++; try { bkAud.pause(); } catch {} try { speechSynthesis.cancel(); } catch {} if ($('bkPlay')) $('bkPlay').textContent = '▶ Felolvasás'; }
+function bkJump(i, fromTap) {
+  if (!bkBook) return; const n = bkBook.chapters[bkCh].sents.length; bkS = Math.max(-1, Math.min(n - 1, i)); bkHighlight(!fromTap); bkStore();
+  if (bkPlaying) { bkStop(); bkStart(); }
+}
+async function bkOpen(ch, s) {
+  const lv = bkLv && bkBook ? bkLv : bkLevel(), b = await bkLoad(lv); if (!b) return;
+  bkEnsureDom(); $('bkOv').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  bkCh = Math.max(0, Math.min(b.chapters.length - 1, ch || 0)); const st = bkPos.lv[lv] || {};
+  bkS = s != null ? s : (st.ch === bkCh ? (st.s || 0) : -1);
+  $('bkSpd').value = String(bkP().spd || 1); $('bkMode').value = bkP().mode || '0'; $('bkTwice').checked = !!bkP().twice; bkApplySize();
+  bkRenderCh(); setTimeout(() => bkHighlight(), 50); bkStore(); try { useTrack('book'); } catch {}
+}
+function bkClose() { bkStop(); $('bkOv').classList.add('hidden'); document.body.style.overflow = ''; if ($('bkPop')) $('bkPop').hidden = true; try { bkCardRender(); } catch {} }
+
+
+// ============================================================
 // 📅 MAI LECKE + 🎯 MIKORRA + 📊 HETI VISSZATEKINTÉS
 // ============================================================
 const PL_SEC = new Map();
@@ -7030,7 +7228,7 @@ function imgPrepare(it, dict) {
 // 📊 FUNKCIÓHASZNÁLAT – melyik funkciót hány napon használtad (csak a készüléken)
 // ============================================================
 var USE_KEY = 'nyelvisziget-usage';
-var USE_NAMES = { lesson: '📅 Mai lecke', island: '🏝️ Szigetgyakorlás (értékeléssel)', drill: '📌 Bevéséses tanulás (szigeten)', beves: '📌 MEMORIZZA fül', multi: '🔁 Napi ismétlés / vegyes / Focus', mini: '⚡ Mini-nap', vocab: '🧠 VOCABOLI (szavak)', mix: '🎧 ASCOLTA – hanganyag készítése', listen: '🎧 Hallgatás (meghallgatott percek)', parla: '🗣️ PARLA – Beszélj!', scrivi: '✍️ SCRIVI – írás', warm: '🌅 Ráhangolódás', walk: '🏛️ Palota-séta', vmap: '🗺️ Szókincstérkép', img: '🖼️ Képes kártyák', ai: '🤖 Claude-segéd (történet, Hogyan mondjam?)', week: '📊 Heti visszatekintés', reader: '📚 Kétnyelvű olvasó' };
+var USE_NAMES = { lesson: '📅 Mai lecke', island: '🏝️ Szigetgyakorlás (értékeléssel)', drill: '📌 Bevéséses tanulás (szigeten)', beves: '📌 MEMORIZZA fül', multi: '🔁 Napi ismétlés / vegyes / Focus', mini: '⚡ Mini-nap', vocab: '🧠 VOCABOLI (szavak)', mix: '🎧 ASCOLTA – hanganyag készítése', listen: '🎧 Hallgatás (meghallgatott percek)', parla: '🗣️ PARLA – Beszélj!', scrivi: '✍️ SCRIVI – írás', warm: '🌅 Ráhangolódás', walk: '🏛️ Palota-séta', vmap: '🗺️ Szókincstérkép', img: '🖼️ Képes kártyák', ai: '🤖 Claude-segéd (történet, Hogyan mondjam?)', week: '📊 Heti visszatekintés', reader: '📚 Kétnyelvű olvasó', book: '📖 Olvasókönyv' };
 function useLoad() { try { return JSON.parse(localStorage.getItem(USE_KEY) || '{}') || {}; } catch { return {}; } }
 function useTrack(k, oncePerDay) {
   try {
@@ -7366,7 +7564,7 @@ function smPickOpen() {
 
 
 // V74: első indítási bemutató
-var OB_KEY = 'nyelvisziget-onboard', OB_SLIDES = ["<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\"/><path d=\"M12 16V7\"/><path d=\"M12 7c-3 0-5 1-6 3 2 0 4 0 6-1\"/><path d=\"M12 7c3 0 5 1 6 3-2 0-4 0-6-1\"/></svg></div><h2>Üdv a Sayback Islandben!</h2><p>Itt <b>kifejezéseket</b> tanulsz <b>nyelvi szigeteken</b> – valós helyzeteken keresztül: boltban, étteremben, telefonon, beszélgetésben.</p><p>A módszer lényege: <b>fejből előhívod és hangosan kimondod</b> a mondatot – nem csak olvasod. Ez rögzít a legjobban.</p>", "<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/></svg></div><h2>A napi menet: 🚀 Okos tanulás</h2><ol><li><b>Ráhangolódás</b> – 2 perc, a tegnapi mondatok.</li><li><b>Bevésés lépésenként</b> – hallás, kezdőbetűk, fejből, írás, értékelés; közben körkérdezés.</li><li><b>Bevéső hanganyag</b> a mai mondatokból.</li><li><b>Hallgatás</b> este és reggel.</li><li><b>Esedékes ismétlések</b> minden szigetből.</li></ol><p class=\"muted\">Csak haladj fentről lefelé – a kiemelt lépés mindig a következő.</p>", "<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M3 15h18\"/><path d=\"M8 18h.01M12 18h.01M16 18h.01\"/></svg></div><h2>Hol mit találsz?</h2><ul><li><b>IL PIANO</b> – terv: a napi tanulás és a lejátszó</li><li><b>RIPASSO</b> – ismétlés és statisztika</li><li><b>ASCOLTA</b> – hanganyag készítése</li><li><b>ISOLE</b> – a szigeteid</li><li><b>SCRIVI</b> – írásgyakorlás</li><li><b>⚙️ SISTEMA</b> – beállítások</li></ul><p>Minden fül tetején ott a <b>? Súgó</b>: mi ez, miért jó, hogyan használd.</p>"];
+var OB_KEY = 'nyelvisziget-onboard', OB_SLIDES = ["<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\"/><path d=\"M12 16V7\"/><path d=\"M12 7c-3 0-5 1-6 3 2 0 4 0 6-1\"/><path d=\"M12 7c3 0 5 1 6 3-2 0-4 0-6-1\"/></svg></div><h2>Üdv a Sayback Islandben!</h2><p>Itt <b>kifejezéseket</b> tanulsz <b>nyelvi szigeteken</b> – valós helyzeteken keresztül: boltban, étteremben, telefonon, beszélgetésben.</p><p>A módszer lényege: <b>fejből előhívod és hangosan kimondod</b> a mondatot – nem csak olvasod. Ez rögzít a legjobban.</p>", "<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/></svg></div><h2>A napi menet: 🚀 Okos tanulás</h2><ol><li><b>Ráhangolódás</b> – 2 perc, a tegnapi mondatok.</li><li><b>Bevésés lépésenként</b> – hallás, kezdőbetűk, fejből, írás, értékelés; közben körkérdezés.</li><li><b>Bevéső hanganyag</b> a mai mondatokból.</li><li><b>Hallgatás</b> este és reggel.</li><li><b>Esedékes ismétlések</b> minden szigetből.</li></ol><p class=\"muted\">Csak haladj fentről lefelé – a kiemelt lépés mindig a következő.</p>", "<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M3 15h18\"/><path d=\"M8 18h.01M12 18h.01M16 18h.01\"/></svg></div><h2>Hol mit találsz?</h2><ul><li><b>STUDIO</b> – terv: a napi tanulás és a lejátszó</li><li><b>RIPASSO</b> – ismétlés és statisztika</li><li><b>ASCOLTA</b> – hanganyag készítése</li><li><b>ISOLE</b> – a szigeteid</li><li><b>SCRIVI</b> – írásgyakorlás</li><li><b>⚙️ SISTEMA</b> – beállítások</li></ul><p>Minden fül tetején ott a <b>? Súgó</b>: mi ez, miért jó, hogyan használd.</p>"];
 function obShow(i) {
   let ov = $('obOv'); if (!ov) { ov = document.createElement('div'); ov.id = 'obOv'; ov.className = 'hidden'; ov.innerHTML = '<div id="obCard" role="dialog" aria-modal="true" aria-label="Bemutató"></div>'; document.body.appendChild(ov); }
   i = Math.max(0, Math.min(OB_SLIDES.length - 1, i || 0)); const last = i === OB_SLIDES.length - 1;
@@ -7407,6 +7605,7 @@ function obShow(i) {
     if (t === 'palota') try { mpRenderAll(); } catch {}
     if (t === 'beallitas') try { useRender(); } catch {}
     if (t === 'konyvtar') try { vmFill(); } catch {}
+    if (t === 'olvasas') try { bkCardRender(); rdCardInfo(); } catch {}
     if (t !== 'scrivi') try { clearInterval(wrTimer); } catch {}
   };
   // gyakorlás közben a menü félreteszi a gyakorlást (nem veszik el), és egy sávval folytatható

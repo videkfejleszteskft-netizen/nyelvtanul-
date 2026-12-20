@@ -1,6 +1,6 @@
 // Nyelvi sziget V9 – service worker (offline működés)
 // V30: szigetsorrend a tervben, Claude-utasítás, saját feladatok.
-const CACHE = 'nyelvisziget-v83-1';
+const CACHE = 'nyelvisziget-v84-1';
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
@@ -25,6 +25,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.hostname.endsWith('supabase.co')) return; // felhő: mindig hálózat
+  if (url.pathname.includes('/olvasokonyv/')) return; // V84: könyv és hangfájlok – a böngésző saját gyorsítótára (Range-kérések!) // felhő: mindig hálózat
   if (url.origin === location.origin && url.pathname.includes('/angol/')) return; // az angol gyakorló a sajátját intézi
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
