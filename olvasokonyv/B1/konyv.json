@@ -786,6 +786,698 @@
     "Che cosa ha detto la ragazza con il vestito rosso?",
     "Che cosa si vede nella foto di Bence?"
    ]
+  },
+  {
+   "n": 3,
+   "title": "Il vaporetto delle sette",
+   "title_hu": "A hétórás vízibusz",
+   "sents": [
+    [
+     "Siamo tornati in albergo quasi correndo.",
+     "Szinte futva mentünk vissza a szállodába."
+    ],
+    [
+     "Nessuno parlava, ma tutti pensavamo la stessa cosa: dovevamo lasciare Venezia.",
+     "Senki sem beszélt, de mindannyian ugyanarra gondoltunk: el kell hagynunk Velencét."
+    ],
+    [
+     "«Partiamo domani mattina presto», ha detto papà. «Prima che quell'uomo si svegli.»",
+     "– Holnap kora reggel indulunk – mondta apa. – Mielőtt az a férfi felébred."
+    ],
+    [
+     "«E la chiave?» ho chiesto io.",
+     "– És a kulcs? – kérdeztem."
+    ],
+    [
+     "«La teniamo noi, per adesso», ha risposto la mamma. «Ma a Firenze andiamo dalla polizia.»",
+     "– Egyelőre nálunk marad – felelte anya. – De Firenzében elmegyünk a rendőrségre."
+    ],
+    [
+     "Per la prima volta papà e la mamma erano d'accordo.",
+     "Apa és anya most először értettek egyet."
+    ],
+    [
+     "Quella sera abbiamo fatto le valigie in silenzio.",
+     "Aznap este csendben csomagoltunk össze."
+    ],
+    [
+     "Bence ha guardato tutte le foto del giorno, una per una.",
+     "Bence egyenként átnézte az aznapi összes fényképet."
+    ],
+    [
+     "«Cerco l'uomo con l'impermeabile», ha spiegato. «Forse c'è in altre foto.»",
+     "– A ballonkabátos férfit keresem – magyarázta. – Talán más képeken is rajta van."
+    ],
+    [
+     "Dopo mezz'ora ha trovato qualcosa di interessante.",
+     "Fél óra múlva talált valami érdekeset."
+    ],
+    [
+     "In una foto della mattina, vicino al Ponte di Rialto, si vedeva l'uomo che parlava al telefono.",
+     "Az egyik reggeli képen, a Rialto híd közelében, látszott a férfi, ahogy telefonál."
+    ],
+    [
+     "Nell'altra mano teneva una busta bianca con un logo rosso: una corona e tre lettere, «G. B. A.»",
+     "A másik kezében egy fehér borítékot tartott, piros emblémával: egy korona és három betű, „G. B. A.”"
+    ],
+    [
+     "«Che cosa significa G. B. A.?» ha chiesto Bence.",
+     "– Mit jelent az, hogy G. B. A.? – kérdezte Bence."
+    ],
+    [
+     "Nessuno lo sapeva, ma io l'ho scritto subito nel mio quaderno.",
+     "Senki sem tudta, de én azonnal felírtam a füzetembe."
+    ],
+    [
+     "La mattina dopo la sveglia ha suonato alle sei.",
+     "Másnap reggel hatkor szólalt meg az ébresztő."
+    ],
+    [
+     "Fuori era ancora quasi buio e la città dormiva.",
+     "Odakint még szinte sötét volt, és a város aludt."
+    ],
+    [
+     "Alla reception c'era Giuseppe, con una tazza di caffè in mano.",
+     "A recepción Giuseppe ült, kezében egy csésze kávéval."
+    ],
+    [
+     "«Partite già?» ha chiesto, sorpreso. «Avevate la camera fino a domenica.»",
+     "– Már indulnak? – kérdezte meglepetten. – Vasárnapig volt foglalásuk."
+    ],
+    [
+     "«Sì, abbiamo cambiato programma», ha detto la mamma senza spiegare.",
+     "– Igen, változott a programunk – mondta anya magyarázat nélkül."
+    ],
+    [
+     "Papà ha pagato il conto e Giuseppe ci ha dato la ricevuta.",
+     "Apa kifizette a számlát, Giuseppe pedig odaadta a nyugtát."
+    ],
+    [
+     "Prima di uscire, Giuseppe mi ha guardato e ha detto a bassa voce: «Il signor Rossi non è tornato stanotte.»",
+     "Mielőtt kimentünk, Giuseppe rám nézett, és halkan azt mondta: – Rossi úr nem jött vissza az éjjel."
+    ],
+    [
+     "Non sapevo se era una buona o una cattiva notizia.",
+     "Nem tudtam, hogy ez jó vagy rossz hír."
+    ],
+    [
+     "Abbiamo camminato con le valigie fino alla fermata del vaporetto.",
+     "A bőröndökkel elgyalogoltunk a vízibusz megállójáig."
+    ],
+    [
+     "Le ruote delle valigie facevano un rumore terribile sui ponti di pietra.",
+     "A bőröndök kerekei borzasztó zajt csaptak a kőhidakon."
+    ],
+    [
+     "Il primo vaporetto partiva alle sette.",
+     "Az első vízibusz hétkor indult."
+    ],
+    [
+     "Alla fermata c'erano solo alcuni lavoratori e una signora con un cane piccolo.",
+     "A megállóban csak néhány munkás volt, meg egy hölgy egy kis kutyával."
+    ],
+    [
+     "Siamo saliti e ci siamo seduti in fondo, vicino all'uscita.",
+     "Felszálltunk, és leültünk hátul, a kijárat mellé."
+    ],
+    [
+     "Il vaporetto si è staccato lentamente dal pontile.",
+     "A vízibusz lassan eltávolodott a stégtől."
+    ],
+    [
+     "Per qualche minuto ho guardato i palazzi rosa nella luce del mattino.",
+     "Néhány percig a reggeli fényben úszó rózsaszín palotákat néztem."
+    ],
+    [
+     "Pensavo: «Ecco, è finita. Adesso siamo di nuovo turisti normali.»",
+     "Arra gondoltam: „Na, vége. Most újra átlagos turisták vagyunk.”"
+    ],
+    [
+     "Poi il vaporetto si è fermato alla fermata successiva.",
+     "Aztán a vízibusz megállt a következő megállóban."
+    ],
+    [
+     "È salito un uomo alto, con un cappello scuro.",
+     "Felszállt egy magas, sötét kalapos férfi."
+    ],
+    [
+     "Questa volta non portava l'impermeabile, ma una giacca blu.",
+     "Ezúttal nem ballonkabát volt rajta, hanem kék zakó."
+    ],
+    [
+     "Ma io l'ho riconosciuto subito, dal modo di camminare.",
+     "De én azonnal felismertem, a járásáról."
+    ],
+    [
+     "Ho dato un calcio leggero al piede di Bence.",
+     "Finoman belerúgtam Bence lábába."
+    ],
+    [
+     "Lui ha capito subito e ha preso il telefono, come per guardare i messaggi.",
+     "Azonnal megértette, és elővette a telefonját, mintha az üzeneteit nézné."
+    ],
+    [
+     "L'uomo si è seduto davanti, molto lontano da noi, e non si è mai girato.",
+     "A férfi elöl ült le, nagyon messze tőlünk, és egyszer sem fordult hátra."
+    ],
+    [
+     "Forse non ci aveva visto. O forse faceva finta.",
+     "Talán nem vett észre minket. Vagy csak úgy tett."
+    ],
+    [
+     "«Che facciamo?» ha sussurrato la mamma.",
+     "– Mit csináljunk? – suttogta anya."
+    ],
+    [
+     "«Niente», ha risposto papà. «Scendiamo a Piazzale Roma come tutti.»",
+     "– Semmit – felelte apa. – Leszállunk a Piazzale Román, mint mindenki."
+    ],
+    [
+     "Piazzale Roma è l'ultima fermata: lì arrivano gli autobus e le macchine.",
+     "A Piazzale Roma az utolsó megálló: oda érkeznek a buszok és az autók."
+    ],
+    [
+     "Da lì dovevamo prendere l'autobus per Mestre, dove avevamo lasciato la macchina.",
+     "Onnan kellett buszra szállnunk Mestrébe, ahol az autót hagytuk."
+    ],
+    [
+     "Quando il vaporetto si è fermato, l'uomo è sceso per primo.",
+     "Amikor a vízibusz megállt, a férfi szállt le elsőként."
+    ],
+    [
+     "Non ha guardato né a destra né a sinistra: è andato dritto verso un taxi bianco.",
+     "Se jobbra, se balra nem nézett: egyenesen egy fehér taxi felé ment."
+    ],
+    [
+     "Bence ha alzato il telefono e ha fatto tre foto velocissime.",
+     "Bence felemelte a telefonját, és villámgyorsan csinált három képet."
+    ],
+    [
+     "Il taxi è partito, e noi siamo rimasti sul marciapiede con le valigie.",
+     "A taxi elindult, mi pedig ott maradtunk a járdán a bőröndökkel."
+    ],
+    [
+     "«Forse è solo una coincidenza», ha detto papà, ma non sembrava convinto.",
+     "– Talán csak véletlen – mondta apa, de nem tűnt meggyőzöttnek."
+    ],
+    [
+     "Sull'autobus Bence ha ingrandito le foto sullo schermo.",
+     "A buszon Bence kinagyította a képeket a képernyőn."
+    ],
+    [
+     "Nella terza foto si leggeva bene la targa del taxi.",
+     "A harmadik képen jól olvasható volt a taxi rendszáma."
+    ],
+    [
+     "E sul sedile posteriore, vicino all'uomo, c'era la stessa busta bianca con la corona rossa.",
+     "És a hátsó ülésen, a férfi mellett, ott volt ugyanaz a fehér boríték a piros koronával."
+    ],
+    [
+     "Al parcheggio di Mestre la nostra macchina ci aspettava, coperta di polvere.",
+     "A mestrei parkolóban ott várt ránk az autónk, porral borítva."
+    ],
+    [
+     "Papà ha messo le valigie nel bagagliaio e ha acceso il motore.",
+     "Apa betette a bőröndöket a csomagtartóba, és beindította a motort."
+    ],
+    [
+     "«Firenze, arriviamo!» ha detto, cercando di sorridere.",
+     "– Firenze, jövünk! – mondta, és próbált mosolyogni."
+    ],
+    [
+     "Il viaggio in autostrada è durato circa tre ore.",
+     "Az út az autópályán nagyjából három órát tartott."
+    ],
+    [
+     "Abbiamo fatto una pausa in un autogrill per un caffè e un panino.",
+     "Megálltunk egy autópálya-pihenőben egy kávéra és egy szendvicsre."
+    ],
+    [
+     "Papà ha detto che anche il panino dell'autogrill era il migliore della sua vita.",
+     "Apa azt mondta, hogy még az autópályás szendvics is élete legjobbja volt."
+    ],
+    [
+     "Mentre gli altri erano in bagno, io ho cercato su internet «G. B. A. corona».",
+     "Amíg a többiek a mosdóban voltak, rákerestem az interneten arra, hogy „G. B. A. korona”."
+    ],
+    [
+     "Il primo risultato era il sito di un negozio di antiquariato a Firenze.",
+     "Az első találat egy firenzei régiségbolt honlapja volt."
+    ],
+    [
+     "Si chiamava «Galleria Bianchi Antichità», in via dei Fossi.",
+     "Úgy hívták, hogy „Galleria Bianchi Antichità”, a via dei Fossin."
+    ],
+    [
+     "Sul sito c'era lo stesso logo: una corona rossa e tre lettere.",
+     "A honlapon ugyanaz az embléma volt: egy piros korona és három betű."
+    ],
+    [
+     "E sotto, in piccolo, una frase: «Compriamo e vendiamo quadri antichi. Massima discrezione.»",
+     "Alatta pedig, kis betűkkel, egy mondat: „Régi festményeket veszünk és eladunk. Teljes diszkréció.”"
+    ],
+    [
+     "Ho chiuso il telefono e ho guardato fuori dal finestrino.",
+     "Becsuktam a telefont, és kinéztem az ablakon."
+    ],
+    [
+     "Le colline verdi della Toscana cominciavano ad apparire all'orizzonte.",
+     "A horizonton feltűntek Toszkána zöld dombjai."
+    ],
+    [
+     "Forse il signor Rossi non stava scappando da noi.",
+     "Talán Rossi úr nem előlünk menekült."
+    ],
+    [
+     "Forse, come noi, andava a Firenze.",
+     "Talán, akárcsak mi, ő is Firenzébe tartott."
+    ]
+   ],
+   "words": [
+    {
+     "w": "la busta",
+     "hu": "boríték",
+     "pr": "BUSZ-ta",
+     "mem": "„busz-tasak”: a boríték akkora, mint egy busz, és benne utazik a titok."
+    },
+    {
+     "w": "la corona",
+     "hu": "korona",
+     "pr": "ko-RÓ-na",
+     "mem": "rokon: korona."
+    },
+    {
+     "w": "la sveglia",
+     "hu": "ébresztőóra",
+     "pr": "ZVÉL-ja",
+     "mem": "„svéd lyuk”: egy svéd ébresztőóra csörög a falban lévő lyukból."
+    },
+    {
+     "w": "buio",
+     "hu": "sötét (fény nélkül)",
+     "pr": "BÚ-jo",
+     "mem": "„bújó”: a sötétben bújócskázik a család."
+    },
+    {
+     "w": "la ricevuta",
+     "hu": "nyugta, számla",
+     "pr": "ri-cse-VÚ-ta",
+     "mem": "„ricsaj, vutt”: nagy ricsaj közben röpül a nyugta a pultról."
+    },
+    {
+     "w": "la ruota",
+     "hu": "kerék",
+     "pr": "RUÓ-ta",
+     "mem": "„rotta”: a kerék úgy forog, mint egy rotáló gép – rokon: rotáció."
+    },
+    {
+     "w": "staccarsi",
+     "hu": "leválni, eltávolodni",
+     "pr": "sztak-KÁR-szi",
+     "mem": "„stoki-kár”: a hajó elválik a stégtől, mint stokiról a lepattant kár."
+    },
+    {
+     "w": "il pontile",
+     "hu": "stég, kikötőhíd",
+     "pr": "pon-TÍ-le",
+     "mem": "„pont-íl”: egy pont kicsi híd, ahol a hajó megáll."
+    },
+    {
+     "w": "riconoscere",
+     "hu": "felismerni",
+     "pr": "ri-ko-NÓ-se-re",
+     "mem": "„rikkantó nőse”: a rikkantó nőt mindenki felismeri a hangjáról."
+    },
+    {
+     "w": "il calcio",
+     "hu": "rúgás; foci",
+     "pr": "KAL-cso",
+     "mem": "„kalcium-csont”: erős csontú lábbal nagyot rúgok."
+    },
+    {
+     "w": "la targa",
+     "hu": "rendszámtábla",
+     "pr": "TAR-ga",
+     "mem": "„tarka”: a taxin tarka rendszámtábla virít."
+    },
+    {
+     "w": "il sedile",
+     "hu": "ülés",
+     "pr": "sze-DÍ-le",
+     "mem": "„szedd ide”: szedd ide az ülést, ide ülök."
+    },
+    {
+     "w": "il bagagliaio",
+     "hu": "csomagtartó",
+     "pr": "ba-gal-JÁ-jo",
+     "mem": "rokon: bagázs (poggyász) – ide kerül a csomag."
+    },
+    {
+     "w": "l'antiquariato",
+     "hu": "régiségkereskedés",
+     "pr": "an-ti-kva-RJÁ-to",
+     "mem": "rokon: antikvárium."
+    },
+    {
+     "w": "apparire",
+     "hu": "feltűnni, megjelenni",
+     "pr": "ap-pa-RÍ-re",
+     "mem": "rokon: apparíció (jelenés)."
+    }
+   ],
+   "quiz": [
+    "Che cosa teneva l'uomo nella mano, nella foto di Bence?",
+    "Che cosa ha detto Giuseppe a Dóra prima della partenza?",
+    "Come ha riconosciuto Dóra l'uomo sul vaporetto?",
+    "Che cosa si vedeva nella terza foto di Bence?",
+    "Che cos'è la «Galleria Bianchi Antichità»?"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Firenze sotto la pioggia",
+   "title_hu": "Firenze esőben",
+   "sents": [
+    [
+     "Siamo arrivati a Firenze verso mezzogiorno, sotto un cielo grigio.",
+     "Dél körül érkeztünk Firenzébe, szürke ég alatt."
+    ],
+    [
+     "Dopo pochi minuti ha cominciato a piovere forte.",
+     "Néhány perc múlva erősen esni kezdett."
+    ],
+    [
+     "Il nostro appartamento era in una piccola strada vicino al fiume Arno.",
+     "A lakásunk egy kis utcában volt, az Arno folyó közelében."
+    ],
+    [
+     "La proprietaria, la signora Paola, ci aspettava davanti al portone con un ombrello enorme.",
+     "A tulajdonos, Paola asszony, a kapu előtt várt ránk egy hatalmas esernyővel."
+    ],
+    [
+     "«Benvenuti! Che tempaccio, eh? Di solito a luglio non piove mai!»",
+     "– Isten hozta önöket! Micsoda ítéletidő, igaz? Júliusban általában sosem esik!"
+    ],
+    [
+     "L'appartamento era al terzo piano, senza ascensore.",
+     "A lakás a harmadik emeleten volt, lift nélkül."
+    ],
+    [
+     "Papà ha portato su le valigie, una alla volta, e alla fine non respirava quasi più.",
+     "Apa egyenként vitte fel a bőröndöket, és a végén alig kapott levegőt."
+    ],
+    [
+     "Ma la cucina era grande e luminosa, e lui l'ha guardata come un bambino guarda un parco giochi.",
+     "De a konyha nagy és világos volt, és ő úgy nézte, ahogy egy gyerek a játszóteret."
+    ],
+    [
+     "«Stasera cucino io», ha detto subito.",
+     "– Ma este én főzök – jelentette ki azonnal."
+    ],
+    [
+     "La signora Paola gli ha spiegato dove si trovava il mercato più vicino.",
+     "Paola asszony elmagyarázta neki, hol van a legközelebbi piac."
+    ],
+    [
+     "Nel pomeriggio la mamma voleva andare agli Uffizi, il museo più famoso di Firenze.",
+     "Délután anya az Uffiziba akart menni, Firenze leghíresebb múzeumába."
+    ],
+    [
+     "Aveva comprato i biglietti online già a Budapest, tre mesi prima.",
+     "A jegyeket már Budapesten megvette online, három hónappal korábban."
+    ],
+    [
+     "«Per gli Uffizi bisogna prenotare», diceva. «Altrimenti si fanno due ore di fila.»",
+     "– Az Uffiziba előre kell foglalni – mondta. – Különben két órát kell sorban állni."
+    ],
+    [
+     "La polizia poteva aspettare un'ora, secondo lei. Gli Uffizi no.",
+     "Szerinte a rendőrség várhatott egy órát. Az Uffizi nem."
+    ],
+    [
+     "Davanti al museo c'era comunque una lunga fila di turisti con gli ombrelli colorati.",
+     "A múzeum előtt így is hosszú sorban álltak a turisták színes esernyőkkel."
+    ],
+    [
+     "Noi siamo entrati dall'ingresso per chi aveva già il biglietto.",
+     "Mi a már jeggyel rendelkezők bejáratán mentünk be."
+    ],
+    [
+     "Dentro, la mamma è diventata un'altra persona.",
+     "Bent anya teljesen kicserélődött."
+    ],
+    [
+     "Davanti a ogni quadro ci raccontava una storia: chi l'aveva dipinto, quando e perché.",
+     "Minden festmény előtt mesélt nekünk egy történetet: ki festette, mikor és miért."
+    ],
+    [
+     "Davanti alla Venere di Botticelli è rimasta in silenzio per cinque minuti.",
+     "Botticelli Vénusza előtt öt percig csendben állt."
+    ],
+    [
+     "Bence, invece, fotografava solo i turisti che fotografavano i quadri.",
+     "Bence ezzel szemben csak azokat a turistákat fényképezte, akik a festményeket fotózták."
+    ],
+    [
+     "«È un progetto artistico», ha spiegato serio.",
+     "– Ez egy művészeti projekt – magyarázta komolyan."
+    ],
+    [
+     "Nella sala dei pittori del Quattrocento, una ragazza si è fermata accanto a me.",
+     "A quattrocento festőinek termében egy lány megállt mellettem."
+    ],
+    [
+     "Non portava più il vestito rosso, ma un impermeabile giallo bagnato di pioggia.",
+     "Már nem a piros ruha volt rajta, hanem egy esőtől vizes sárga esőkabát."
+    ],
+    [
+     "Ma i capelli corti e neri erano gli stessi.",
+     "De a rövid fekete haj ugyanaz volt."
+    ],
+    [
+     "«Ciao, Dóra», ha detto piano, senza guardarmi. «Hai ancora la chiave?»",
+     "– Szia, Dóra – mondta halkan, rám sem nézve. – Még nálad van a kulcs?"
+    ],
+    [
+     "Ho detto di sì con la testa, il cuore che batteva fortissimo.",
+     "Bólintottam, a szívem nagyon hevesen vert."
+    ],
+    [
+     "«Mi chiamo Chiara», ha continuato. «Ti devo spiegare tutto, ma non qui.»",
+     "– Chiarának hívnak – folytatta. – Mindent el kell magyaráznom neked, de nem itt."
+    ],
+    [
+     "Ha indicato un quadro piccolo sulla parete: una Madonna con un bambino e, dietro, un albero di limoni.",
+     "Egy kis képre mutatott a falon: egy Madonna gyermekkel, mögöttük pedig egy citromfa."
+    ],
+    [
+     "«Questa è una copia», ha detto. «L'originale si chiamava Madonna dei Limoni.»",
+     "– Ez egy másolat – mondta. – Az eredetit Madonna dei Limoninak hívták."
+    ],
+    [
+     "«Era della mia famiglia. È sparito nel 1966, durante la grande alluvione di Firenze.»",
+     "– A családomé volt. 1966-ban tűnt el, a nagy firenzei árvíz idején."
+    ],
+    [
+     "La mamma si è avvicinata, curiosa.",
+     "Anya kíváncsian közelebb jött."
+    ],
+    [
+     "«L'alluvione del '66?» ha chiesto. «Quando l'Arno è uscito dagli argini e ha coperto mezza città?»",
+     "– A '66-os árvíz? – kérdezte. – Amikor az Arno kilépett a medréből, és elborította a fél várost?"
+    ],
+    [
+     "Chiara l'ha guardata sorpresa: non si aspettava che una turista ungherese conoscesse quella storia.",
+     "Chiara meglepetten nézett rá: nem számított rá, hogy egy magyar turista ismeri ezt a történetet."
+    ],
+    [
+     "«Sì, proprio quella», ha risposto. «Tutti pensano che il quadro sia andato distrutto nell'acqua.»",
+     "– Igen, pontosan az – felelte. – Mindenki azt hiszi, hogy a kép megsemmisült a vízben."
+    ],
+    [
+     "«Ma mia nonna dice che non è vero. Dice che qualcuno l'ha nascosto.»",
+     "– De a nagymamám azt mondja, hogy ez nem igaz. Azt mondja, valaki elrejtette."
+    ],
+    [
+     "«E la chiave?» ho chiesto.",
+     "– És a kulcs? – kérdeztem."
+    ],
+    [
+     "«La chiave apre il posto dove è nascosto. Ma da sola non basta.»",
+     "– A kulcs nyitja azt a helyet, ahol el van rejtve. De egymagában nem elég."
+    ],
+    [
+     "In quel momento Bence è arrivato di corsa, con il telefono in mano.",
+     "Abban a pillanatban Bence futva megérkezett, kezében a telefonnal."
+    ],
+    [
+     "«Dóra! L'uomo del vaporetto è qui, nella sala accanto!»",
+     "– Dóra! A vízibuszos férfi itt van, a szomszéd teremben!"
+    ],
+    [
+     "Chiara è diventata pallida.",
+     "Chiara elsápadt."
+    ],
+    [
+     "«Stasera alle nove, Ponte Vecchio», ha detto in fretta. «Porta la chiave. Solo tu.»",
+     "– Ma este kilenckor, Ponte Vecchio – mondta sietve. – Hozd a kulcsot. Csak te."
+    ],
+    [
+     "Poi è uscita velocemente verso le scale.",
+     "Aztán gyorsan kiment a lépcső felé."
+    ],
+    [
+     "Mi sono girata verso la porta della sala accanto.",
+     "Megfordultam a szomszéd terem ajtaja felé."
+    ],
+    [
+     "L'uomo era lì, davanti a un grande quadro, con la giacca blu e una guida del museo in mano.",
+     "A férfi ott állt egy nagy festmény előtt, kék zakóban, kezében egy múzeumi kalauzzal."
+    ],
+    [
+     "Sembrava un normale turista appassionato d'arte.",
+     "Úgy festett, mint egy átlagos, művészetrajongó turista."
+    ],
+    [
+     "Ma quando siamo passati vicino a lui, ha alzato gli occhi e mi ha sorriso.",
+     "De amikor elmentünk mellette, felnézett, és rám mosolygott."
+    ],
+    [
+     "Un sorriso freddo, che diceva: «So chi sei.»",
+     "Hideg mosoly volt, ami azt mondta: „Tudom, ki vagy.”"
+    ],
+    [
+     "Siamo usciti dal museo sotto la pioggia, senza parlare.",
+     "Szótlanul jöttünk ki a múzeumból az esőbe."
+    ],
+    [
+     "Fuori la mamma si è fermata sotto un portico e ci ha guardato seria.",
+     "Kint anya megállt egy árkád alatt, és komolyan ránk nézett."
+    ],
+    [
+     "«Adesso basta», ha detto. «Andiamo subito alla polizia. Tutti insieme.»",
+     "– Most már elég – mondta. – Azonnal megyünk a rendőrségre. Mindannyian."
+    ],
+    [
+     "Papà era d'accordo, Bence anche.",
+     "Apa egyetértett, és Bence is."
+    ],
+    [
+     "Io non ho detto niente.",
+     "Én nem szóltam semmit."
+    ],
+    [
+     "Nella tasca stringevo la chiave, e nella testa sentivo la voce di Chiara: «Stasera alle nove. Solo tu.»",
+     "A zsebemben a kulcsot szorongattam, a fejemben pedig Chiara hangját hallottam: „Ma este kilenckor. Csak te.”"
+    ],
+    [
+     "Sapevo che i miei genitori non mi avrebbero mai lasciato andare.",
+     "Tudtam, hogy a szüleim sosem engednének el."
+    ],
+    [
+     "E sapevo anche che io ci sarei andata lo stesso.",
+     "És azt is tudtam, hogy én ennek ellenére elmegyek."
+    ]
+   ],
+   "words": [
+    {
+     "w": "il tempaccio",
+     "hu": "ítéletidő, csúnya idő",
+     "pr": "tem-PAT-cso",
+     "mem": "„tempó, pacsa!”: az eső tempósan pacsál, mint egy dühös kéz."
+    },
+    {
+     "w": "il portone",
+     "hu": "kapu (házkapu)",
+     "pr": "por-TÓ-ne",
+     "mem": "rokon: portál, portás – a nagy bejárati kapu."
+    },
+    {
+     "w": "respirare",
+     "hu": "lélegezni",
+     "pr": "resz-pi-RÁ-re",
+     "mem": "rokon: respirátor."
+    },
+    {
+     "w": "luminoso",
+     "hu": "világos",
+     "pr": "lu-mi-NÓ-zo",
+     "mem": "rokon: lumen, illumináció – fényes, világos."
+    },
+    {
+     "w": "la fila",
+     "hu": "sor (sorban állás)",
+     "pr": "FÍ-la",
+     "mem": "„fila – filé”: a sor olyan hosszú, mint egy kígyó-filé."
+    },
+    {
+     "w": "dipingere",
+     "hu": "festeni (képet)",
+     "pr": "di-PIN-dzse-re",
+     "mem": "„dzsip-pingpong”: egy dzsip tetején festő fest, közben pingpongozik."
+    },
+    {
+     "w": "il pittore",
+     "hu": "festő",
+     "pr": "pit-TÓ-re",
+     "mem": "„pityóka-tóra”: a festő a tóparton pityókát fest."
+    },
+    {
+     "w": "bagnato",
+     "hu": "vizes, nedves",
+     "pr": "ban-NYÁ-to",
+     "mem": "„banya-tó”: a banya beleesett a tóba, csuromvizes."
+    },
+    {
+     "w": "battere",
+     "hu": "verni, dobogni",
+     "pr": "BAT-te-re",
+     "mem": "„bot-tere”: a szívem úgy ver, mint egy bot a dobon."
+    },
+    {
+     "w": "indicare",
+     "hu": "mutatni (rá)",
+     "pr": "in-di-KÁ-re",
+     "mem": "rokon: indikátor, index (mutatóujj)."
+    },
+    {
+     "w": "l'alluvione",
+     "hu": "árvíz",
+     "pr": "al-lu-VJÓ-ne",
+     "mem": "„alul-vízió”: alul mindent víz borít – a víz elönti a várost."
+    },
+    {
+     "w": "l'argine",
+     "hu": "gát, folyópart",
+     "pr": "ÁR-dzsi-ne",
+     "mem": "„árgyélus”: a gát megtartja az árt."
+    },
+    {
+     "w": "distrutto",
+     "hu": "elpusztult, tönkrement",
+     "pr": "di-SZTRUT-to",
+     "mem": "rokon: destrukció."
+    },
+    {
+     "w": "il portico",
+     "hu": "árkád, oszlopcsarnok",
+     "pr": "POR-ti-ko",
+     "mem": "rokon: portikusz."
+    },
+    {
+     "w": "lo stesso",
+     "hu": "ennek ellenére; ugyanaz",
+     "pr": "lo SZTESZ-szo",
+     "mem": "„sztesszó”: a makacs eszpresszó ennek ellenére is erős marad."
+    }
+   ],
+   "quiz": [
+    "Che tempo faceva a Firenze quando sono arrivati?",
+    "Perché la mamma voleva andare subito agli Uffizi?",
+    "Che cosa è successo alla Madonna dei Limoni nel 1966?",
+    "Che cosa ha detto Chiara della chiave?",
+    "Che cosa vuole fare Dóra alla fine del capitolo?"
+   ]
   }
  ]
 }
