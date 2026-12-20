@@ -1,0 +1,791 @@
+{
+ "title": "La chiave di Venezia",
+ "title_hu": "A velencei kulcs",
+ "level": "B1",
+ "lang": "it",
+ "version": 1,
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Una partenza piena di sorprese",
+   "title_hu": "Meglepetésekkel teli indulás",
+   "sents": [
+    [
+     "Mi chiamo Dóra, ho diciassette anni e vivo a Budapest.",
+     "Dórának hívnak, tizenhét éves vagyok, és Budapesten élek."
+    ],
+    [
+     "Quest'estate la mia famiglia ha deciso di fare un lungo viaggio in Italia.",
+     "Idén nyáron a családom elhatározta, hogy hosszú utazást tesz Olaszországba."
+    ],
+    [
+     "Tre settimane, una macchina vecchia e quattro persone molto diverse.",
+     "Három hét, egy öreg autó és négy nagyon különböző ember."
+    ],
+    [
+     "Mio padre, Gábor, è ingegnere e ama cucinare.",
+     "Apám, Gábor, mérnök, és imád főzni."
+    ],
+    [
+     "Per lui l'Italia significa soprattutto pasta, pizza e gelato.",
+     "Neki Olaszország elsősorban tésztát, pizzát és fagylaltot jelent."
+    ],
+    [
+     "Mia madre, Eszter, insegna storia dell'arte in un liceo.",
+     "Anyám, Eszter, művészettörténetet tanít egy gimnáziumban."
+    ],
+    [
+     "Per lei l'Italia significa musei, chiese e quadri famosi.",
+     "Neki Olaszország múzeumokat, templomokat és híres festményeket jelent."
+    ],
+    [
+     "Mio fratello Bence ha quattordici anni e fa sempre foto con il telefono.",
+     "Az öcsém, Bence, tizennégy éves, és mindig a telefonjával fényképez."
+    ],
+    [
+     "Fotografa tutto: i piatti, le strade, i gatti, perfino le persone che dormono.",
+     "Mindent lefényképez: az ételeket, az utcákat, a macskákat, még az alvó embereket is."
+    ],
+    [
+     "E io? Io voglio diventare giornalista, quindi faccio domande e scrivo tutto in un piccolo quaderno.",
+     "És én? Én újságíró szeretnék lenni, ezért kérdezek, és mindent leírok egy kis füzetbe."
+    ],
+    [
+     "Siamo partiti un sabato mattina alle sei.",
+     "Egy szombat reggel hatkor indultunk el."
+    ],
+    [
+     "Il viaggio fino a Venezia è stato lungo, quasi dieci ore.",
+     "Az út Velencéig hosszú volt, majdnem tíz óra."
+    ],
+    [
+     "Papà guidava, la mamma leggeva una guida turistica e Bence dormiva con la bocca aperta.",
+     "Apa vezetett, anya egy útikönyvet olvasott, Bence pedig tátott szájjal aludt."
+    ],
+    [
+     "Naturalmente gli ho fatto una foto.",
+     "Természetesen lefényképeztem."
+    ],
+    [
+     "Siamo arrivati a Mestre nel pomeriggio e abbiamo lasciato la macchina in un grande parcheggio.",
+     "Délután érkeztünk Mestrébe, és egy nagy parkolóban hagytuk az autót."
+    ],
+    [
+     "A Venezia, infatti, non ci sono macchine: ci sono solo barche, ponti e tanta gente.",
+     "Velencében ugyanis nincsenek autók: csak hajók, hidak és rengeteg ember."
+    ],
+    [
+     "Abbiamo preso il vaporetto, cioè l'autobus dell'acqua.",
+     "Felszálltunk a vaporettóra, vagyis a vízibuszra."
+    ],
+    [
+     "Quando ho visto il Canal Grande per la prima volta, sono rimasta senza parole.",
+     "Amikor először megláttam a Canal Grandét, elállt a szavam."
+    ],
+    [
+     "I palazzi erano rosa, gialli e arancioni, e l'acqua brillava sotto il sole.",
+     "A paloták rózsaszínek, sárgák és narancsszínűek voltak, a víz pedig csillogott a napfényben."
+    ],
+    [
+     "«È più bello delle foto», ha detto la mamma.",
+     "– Szebb, mint a fényképeken – mondta anya."
+    ],
+    [
+     "«Ma dove si mangia?» ha chiesto papà.",
+     "– De hol lehet itt enni? – kérdezte apa."
+    ],
+    [
+     "Il nostro albergo si chiamava Hotel Laguna ed era vicino a un piccolo ponte.",
+     "A szállodánkat Hotel Lagunának hívták, és egy kis híd mellett volt."
+    ],
+    [
+     "Alla reception c'era un signore anziano con gli occhiali e un sorriso gentile.",
+     "A recepción egy idős, szemüveges úr ült, kedves mosollyal."
+    ],
+    [
+     "«Buonasera! Avete una prenotazione?» ci ha chiesto.",
+     "– Jó estét! Van foglalásuk? – kérdezte tőlünk."
+    ],
+    [
+     "«Sì, a nome Kovács, una camera per quattro persone», ha risposto la mamma in italiano.",
+     "– Igen, Kovács névre, egy szoba négy főre – válaszolta anya olaszul."
+    ],
+    [
+     "La mamma ha studiato l'italiano all'università e lo parla bene.",
+     "Anya az egyetemen tanult olaszul, és jól beszél."
+    ],
+    [
+     "Io lo studio da due anni, quindi capisco quasi tutto, ma parlo ancora lentamente.",
+     "Én két éve tanulom, ezért szinte mindent értek, de még lassan beszélek."
+    ],
+    [
+     "Il signore ci ha dato la chiave della camera numero dodici, al secondo piano.",
+     "Az úr odaadta nekünk a második emeleti tizenkettes szoba kulcsát."
+    ],
+    [
+     "La camera era piccola ma pulita, e dalla finestra si vedeva un canale.",
+     "A szoba kicsi volt, de tiszta, és az ablakból egy csatornára lehetett látni."
+    ],
+    [
+     "Abbiamo lasciato le valigie e siamo usciti subito.",
+     "Letettük a bőröndöket, és azonnal kimentünk."
+    ],
+    [
+     "La sera siamo andati in Piazza San Marco.",
+     "Este a Szent Márk térre mentünk."
+    ],
+    [
+     "La piazza era enorme e piena di turisti, musicisti e piccioni.",
+     "A tér hatalmas volt, és tele turistákkal, zenészekkel és galambokkal."
+    ],
+    [
+     "Bence correva da una parte all'altra con il telefono in mano.",
+     "Bence a telefonnal a kezében rohangált egyik oldalról a másikra."
+    ],
+    [
+     "«Bence, non perderti!» gridava la mamma.",
+     "– Bence, el ne vessz! – kiabált anya."
+    ],
+    [
+     "Mentre guardavamo la basilica, è successa una cosa strana.",
+     "Miközben a bazilikát néztük, valami furcsa történt."
+    ],
+    [
+     "Un uomo alto, con un impermeabile grigio, è passato molto vicino alla mamma.",
+     "Egy magas, szürke ballonkabátos férfi nagyon közel haladt el anya mellett."
+    ],
+    [
+     "L'ha urtata con la spalla e la sua borsa è caduta per terra.",
+     "Vállal meglökte, és anya táskája a földre esett."
+    ],
+    [
+     "«Mi scusi, signora, mi dispiace tanto!» ha detto l'uomo.",
+     "– Bocsásson meg, asszonyom, nagyon sajnálom! – mondta a férfi."
+    ],
+    [
+     "Ha raccolto la borsa, gliel'ha data e se n'è andato velocemente.",
+     "Felvette a táskát, odaadta neki, és gyorsan elment."
+    ],
+    [
+     "Non ho visto bene la sua faccia, perché portava un cappello scuro.",
+     "Nem láttam jól az arcát, mert sötét kalapot viselt."
+    ],
+    [
+     "«Controlla il portafoglio!» ha detto subito papà.",
+     "– Nézd meg a pénztárcádat! – mondta azonnal apa."
+    ],
+    [
+     "A Budapest avevamo letto che a Venezia ci sono molti borseggiatori.",
+     "Budapesten azt olvastuk, hogy Velencében sok a zsebtolvaj."
+    ],
+    [
+     "La mamma ha aperto la borsa: il portafoglio c'era, il telefono anche.",
+     "Anya kinyitotta a táskát: a pénztárca megvolt, a telefon is."
+    ],
+    [
+     "«Tutto a posto», ha detto. «Era solo un signore distratto.»",
+     "– Minden rendben – mondta. – Csak egy szórakozott úr volt."
+    ],
+    [
+     "Ma io non ero tranquilla.",
+     "De én nem voltam nyugodt."
+    ],
+    [
+     "Quell'uomo non sembrava distratto: sembrava nervoso.",
+     "Az a férfi nem tűnt szórakozottnak: idegesnek tűnt."
+    ],
+    [
+     "Prima di andare via, si era girato due volte a guardarci.",
+     "Mielőtt elment, kétszer is hátrafordult, hogy ránk nézzen."
+    ],
+    [
+     "Ho scritto tutto nel mio quaderno: «San Marco, ore 20:15, uomo alto, impermeabile grigio, cappello scuro».",
+     "Mindent leírtam a füzetembe: „Szent Márk tér, 20:15, magas férfi, szürke ballonkabát, sötét kalap.”"
+    ],
+    [
+     "Poi abbiamo cenato in una piccola trattoria dietro la piazza.",
+     "Aztán egy kis vendéglőben vacsoráztunk a tér mögött."
+    ],
+    [
+     "Papà ha ordinato spaghetti alle vongole e ha detto che erano i migliori della sua vita.",
+     "Apa vongolés spagettit rendelt, és azt mondta, hogy ez volt élete legjobbja."
+    ],
+    [
+     "Lo dice in ogni ristorante, ma questa volta forse era vero.",
+     "Ezt minden étteremben mondja, de most talán igaz volt."
+    ],
+    [
+     "Bence ha mangiato una pizza enorme e un tiramisù.",
+     "Bence egy óriási pizzát és egy tiramisut evett."
+    ],
+    [
+     "Io ho preso il risotto al nero di seppia: era nero come l'inchiostro, ma buonissimo.",
+     "Én tintahalas fekete rizottót kértem: fekete volt, mint a tinta, de nagyon finom."
+    ],
+    [
+     "Siamo tornati in albergo verso le undici, stanchi ma felici.",
+     "Tizenegy felé értünk vissza a szállodába, fáradtan, de boldogan."
+    ],
+    [
+     "La mamma ha messo la borsa sul tavolino e ha cominciato a cercare la crema per le mani.",
+     "Anya letette a táskáját a kisasztalra, és elkezdte keresni a kézkrémet."
+    ],
+    [
+     "All'improvviso si è fermata.",
+     "Hirtelen megállt."
+    ],
+    [
+     "«E questa cos'è?» ha chiesto.",
+     "– Ez meg mi? – kérdezte."
+    ],
+    [
+     "Nella mano teneva una piccola chiave antica, di metallo scuro.",
+     "A kezében egy kis régi, sötét fémkulcsot tartott."
+    ],
+    [
+     "Alla chiave era legato un pezzo di carta giallo.",
+     "A kulcshoz egy sárga papírdarab volt kötve."
+    ],
+    [
+     "Sopra c'era scritto, a mano: «Villa dei Limoni – 7».",
+     "Kézzel ez volt ráírva: „Villa dei Limoni – 7”."
+    ],
+    [
+     "«Non è nostra», ha detto papà.",
+     "– Ez nem a miénk – mondta apa."
+    ],
+    [
+     "«Forse è dell'albergo», ha detto Bence.",
+     "– Talán a szállodáé – mondta Bence."
+    ],
+    [
+     "«No», ho risposto io. «L'ha messa nella borsa l'uomo con l'impermeabile grigio.»",
+     "– Nem – válaszoltam. – A szürke ballonkabátos férfi tette a táskába."
+    ],
+    [
+     "Tutti mi hanno guardato in silenzio.",
+     "Mindenki csendben nézett rám."
+    ],
+    [
+     "«Perché qualcuno dovrebbe mettere una chiave nella borsa di una sconosciuta?» ha chiesto la mamma.",
+     "– Miért tenne valaki egy kulcsot egy idegen nő táskájába? – kérdezte anya."
+    ],
+    [
+     "Nessuno sapeva rispondere.",
+     "Senki sem tudott válaszolni."
+    ],
+    [
+     "Papà ha detto che domani l'avremmo portata alla polizia.",
+     "Apa azt mondta, hogy holnap elvisszük a rendőrségre."
+    ],
+    [
+     "Poi abbiamo spento la luce, ma io non riuscivo a dormire.",
+     "Aztán leoltottuk a villanyt, de én nem tudtam aludni."
+    ],
+    [
+     "Verso l'una di notte ho sentito un rumore nel corridoio.",
+     "Éjjel egy óra körül zajt hallottam a folyosón."
+    ],
+    [
+     "Erano passi lenti, che si sono fermati proprio davanti alla nostra porta.",
+     "Lassú léptek voltak, amelyek pont az ajtónk előtt álltak meg."
+    ],
+    [
+     "Poi, molto piano, qualcuno ha provato ad aprirla.",
+     "Aztán valaki nagyon halkan megpróbálta kinyitni."
+    ]
+   ],
+   "words": [
+    {
+     "w": "il vaporetto",
+     "hu": "vízibusz (Velencében)",
+     "pr": "va-po-RET-to",
+     "mem": "„vapor-retek”: egy gőzölgő (vapor) hajón ládányi retek utazik a Canal Grandén."
+    },
+    {
+     "w": "l'impermeabile",
+     "hu": "ballonkabát, esőkabát",
+     "pr": "im-per-me-Á-bi-le",
+     "mem": "rokon: impermeábilis (vízhatlan) – a kabát, amin nem jut át az eső."
+    },
+    {
+     "w": "scuro",
+     "hu": "sötét",
+     "pr": "SZKÚ-ro",
+     "mem": "„szkúter-ró”: sötét éjjel egy fekete szkúter rója a sikátorokat."
+    },
+    {
+     "w": "il quaderno",
+     "hu": "füzet",
+     "pr": "kva-DER-no",
+     "mem": "„kvadrát-derék”: Dóra kockás (kvadrát) füzete a derekára szíjazva lóg."
+    },
+    {
+     "w": "distratto",
+     "hu": "szórakozott",
+     "pr": "di-SZTRAT-to",
+     "mem": "„disz-trotty”: a szórakozott úr díszlépésben trottyan bele a galambokba."
+    },
+    {
+     "w": "perfino",
+     "hu": "még ... is",
+     "pr": "per-FÍ-no",
+     "mem": "„per, fiú, no!”: még a fiú is pert indít – mindenki, még ő is!"
+    },
+    {
+     "w": "brillare",
+     "hu": "csillogni",
+     "pr": "bril-LÁ-re",
+     "mem": "rokon: briliáns – a víz úgy csillog, mint egy gyémánt."
+    },
+    {
+     "w": "il sorriso",
+     "hu": "mosoly",
+     "pr": "szor-RÍ-zo",
+     "mem": "„szór, rizs!”: a recepciós mosolyogva rizst szór a vendégekre."
+    },
+    {
+     "w": "il piccione",
+     "hu": "galamb",
+     "pr": "pit-CSÓ-ne",
+     "mem": "„picsogó ne!”: a galambok picsognak (csipognak) a téren, Bence elkergeti őket."
+    },
+    {
+     "w": "urtare",
+     "hu": "meglökni, nekimenni",
+     "pr": "ur-TÁ-re",
+     "mem": "„úr tart”: egy úr nekem tart, és vállal meglök a téren."
+    },
+    {
+     "w": "legato",
+     "hu": "odakötve",
+     "pr": "le-GÁ-to",
+     "mem": "„lé-gáta”: a kulcs zsinóron lóg, mint egy gáthoz kötött vödör."
+    },
+    {
+     "w": "la seppia",
+     "hu": "tintahal",
+     "pr": "SZEP-pja",
+     "mem": "„szép pia”: a tintahal szép fekete tintát iszik – ettől fekete a rizottó."
+    },
+    {
+     "w": "l'inchiostro",
+     "hu": "tinta",
+     "pr": "in-KJÓSZ-tro",
+     "mem": "„ing-kosztüm”: a tinta ráfolyik az ingre és az egész kosztümre."
+    },
+    {
+     "w": "all'improvviso",
+     "hu": "hirtelen",
+     "pr": "al-lim-prov-VÍ-zo",
+     "mem": "rokon: improvizál – hirtelen, előre nem tervezve."
+    },
+    {
+     "w": "sconosciuto",
+     "hu": "ismeretlen, idegen",
+     "pr": "szko-no-SÚ-to",
+     "mem": "„szkó-no-sutyorgó”: egy idegen sutyorog anya fülébe."
+    }
+   ],
+   "quiz": [
+    "Chi fa sempre foto con il telefono?",
+    "Perché a Venezia non ci sono macchine?",
+    "Che cosa è successo in Piazza San Marco?",
+    "Che cosa ha trovato la mamma nella borsa?",
+    "Che cosa ha sentito Dóra di notte?"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Il biglietto sotto la porta",
+   "title_hu": "A cetli az ajtó alatt",
+   "sents": [
+    [
+     "Per un momento sono rimasta immobile nel letto.",
+     "Egy pillanatig mozdulatlanul feküdtem az ágyban."
+    ],
+    [
+     "La maniglia della porta si muoveva lentamente, su e giù.",
+     "Az ajtó kilincse lassan mozgott, fel és le."
+    ],
+    [
+     "Per fortuna la sera papà aveva chiuso la porta a chiave.",
+     "Szerencsére este apa kulcsra zárta az ajtót."
+    ],
+    [
+     "«Papà!» ho sussurrato. «Papà, svegliati!»",
+     "– Apa! – suttogtam. – Apa, ébredj fel!"
+    ],
+    [
+     "Papà si è svegliato, ha acceso la luce e ha gridato: «Chi è?»",
+     "Apa felébredt, felkapcsolta a villanyt, és felkiáltott: – Ki az?"
+    ],
+    [
+     "Abbiamo sentito dei passi veloci nel corridoio, poi una porta che sbatteva.",
+     "Gyors lépteket hallottunk a folyosón, aztán egy ajtót, ami becsapódott."
+    ],
+    [
+     "Poi più niente.",
+     "Aztán semmi."
+    ],
+    [
+     "Papà ha aperto la porta e ha guardato fuori: il corridoio era vuoto.",
+     "Apa kinyitotta az ajtót, és kinézett: a folyosó üres volt."
+    ],
+    [
+     "Ma per terra, davanti alla porta, c'era un foglio piegato in due.",
+     "De a földön, az ajtó előtt, egy kettéhajtott papírlap volt."
+    ],
+    [
+     "La mamma l'ha preso e l'ha letto ad alta voce.",
+     "Anya felvette, és hangosan felolvasta."
+    ],
+    [
+     "«Avete una cosa che non è vostra. Domani alle dieci, Ponte di Rialto. Venite da soli. Niente polizia.»",
+     "„Van önöknél valami, ami nem az önöké. Holnap tízkor, Rialto híd. Egyedül jöjjenek. Semmi rendőrség.”"
+    ],
+    [
+     "Bence si è seduto sul letto, completamente sveglio.",
+     "Bence felült az ágyban, teljesen éberen."
+    ],
+    [
+     "«Wow», ha detto. «È come in un film.»",
+     "– Hű – mondta. – Ez olyan, mint egy filmben."
+    ],
+    [
+     "«Non è un film», ha risposto la mamma. «È pericoloso.»",
+     "– Ez nem film – felelte anya. – Ez veszélyes."
+    ],
+    [
+     "Papà voleva chiamare subito la polizia, ma la mamma non era d'accordo.",
+     "Apa azonnal fel akarta hívni a rendőrséget, de anya nem értett egyet."
+    ],
+    [
+     "«E se poi quell'uomo si arrabbia? Siamo in vacanza, con due figli», ha detto.",
+     "– És ha aztán az a férfi dühös lesz? Szabadságon vagyunk, két gyerekkel – mondta."
+    ],
+    [
+     "Alla fine hanno deciso di parlarne la mattina, con calma.",
+     "Végül úgy döntöttek, hogy reggel, nyugodtan beszélnek róla."
+    ],
+    [
+     "Naturalmente nessuno ha dormito bene.",
+     "Természetesen senki sem aludt jól."
+    ],
+    [
+     "La mattina dopo siamo scesi a fare colazione.",
+     "Másnap reggel lementünk reggelizni."
+    ],
+    [
+     "Il signore anziano della reception si chiamava Giuseppe.",
+     "Az idős recepcióst Giuseppének hívták."
+    ],
+    [
+     "Gli abbiamo chiesto se di notte aveva visto qualcuno.",
+     "Megkérdeztük tőle, hogy látott-e valakit éjjel."
+    ],
+    [
+     "«Di notte la reception è chiusa», ha risposto.",
+     "– Éjjel a recepció zárva van – felelte."
+    ],
+    [
+     "«Ma la porta dell'albergo si apre solo con la chiave delle camere.»",
+     "– De a szálloda ajtaja csak a szobakulcsokkal nyílik."
+    ],
+    [
+     "«Allora è uno degli ospiti», ho detto io.",
+     "– Akkor az egyik vendég az – mondtam én."
+    ],
+    [
+     "Giuseppe mi ha guardato con interesse.",
+     "Giuseppe érdeklődve nézett rám."
+    ],
+    [
+     "«In questi giorni abbiamo solo sei camere occupate», ha detto.",
+     "– Ezekben a napokban csak hat szobánk foglalt – mondta."
+    ],
+    [
+     "«Una coppia di tedeschi, due signore inglesi, una famiglia francese, voi... e un signore italiano che è arrivato ieri.»",
+     "– Egy német házaspár, két angol hölgy, egy francia család, önök... és egy olasz úr, aki tegnap érkezett."
+    ],
+    [
+     "«Come si chiama questo signore?» ha chiesto la mamma.",
+     "– Hogy hívják ezt az urat? – kérdezte anya."
+    ],
+    [
+     "Giuseppe ha guardato il computer.",
+     "Giuseppe ránézett a számítógépre."
+    ],
+    [
+     "«Rossi. Mario Rossi. Camera numero sette.»",
+     "– Rossi. Mario Rossi. Hetes szoba."
+    ],
+    [
+     "Io e Bence ci siamo guardati: sette, come il numero sul foglio giallo della chiave.",
+     "Bencével egymásra néztünk: hét, mint a kulcs sárga cetlijén a szám."
+    ],
+    [
+     "«Mario Rossi è come dire Mario Nessuno», ha detto papà a bassa voce.",
+     "– A Mario Rossi olyan, mintha azt mondanánk: Senki Mario – mondta apa halkan."
+    ],
+    [
+     "Aveva ragione: in Italia è il nome più comune di tutti.",
+     "Igaza volt: Olaszországban ez a legáltalánosabb név."
+    ],
+    [
+     "«Il signor Rossi è già uscito stamattina presto», ha aggiunto Giuseppe.",
+     "– Rossi úr már ma kora reggel elment – tette hozzá Giuseppe."
+    ],
+    [
+     "«Aveva un impermeabile grigio, anche se fuori c'è il sole.»",
+     "– Szürke ballonkabát volt rajta, pedig odakint süt a nap."
+    ],
+    [
+     "Dopo colazione abbiamo fatto una riunione di famiglia in camera.",
+     "Reggeli után családi megbeszélést tartottunk a szobában."
+    ],
+    [
+     "La chiave era sul tavolo, in mezzo a noi.",
+     "A kulcs az asztalon feküdt, középen közöttünk."
+    ],
+    [
+     "«Io dico che dobbiamo andare alla polizia», ha detto papà.",
+     "– Szerintem a rendőrségre kell mennünk – mondta apa."
+    ],
+    [
+     "«E io dico che prima dobbiamo capire che cos'è questa Villa dei Limoni», ho detto io.",
+     "– Szerintem pedig előbb meg kell értenünk, mi ez a Villa dei Limoni – mondtam én."
+    ],
+    [
+     "Bence aveva già cercato su internet.",
+     "Bence már rá is keresett az interneten."
+    ],
+    [
+     "«Ci sono tre Ville dei Limoni in Italia», ha detto.",
+     "– Három Villa dei Limoni van Olaszországban – mondta."
+    ],
+    [
+     "«Una sul Lago di Garda, una in Toscana e una sulla Costiera Amalfitana.»",
+     "– Egy a Garda-tónál, egy Toszkánában és egy az Amalfi-parton."
+    ],
+    [
+     "«Proprio dove andiamo noi», ha detto la mamma pensierosa.",
+     "– Pont ott, ahová mi is megyünk – mondta anya elgondolkodva."
+    ],
+    [
+     "Era vero: il nostro viaggio passava per la Toscana e finiva sulla costa di Amalfi.",
+     "Igaz volt: az utunk Toszkánán át vezetett, és az Amalfi-parton ért véget."
+    ],
+    [
+     "Alla fine abbiamo trovato un compromesso.",
+     "Végül kompromisszumot kötöttünk."
+    ],
+    [
+     "Saremmo andati al Ponte di Rialto, ma non da soli: tutti insieme, in un posto pieno di gente.",
+     "Elmegyünk a Rialto hídhoz, de nem egyedül: mind együtt, egy emberekkel teli helyre."
+    ],
+    [
+     "E se succedeva qualcosa di strano, papà chiamava subito la polizia.",
+     "És ha valami furcsa történik, apa azonnal hívja a rendőrséget."
+    ],
+    [
+     "Alle dieci meno cinque eravamo sul ponte.",
+     "Öt perccel tíz előtt a hídon voltunk."
+    ],
+    [
+     "Il Ponte di Rialto è il ponte più famoso di Venezia, e anche il più affollato.",
+     "A Rialto híd Velence leghíresebb hídja, és a legzsúfoltabb is."
+    ],
+    [
+     "Sopra ci sono negozi di gioielli, maschere e souvenir.",
+     "Rajta ékszer-, maszk- és szuvenírboltok vannak."
+    ],
+    [
+     "Bence faceva finta di fotografare il canale, ma in realtà fotografava le persone.",
+     "Bence úgy tett, mintha a csatornát fényképezné, de valójában az embereket fotózta."
+    ],
+    [
+     "La chiave era nella mia tasca, e la stringevo forte nella mano.",
+     "A kulcs a zsebemben volt, és erősen szorítottam a kezemben."
+    ],
+    [
+     "Le dieci. Le dieci e cinque. Le dieci e un quarto.",
+     "Tíz óra. Tíz óra öt. Negyed tizenegy."
+    ],
+    [
+     "Nessun uomo con l'impermeabile grigio.",
+     "Sehol egy szürke ballonkabátos férfi."
+    ],
+    [
+     "«Non viene», ha detto papà, quasi contento.",
+     "– Nem jön – mondta apa szinte elégedetten."
+    ],
+    [
+     "In quel momento una ragazza con un vestito rosso si è avvicinata a me.",
+     "Abban a pillanatban egy piros ruhás lány lépett hozzám."
+    ],
+    [
+     "Avrà avuto vent'anni, i capelli neri e corti e gli occhiali da sole.",
+     "Húszéves lehetett, rövid fekete hajú, napszemüveges."
+    ],
+    [
+     "«Sei Dóra?» mi ha chiesto in italiano.",
+     "– Te vagy Dóra? – kérdezte tőlem olaszul."
+    ],
+    [
+     "Sono rimasta così sorpresa che ho solo detto di sì con la testa.",
+     "Annyira meglepődtem, hogy csak bólintottam."
+    ],
+    [
+     "Come faceva a conoscere il mio nome?",
+     "Honnan tudta a nevemet?"
+    ],
+    [
+     "«Non dare la chiave a nessuno», ha detto velocemente.",
+     "– Ne add oda a kulcsot senkinek – mondta gyorsan."
+    ],
+    [
+     "«Soprattutto non all'uomo con l'impermeabile. Lui non è chi dice di essere.»",
+     "– Főleg ne a ballonkabátos férfinak. Ő nem az, akinek mondja magát."
+    ],
+    [
+     "«E tu chi sei?» le ho chiesto.",
+     "– És te ki vagy? – kérdeztem tőle."
+    ],
+    [
+     "Ma lei stava già guardando dietro di me, e il suo viso è diventato pallido.",
+     "De ő már mögém nézett, és az arca elsápadt."
+    ],
+    [
+     "«Ci vediamo a Firenze», ha sussurrato.",
+     "– Firenzében találkozunk – suttogta."
+    ],
+    [
+     "Poi è sparita tra la folla, veloce come un gatto.",
+     "Aztán eltűnt a tömegben, gyorsan, mint egy macska."
+    ],
+    [
+     "Mi sono girata.",
+     "Megfordultam."
+    ],
+    [
+     "In fondo al ponte, vicino a un negozio di maschere, c'era l'uomo con l'impermeabile grigio.",
+     "A híd végén, egy maszkbolt mellett ott állt a szürke ballonkabátos férfi."
+    ],
+    [
+     "Non guardava me.",
+     "Nem engem nézett."
+    ],
+    [
+     "Guardava la ragazza con il vestito rosso, e nella mano aveva un telefono.",
+     "A piros ruhás lányt nézte, és a kezében egy telefon volt."
+    ],
+    [
+     "Bence mi ha toccato il braccio e mi ha mostrato lo schermo del suo telefono.",
+     "Bence megérintette a karomat, és megmutatta a telefonja képernyőjét."
+    ],
+    [
+     "«Guarda questa foto», ha detto. «L'ho fatta ieri in Piazza San Marco.»",
+     "– Nézd ezt a képet – mondta. – Tegnap csináltam a Szent Márk téren."
+    ],
+    [
+     "Nella foto c'era la mamma, c'era l'uomo con l'impermeabile... e dietro di loro, mezza nascosta da una colonna, c'era la ragazza con il vestito rosso.",
+     "A képen ott volt anya, ott volt a ballonkabátos férfi... és mögöttük, félig egy oszlop mögé bújva, ott volt a piros ruhás lány."
+    ]
+   ],
+   "words": [
+    {
+     "w": "la maniglia",
+     "hu": "kilincs",
+     "pr": "ma-NÍL-ja",
+     "mem": "„mány-íj”: a kilincs úgy hajlik, mint egy íj, és valaki lassan húzza."
+    },
+    {
+     "w": "immobile",
+     "hu": "mozdulatlan",
+     "pr": "im-MÓ-bi-le",
+     "mem": "rokon: immobil, mobil – ami nem mozog."
+    },
+    {
+     "w": "sbattere",
+     "hu": "becsapni (ajtót)",
+     "pr": "ZBAT-te-re",
+     "mem": "„zsebbe tér”: a menekülő becsapja az ajtót, zsebre tett kézzel eltér a folyosón."
+    },
+    {
+     "w": "piegato",
+     "hu": "összehajtott",
+     "pr": "pje-GÁ-to",
+     "mem": "„pléh-gáta”: a papír úgy van összehajtva, mint egy pléhből hajtogatott gát."
+    },
+    {
+     "w": "arrabbiarsi",
+     "hu": "dühös lesz, megharagszik",
+     "pr": "ar-rab-BJÁR-szi",
+     "mem": "„a rab bjár”: a dühös rab fel-alá járkál a cellában."
+    },
+    {
+     "w": "la coppia",
+     "hu": "pár, házaspár",
+     "pr": "KOP-pja",
+     "mem": "„kopja”: a német házaspár két összekötött kopjával sétál."
+    },
+    {
+     "w": "pensieroso",
+     "hu": "elgondolkodó",
+     "pr": "pen-szje-RÓ-zo",
+     "mem": "rokon: penzió, „pensare” = gondolkodni – anya elgondolkodva ül a panzióban."
+    },
+    {
+     "w": "affollato",
+     "hu": "zsúfolt",
+     "pr": "af-fol-LÁ-to",
+     "mem": "„a folyó lata”: a hídon úgy hömpölyög a tömeg, mint egy folyó."
+    },
+    {
+     "w": "fare finta",
+     "hu": "úgy tenni, mintha",
+     "pr": "fá-re FIN-ta",
+     "mem": "„fintor”: Bence fintorogva úgy tesz, mintha a csatornát fotózná."
+    },
+    {
+     "w": "avvicinarsi",
+     "hu": "közelebb jönni",
+     "pr": "av-vi-csi-NÁR-szi",
+     "mem": "„a vicces inas”: egy vicces inas egyre közelebb lopakodik."
+    },
+    {
+     "w": "sussurrare",
+     "hu": "suttogni",
+     "pr": "szusz-szur-RÁ-re",
+     "mem": "„susogás”: a lány úgy suttog, mint a szél susogása."
+    },
+    {
+     "w": "sparire",
+     "hu": "eltűnni",
+     "pr": "szpa-RÍ-re",
+     "mem": "„spájzba ír”: a lány beszalad a spájzba, és eltűnik."
+    },
+    {
+     "w": "nascosto",
+     "hu": "elrejtett, elbújt",
+     "pr": "na-SZKOSZ-to",
+     "mem": "„na, szkosztó?”: na, ki bújt el az oszlop mögött?"
+    },
+    {
+     "w": "la folla",
+     "hu": "tömeg",
+     "pr": "FOL-la",
+     "mem": "„folyam”: a tömeg úgy hömpölyög a hídon, mint egy folyam."
+    }
+   ],
+   "quiz": [
+    "Che cosa c'era scritto sul foglio davanti alla porta?",
+    "Come si chiama l'uomo della camera numero sette?",
+    "Dove si trovano le tre Ville dei Limoni?",
+    "Che cosa ha detto la ragazza con il vestito rosso?",
+    "Che cosa si vede nella foto di Bence?"
+   ]
+  }
+ ]
+}
