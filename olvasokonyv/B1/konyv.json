@@ -393,6 +393,16 @@
     "Che cosa è successo in Piazza San Marco?",
     "Che cosa ha trovato la mamma nella borsa?",
     "Che cosa ha sentito Dóra di notte?"
+   ],
+   "gram": [
+    {
+     "t": "Passato prossimo vagy imperfetto?",
+     "d": "Egyszeri, lezárt esemény: siamo partiti, abbiamo preso il vaporetto. Háttér, folyamat, szokás: papà guidava, la mamma leggeva."
+    },
+    {
+     "t": "Mozgás és változás: essere + egyeztetés",
+     "d": "Siamo arrivati (mindannyian), sono rimasta senza parole (Dóra, nő) – essere-vel a melléknévi igenév az alanyhoz igazodik."
+    }
    ]
   },
   {
@@ -785,6 +795,16 @@
     "Dove si trovano le tre Ville dei Limoni?",
     "Che cosa ha detto la ragazza con il vestito rosso?",
     "Che cosa si vede nella foto di Bence?"
+   ],
+   "gram": [
+    {
+     "t": "Felszólítás és névmás",
+     "d": "Tegezve a névmás a végére kerül: Svegliati! (Ébredj fel!). Többes számban: Venite da soli! (Jöjjetek egyedül!)"
+    },
+    {
+     "t": "Jövő a múltban: feltételes múlt",
+     "d": "Papà ha detto che l'avremmo portata alla polizia = azt mondta, hogy elvisszük. Saremmo andati = elmegyünk majd (a múltbeli döntés szerint)."
+    }
    ]
   },
   {
@@ -1151,6 +1171,16 @@
     "Come ha riconosciuto Dóra l'uomo sul vaporetto?",
     "Che cosa si vedeva nella terza foto di Bence?",
     "Che cos'è la «Galleria Bianchi Antichità»?"
+   ],
+   "gram": [
+    {
+     "t": "Prima che + kötőmód",
+     "d": "Prima che quell'uomo si svegli (mielőtt felébred) – a prima che után mindig kötőmód áll."
+    },
+    {
+     "t": "Né … né",
+     "d": "Non ha guardato né a destra né a sinistra = se jobbra, se balra nem nézett."
+    }
    ]
   },
   {
@@ -1477,6 +1507,16 @@
     "Che cosa è successo alla Madonna dei Limoni nel 1966?",
     "Che cosa ha detto Chiara della chiave?",
     "Che cosa vuole fare Dóra alla fine del capitolo?"
+   ],
+   "gram": [
+    {
+     "t": "-issimo: nagyon",
+     "d": "forte → fortissimo, veloce → velocissimo: a melléknév végére -issimo kerül, és egyeztetjük: velocissime (foto)."
+    },
+    {
+     "t": "Sapevo che… + feltételes múlt",
+     "d": "Sapevo che i miei genitori non mi avrebbero mai lasciato andare – tudtam, hogy nem engednének el: múltbeli nézőpontból a jövő feltételes múlttal."
+    }
    ]
   },
   {
@@ -1813,6 +1853,16 @@
     "Che cosa hanno cucinato papà e la signora Paola?",
     "Che cosa ha nascosto il bisnonno di Chiara nel 1966?",
     "Perché Chiara non vuole andare alla polizia?"
+   ],
+   "gram": [
+    {
+     "t": "Sembrava che + kötőmód múlt",
+     "d": "Sembrava che non ci credesse (úgy tűnt, nem hisz nekünk) – a sembrava che után congiuntivo imperfetto: credesse, fosse, avesse."
+    },
+    {
+     "t": "stare + -ndo a múltban",
+     "d": "I negozi stavano chiudendo = épp zártak – a folyamatban lévő cselekvés múltban is stare + gerundio."
+    }
    ]
   },
   {
@@ -2143,6 +2193,16 @@
     "Che cosa è stato rubato dallo zaino di Dóra?",
     "Che cosa si vede nella foto di Bence?",
     "Che cosa ha detto il commissario Ferri a papà?"
+   ],
+   "gram": [
+    {
+     "t": "Come se + kötőmód",
+     "d": "L'ha guardata come se fosse impazzita = úgy nézett rá, mintha megőrült volna – a come se után kötőmód áll."
+    },
+    {
+     "t": "Névmás az ige végén",
+     "d": "Eccola! (Itt van – ő/az, nőnem), per non impazzire, l'ho visto: a névmás az ecco és a főnévi igenév végére tapad."
+    }
    ]
   }
  ]
