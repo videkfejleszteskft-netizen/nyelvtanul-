@@ -1478,6 +1478,672 @@
     "Che cosa ha detto Chiara della chiave?",
     "Che cosa vuole fare Dóra alla fine del capitolo?"
    ]
+  },
+  {
+   "n": 5,
+   "title": "Il commissario Ferri",
+   "title_hu": "Ferri felügyelő",
+   "sents": [
+    [
+     "La questura di Firenze era un grande palazzo grigio, non lontano dal centro.",
+     "A firenzei rendőrkapitányság egy nagy, szürke épület volt, nem messze a belvárostól."
+    ],
+    [
+     "Nella sala d'attesa c'erano turisti arrabbiati, un signore senza passaporto e una ragazza che piangeva.",
+     "A váróteremben dühös turisták ültek, egy útlevél nélküli úr és egy síró lány."
+    ],
+    [
+     "Abbiamo aspettato quasi un'ora.",
+     "Majdnem egy órát vártunk."
+    ],
+    [
+     "Papà guardava l'orologio ogni due minuti e diceva: «Il sugo per stasera non si fa da solo.»",
+     "Apa kétpercenként az órájára nézett, és azt mondta: – A ma esti szósz nem készül el magától."
+    ],
+    [
+     "Alla fine un poliziotto giovane ci ha chiamato e ci ha portato in un piccolo ufficio.",
+     "Végül egy fiatal rendőr szólított minket, és bevitt egy kis irodába."
+    ],
+    [
+     "Dietro la scrivania c'era un uomo di circa cinquant'anni, con i capelli grigi e gli occhi stanchi.",
+     "Az íróasztal mögött egy körülbelül ötvenéves, ősz hajú, fáradt szemű férfi ült."
+    ],
+    [
+     "«Sono il commissario Ferri», ha detto. «Che cosa vi è successo?»",
+     "– Ferri felügyelő vagyok – mondta. – Mi történt önökkel?"
+    ],
+    [
+     "La mamma ha raccontato tutto: l'uomo con l'impermeabile, la chiave, il biglietto sotto la porta, il vaporetto.",
+     "Anya mindent elmesélt: a ballonkabátos férfit, a kulcsot, a cetlit az ajtó alatt, a vízibuszt."
+    ],
+    [
+     "Io ho aggiunto i dettagli che avevo scritto nel mio quaderno.",
+     "Én hozzátettem a részleteket, amelyeket felírtam a füzetembe."
+    ],
+    [
+     "Bence ha mostrato le sue foto, una dopo l'altra.",
+     "Bence egymás után megmutatta a fényképeit."
+    ],
+    [
+     "Il commissario ascoltava in silenzio e ogni tanto scriveva qualcosa.",
+     "A felügyelő csendben hallgatott, és néha felírt valamit."
+    ],
+    [
+     "Quando la mamma ha messo la chiave sulla scrivania, lui l'ha presa in mano e l'ha guardata a lungo.",
+     "Amikor anya letette a kulcsot az íróasztalra, kézbe vette, és sokáig nézte."
+    ],
+    [
+     "«Una chiave antica», ha detto. «Ma non è un reato avere una chiave antica nella borsa.»",
+     "– Régi kulcs – mondta. – De nem bűncselekmény, ha valakinek régi kulcs van a táskájában."
+    ],
+    [
+     "«E il biglietto? E l'uomo che ha provato ad aprire la nostra porta?» ha chiesto papà.",
+     "– És a cetli? És a férfi, aki megpróbálta kinyitni az ajtónkat? – kérdezte apa."
+    ],
+    [
+     "«Venezia non è la mia città», ha risposto il commissario. «Dovete fare una denuncia là.»",
+     "– Velence nem az én városom – felelte a felügyelő. – Ott kell feljelentést tenniük."
+    ],
+    [
+     "Sembrava che non ci credesse.",
+     "Úgy tűnt, nem hisz nekünk."
+    ],
+    [
+     "Poi Bence gli ha mostrato l'ultima foto: la busta bianca con la corona rossa.",
+     "Aztán Bence megmutatta neki az utolsó képet: a fehér borítékot a piros koronával."
+    ],
+    [
+     "Il commissario ha smesso di sorridere.",
+     "A felügyelő abbahagyta a mosolygást."
+    ],
+    [
+     "«Galleria Bianchi Antichità», ha detto piano. «Conosco questo nome.»",
+     "– Galleria Bianchi Antichità – mondta halkan. – Ismerem ezt a nevet."
+    ],
+    [
+     "«Da tre anni cerchiamo di capire come fanno a vendere quadri che non dovrebbero esistere.»",
+     "– Három éve próbáljuk kideríteni, hogyan adnak el olyan festményeket, amelyeknek nem kellene létezniük."
+    ],
+    [
+     "Ha fatto una foto della chiave e ha scritto il numero della targa del taxi.",
+     "Lefényképezte a kulcsot, és felírta a taxi rendszámát."
+    ],
+    [
+     "Poi ci ha dato il suo biglietto da visita.",
+     "Aztán odaadta nekünk a névjegykártyáját."
+    ],
+    [
+     "«Tenete la chiave e non parlate con nessuno di questa storia», ha detto. «E se vedete di nuovo quell'uomo, chiamatemi subito.»",
+     "– Tartsák meg a kulcsot, és senkivel ne beszéljenek erről a történetről – mondta. – És ha újra látják azt a férfit, azonnal hívjanak."
+    ],
+    [
+     "Io non ho detto niente di Chiara.",
+     "Én semmit sem mondtam Chiaráról."
+    ],
+    [
+     "Non so perché. Forse perché lei aveva paura della polizia, e io volevo sapere prima la sua storia.",
+     "Nem tudom, miért. Talán mert ő félt a rendőrségtől, és én előbb az ő történetét akartam megismerni."
+    ],
+    [
+     "Quella sera papà ha cucinato con la signora Paola nella grande cucina.",
+     "Aznap este apa Paola asszonnyal főzött a nagy konyhában."
+    ],
+    [
+     "Lei gli ha insegnato a fare il ragù toscano, lui le ha insegnato a fare il paprikás.",
+     "Ő megtanította apát toszkán ragut készíteni, apa pedig őt paprikást főzni."
+    ],
+    [
+     "Ridevano, assaggiavano e discutevano sulla quantità di peperoncino.",
+     "Nevettek, kóstolgattak, és vitatkoztak a csilipaprika mennyiségén."
+    ],
+    [
+     "La mamma leggeva un libro sul divano.",
+     "Anya egy könyvet olvasott a kanapén."
+    ],
+    [
+     "Alle otto e mezza ho detto: «Vado a fare una passeggiata sul lungarno. Solo dieci minuti.»",
+     "Fél kilenckor azt mondtam: – Elmegyek sétálni a rakpartra. Csak tíz percre."
+    ],
+    [
+     "«Vengo anch'io», ha detto subito Bence.",
+     "– Én is megyek – mondta azonnal Bence."
+    ],
+    [
+     "L'ho guardato male, ma lui ha sussurrato: «O vengo, o lo dico alla mamma.»",
+     "Csúnyán néztem rá, de ő azt suttogta: – Vagy megyek, vagy megmondom anyának."
+    ],
+    [
+     "Così siamo usciti in due.",
+     "Így ketten mentünk ki."
+    ],
+    [
+     "Aveva smesso di piovere e l'aria era fresca e pulita.",
+     "Elállt az eső, a levegő friss és tiszta volt."
+    ],
+    [
+     "Sul Ponte Vecchio i negozi di gioielli stavano chiudendo e un ragazzo suonava la chitarra.",
+     "A Ponte Vecchión az ékszerboltok épp zártak, és egy fiú gitározott."
+    ],
+    [
+     "Chiara era lì, appoggiata al parapetto, con il cappuccio dell'impermeabile giallo sulla testa.",
+     "Chiara ott volt, a mellvédnek dőlve, sárga esőkabátja kapucnijával a fején."
+    ],
+    [
+     "Quando ha visto Bence, ha fatto una smorfia.",
+     "Amikor meglátta Bencét, elfintorodott."
+    ],
+    [
+     "«Ti avevo detto: solo tu.»",
+     "– Azt mondtam: csak te."
+    ],
+    [
+     "«È mio fratello. Non lo dice a nessuno», ho risposto. Bence ha fatto sì con la testa, molto serio.",
+     "– Az öcsém. Nem mondja el senkinek – feleltem. Bence nagyon komolyan bólintott."
+    ],
+    [
+     "Chiara ha sospirato e ha cominciato a raccontare.",
+     "Chiara sóhajtott, és mesélni kezdett."
+    ],
+    [
+     "Sua nonna si chiamava Lucia Benedetti e viveva in Toscana, in una vecchia villa tra le colline.",
+     "A nagymamáját Lucia Benedettinek hívták, és Toszkánában élt, egy régi villában a dombok között."
+    ],
+    [
+     "La villa si chiamava Villa dei Limoni.",
+     "A villát Villa dei Limoninak hívták."
+    ],
+    [
+     "«Nel 1966, dopo l'alluvione, il mio bisnonno ha nascosto la Madonna dei Limoni nella villa, per salvarla.»",
+     "– 1966-ban, az árvíz után, a dédapám elrejtette a Madonna dei Limonit a villában, hogy megmentse."
+    ],
+    [
+     "«Poi è morto all'improvviso, e nessuno ha mai saputo dove.»",
+     "– Aztán hirtelen meghalt, és soha senki nem tudta meg, hol."
+    ],
+    [
+     "«Ha lasciato solo due chiavi e un indovinello.»",
+     "– Csak két kulcsot hagyott hátra és egy talányt."
+    ],
+    [
+     "«Due chiavi?» ho chiesto.",
+     "– Két kulcsot? – kérdeztem."
+    ],
+    [
+     "«Sì. Una è quella che hai tu. L'altra... non sappiamo dove sia.»",
+     "– Igen. Az egyik az, ami nálad van. A másik… nem tudjuk, hol van."
+    ],
+    [
+     "«E l'uomo con l'impermeabile?» ha chiesto Bence.",
+     "– És a ballonkabátos férfi? – kérdezte Bence."
+    ],
+    [
+     "«Lavora per il signor Bianchi, un antiquario. Un mese fa hanno rubato la chiave dalla villa.»",
+     "– Bianchi úrnak dolgozik, egy régiségkereskedőnek. Egy hónapja ellopták a kulcsot a villából."
+    ],
+    [
+     "«Io l'ho seguito fino a Venezia per riprenderla. Lui se n'è accorto e ha messo la chiave nella borsa di tua madre, per non averla addosso.»",
+     "– Én Velencéig követtem, hogy visszaszerezzem. Észrevette, és anyukád táskájába csúsztatta a kulcsot, hogy ne legyen nála."
+    ],
+    [
+     "Tutto aveva senso, all'improvviso.",
+     "Hirtelen minden értelmet nyert."
+    ],
+    [
+     "«Perché non vai alla polizia?» le ho chiesto.",
+     "– Miért nem mész a rendőrségre? – kérdeztem."
+    ],
+    [
+     "Chiara ha guardato l'acqua scura dell'Arno.",
+     "Chiara az Arno sötét vizét nézte."
+    ],
+    [
+     "«Perché se la polizia trova il quadro, lo porta in un museo. E mia nonna non lo vedrà mai più.»",
+     "– Mert ha a rendőrség megtalálja a képet, múzeumba viszi. És a nagymamám soha többé nem látja."
+    ],
+    [
+     "In quel momento il telefono di Bence ha vibrato.",
+     "Abban a pillanatban rezegni kezdett Bence telefonja."
+    ],
+    [
+     "Era un messaggio della mamma: «Dove siete?? Papà vi sta cercando sul lungarno!»",
+     "Anya üzenete volt: „Hol vagytok?? Apa a rakparton keres titeket!”"
+    ],
+    [
+     "E proprio allora, in fondo al ponte, ho visto due figure.",
+     "És épp akkor, a híd végén két alakot láttam meg."
+    ],
+    [
+     "Una era papà, con il grembiule da cucina ancora addosso.",
+     "Az egyik apa volt, még mindig rajta a konyhakötény."
+    ],
+    [
+     "L'altra, a pochi metri da lui, era un uomo alto con una giacca blu.",
+     "A másik, néhány méterre tőle, egy magas, kék zakós férfi volt."
+    ]
+   ],
+   "words": [
+    {
+     "w": "la questura",
+     "hu": "rendőrkapitányság",
+     "pr": "kve-SZTÚ-ra",
+     "mem": "„kvesztor-túra”: a római kvesztor túrát vezet a rendőrkapitányságon."
+    },
+    {
+     "w": "la scrivania",
+     "hu": "íróasztal",
+     "pr": "szkri-VÁ-nja",
+     "mem": "„szkript-vánkos”: a felügyelő íróasztalán egy vánkos fekszik, rajta a forgatókönyv (szkript)."
+    },
+    {
+     "w": "smettere",
+     "hu": "abbahagyni",
+     "pr": "ZMET-te-re",
+     "mem": "„zsemle-tere”: abbahagyja a mosolygást, és inkább zsemlét eszik a teremben."
+    },
+    {
+     "w": "il reato",
+     "hu": "bűncselekmény",
+     "pr": "re-Á-to",
+     "mem": "„rea-tó”: a bűnöző beledobja a zsákmányt a tóba – ez már bűncselekmény."
+    },
+    {
+     "w": "assaggiare",
+     "hu": "megkóstolni",
+     "pr": "asz-szad-DZSÁ-re",
+     "mem": "„a szakács dzsár”: a szakács kóstolgatva jár-kel a lábasok között."
+    },
+    {
+     "w": "appoggiarsi",
+     "hu": "nekidőlni, támaszkodni",
+     "pr": "ap-pod-DZSÁR-szi",
+     "mem": "„a pódium”: Chiara a pódium korlátjának dől."
+    },
+    {
+     "w": "il parapetto",
+     "hu": "mellvéd, korlát",
+     "pr": "pa-ra-PET-to",
+     "mem": "„para-petto – mell”: a mellvéd mellmagasságban véd a leeséstől."
+    },
+    {
+     "w": "il cappuccio",
+     "hu": "kapucni",
+     "pr": "kap-PUT-cso",
+     "mem": "rokon: kapucni – és a cappuccino is a kapucinus barátok csuklyájáról kapta a nevét."
+    },
+    {
+     "w": "la smorfia",
+     "hu": "fintor",
+     "pr": "ZMOR-fja",
+     "mem": "„zsémbes morfium”: Chiara olyan fintort vág, mintha morfiumos orvosságot nyelt volna."
+    },
+    {
+     "w": "sospirare",
+     "hu": "sóhajtani",
+     "pr": "szo-szpi-RÁ-re",
+     "mem": "„só-spirál”: egy nagy sóhaj spirálban kiszáll a számból, mint a sós tengeri szél."
+    },
+    {
+     "w": "il bisnonno",
+     "hu": "dédapa",
+     "pr": "bisz-NON-no",
+     "mem": "„bis-nonno”: kétszer (bis) nagyapa – a nagyapa nagyapja, dédapa."
+    },
+    {
+     "w": "l'indovinello",
+     "hu": "talány, fejtörő",
+     "pr": "in-do-vi-NEL-lo",
+     "mem": "„indián-vinyl”: egy indián egy régi bakelitlemezen (vinyl) hagyott talányt."
+    },
+    {
+     "w": "addosso",
+     "hu": "magán (ruhát), magánál",
+     "pr": "ad-DOSZ-szo",
+     "mem": "„a dossziéja”: a férfi magán hordja a dossziéját, a kabátja alatt."
+    },
+    {
+     "w": "il grembiule",
+     "hu": "kötény",
+     "pr": "grem-BJÚ-le",
+     "mem": "„krém-bula”: apa kötényén krémfolt és bula (buli) a konyhában."
+    }
+   ],
+   "quiz": [
+    "Che cosa ha detto il commissario quando ha visto la chiave?",
+    "Perché il commissario ha smesso di sorridere?",
+    "Che cosa hanno cucinato papà e la signora Paola?",
+    "Che cosa ha nascosto il bisnonno di Chiara nel 1966?",
+    "Perché Chiara non vuole andare alla polizia?"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Il mercato di San Lorenzo",
+   "title_hu": "A San Lorenzo-piac",
+   "sents": [
+    [
+     "Ho preso Bence per il braccio e abbiamo cominciato a correre verso papà.",
+     "Karon fogtam Bencét, és futni kezdtünk apa felé."
+    ],
+    [
+     "Quando mi sono girata, Chiara non c'era più.",
+     "Amikor hátrafordultam, Chiara már nem volt ott."
+    ],
+    [
+     "E anche l'uomo con la giacca blu era sparito tra la gente.",
+     "És a kék zakós férfi is eltűnt a tömegben."
+    ],
+    [
+     "Papà era rosso in faccia, un po' per la corsa e un po' per la rabbia.",
+     "Apa arca vörös volt, részben a futástól, részben a dühtől."
+    ],
+    [
+     "«Dieci minuti, hai detto! È passata un'ora!»",
+     "– Tíz percet mondtál! Eltelt egy óra!"
+    ],
+    [
+     "Sulla strada di casa nessuno ha parlato.",
+     "Hazafelé senki sem szólt."
+    ],
+    [
+     "A casa la mamma ci aspettava sulla porta, con le braccia incrociate.",
+     "Otthon anya az ajtóban várt minket, karba tett kézzel."
+    ],
+    [
+     "Ho deciso di dire la verità. Tutta.",
+     "Úgy döntöttem, hogy elmondom az igazat. Az egészet."
+    ],
+    [
+     "Ho raccontato di Chiara, della nonna Lucia, della Villa dei Limoni e delle due chiavi.",
+     "Meséltem Chiaráról, Lucia nagymamáról, a Villa dei Limoniról és a két kulcsról."
+    ],
+    [
+     "Quando ho finito, la mamma è rimasta in silenzio per un lungo momento.",
+     "Amikor befejeztem, anya hosszú ideig hallgatott."
+    ],
+    [
+     "Poi ha detto una cosa che non mi aspettavo.",
+     "Aztán olyasmit mondott, amire nem számítottam."
+    ],
+    [
+     "«Una Madonna del Quattrocento, nascosta dal 1966...», ha sussurrato. «Se è vero, è una scoperta incredibile.»",
+     "– Egy quattrocento Madonna, 1966 óta elrejtve… – suttogta. – Ha ez igaz, hihetetlen felfedezés."
+    ],
+    [
+     "Papà l'ha guardata come se fosse impazzita.",
+     "Apa úgy nézett rá, mintha megőrült volna."
+    ],
+    [
+     "«Eszter, abbiamo due figli e un uomo che ci segue da Venezia!»",
+     "– Eszter, két gyerekünk van, és egy férfi, aki Velence óta követ minket!"
+    ],
+    [
+     "«Lo so, lo so», ha risposto lei. «Domani chiamiamo il commissario Ferri e gli diciamo anche di Chiara.»",
+     "– Tudom, tudom – felelte anya. – Holnap felhívjuk Ferri felügyelőt, és Chiaráról is elmondunk neki mindent."
+    ],
+    [
+     "La mattina dopo, però, il commissario non rispondeva al telefono.",
+     "Másnap reggel azonban a felügyelő nem vette fel a telefont."
+    ],
+    [
+     "Papà ha lasciato un messaggio e poi ha detto: «Andiamo al mercato. Ho bisogno di fare la spesa per non impazzire.»",
+     "Apa hagyott egy üzenetet, aztán azt mondta: – Menjünk a piacra. Be kell vásárolnom, hogy meg ne bolonduljak."
+    ],
+    [
+     "Il mercato di San Lorenzo è diviso in due parti.",
+     "A San Lorenzo-piac két részből áll."
+    ],
+    [
+     "Fuori, nelle strade, ci sono bancarelle di borse, sciarpe, magliette e souvenir per i turisti.",
+     "Kint, az utcákon táskák, sálak, pólók és szuvenírek standjai vannak a turistáknak."
+    ],
+    [
+     "Dentro, in un grande edificio di ferro e vetro, c'è il mercato del cibo.",
+     "Bent, egy nagy vas-üveg épületben van az élelmiszerpiac."
+    ],
+    [
+     "Papà è entrato nel mercato coperto come un bambino in un negozio di giocattoli.",
+     "Apa úgy lépett be a fedett piacra, mint egy gyerek a játékboltba."
+    ],
+    [
+     "Ha comprato pomodori, formaggio pecorino, salame toscano e un pezzo enorme di carne.",
+     "Vett paradicsomot, pecorino sajtot, toszkán szalámit és egy hatalmas darab húst."
+    ],
+    [
+     "Il macellaio gli ha spiegato come cucinare la vera bistecca alla fiorentina.",
+     "A hentes elmagyarázta neki, hogyan kell elkészíteni az igazi firenzei bisztekát."
+    ],
+    [
+     "«Al sangue, sempre al sangue!» diceva, alzando le mani al cielo.",
+     "– Véresen, mindig véresen! – mondta, és az égre emelte a kezét."
+    ],
+    [
+     "La mamma e io guardavamo le bancarelle di fuori.",
+     "Anya és én a kinti standokat nézegettük."
+    ],
+    [
+     "Io avevo lo zaino sulla schiena, con dentro il portafoglio e il mio quaderno.",
+     "A hátizsák a hátamon volt, benne a pénztárcám és a füzetem."
+    ],
+    [
+     "Davanti a una bancarella di sciarpe c'era molta gente che spingeva.",
+     "Egy sálas stand előtt rengeteg ember tolakodott."
+    ],
+    [
+     "A un certo punto ho sentito qualcuno dietro di me, molto vicino.",
+     "Egy ponton éreztem, hogy valaki áll mögöttem, nagyon közel."
+    ],
+    [
+     "Mi sono girata, ma ho visto solo una signora con un cappello di paglia.",
+     "Megfordultam, de csak egy szalmakalapos hölgyet láttam."
+    ],
+    [
+     "Cinque minuti dopo, al bar, ho aperto lo zaino per prendere il portafoglio.",
+     "Öt perccel később, a bárban, kinyitottam a hátizsákot, hogy elővegyem a pénztárcámat."
+    ],
+    [
+     "Il portafoglio c'era. Il quaderno no.",
+     "A pénztárca megvolt. A füzet nem."
+    ],
+    [
+     "Ho cercato dappertutto: nello zaino, nelle tasche, per terra.",
+     "Mindenhol kerestem: a hátizsákban, a zsebeimben, a földön."
+    ],
+    [
+     "«Mi hanno rubato il quaderno!» ho detto, con la voce che tremava.",
+     "– Ellopták a füzetemet! – mondtam remegő hangon."
+    ],
+    [
+     "«Il quaderno?» ha chiesto la mamma, sorpresa. «Chi ruba un quaderno e lascia il portafoglio?»",
+     "– A füzetet? – kérdezte anya meglepetten. – Ki lop el egy füzetet, és hagyja ott a pénztárcát?"
+    ],
+    [
+     "Qualcuno che sa che cosa c'è scritto dentro, ho pensato.",
+     "Valaki, aki tudja, mi van beleírva – gondoltam."
+    ],
+    [
+     "Nel quaderno c'era tutto: l'uomo con l'impermeabile, la Galleria Bianchi, il commissario Ferri.",
+     "A füzetben benne volt minden: a ballonkabátos férfi, a Galleria Bianchi, Ferri felügyelő."
+    ],
+    [
+     "E, sull'ultima pagina, il numero di telefono di Chiara e il nome di un paese vicino a Siena: Montefiore.",
+     "És az utolsó oldalon Chiara telefonszáma és egy Siena melletti falu neve: Montefiore."
+    ],
+    [
+     "Era il paese della Villa dei Limoni.",
+     "Ez volt a Villa dei Limoni faluja."
+    ],
+    [
+     "Chiara me l'aveva detto sul ponte, e io l'avevo scritto subito, come sempre.",
+     "Chiara a hídon mondta el nekem, és én azonnal felírtam, mint mindig."
+    ],
+    [
+     "Ho sentito un freddo improvviso, nonostante il sole.",
+     "Hirtelen fázni kezdtem, pedig sütött a nap."
+    ],
+    [
+     "Papà è uscito dal mercato con due borse piene e un sorriso enorme.",
+     "Apa két teli szatyorral és hatalmas mosollyal jött ki a piacról."
+    ],
+    [
+     "Quando ha visto le nostre facce, il sorriso è sparito.",
+     "Amikor meglátta az arcunkat, eltűnt a mosolya."
+    ],
+    [
+     "Bence intanto guardava le foto che aveva fatto davanti alle bancarelle.",
+     "Bence közben a standok előtt készített fotóit nézte."
+    ],
+    [
+     "«Eccola!» ha detto all'improvviso, e ha girato lo schermo verso di noi.",
+     "– Itt van! – szólt hirtelen, és felénk fordította a képernyőt."
+    ],
+    [
+     "Nella foto, dietro di me, c'era la signora con il cappello di paglia.",
+     "A képen mögöttem ott volt a szalmakalapos hölgy."
+    ],
+    [
+     "Ma la sua mano era dentro il mio zaino.",
+     "De a keze a hátizsákomban volt."
+    ],
+    [
+     "Bence ha ingrandito l'immagine: al polso della signora c'era un braccialetto d'oro con una piccola corona rossa.",
+     "Bence kinagyította a képet: a hölgy csuklóján egy aranykarkötő volt, kis piros koronával."
+    ],
+    [
+     "In quel momento il telefono di papà ha suonato.",
+     "Abban a pillanatban megcsörrent apa telefonja."
+    ],
+    [
+     "Era il commissario Ferri.",
+     "Ferri felügyelő volt az."
+    ],
+    [
+     "Papà ha ascoltato in silenzio, poi ha detto solo «sì» e «capisco» due volte.",
+     "Apa csendben hallgatott, aztán csak annyit mondott kétszer: „igen” és „értem”."
+    ],
+    [
+     "Quando ha chiuso, era pallido.",
+     "Amikor letette, sápadt volt."
+    ],
+    [
+     "«Il taxi di Venezia», ha detto. «Era prenotato a nome della Galleria Bianchi.»",
+     "– A velencei taxi – mondta. – A Galleria Bianchi nevére volt foglalva."
+    ],
+    [
+     "«E stamattina la galleria è chiusa. Il signor Bianchi è partito presto, in macchina.»",
+     "– És ma reggel a galéria zárva van. Bianchi úr korán elindult, autóval."
+    ],
+    [
+     "«Verso dove?» ha chiesto la mamma.",
+     "– Merre? – kérdezte anya."
+    ],
+    [
+     "Papà mi ha guardato negli occhi.",
+     "Apa a szemembe nézett."
+    ],
+    [
+     "«Verso Siena.»",
+     "– Siena felé."
+    ]
+   ],
+   "words": [
+    {
+     "w": "la rabbia",
+     "hu": "düh",
+     "pr": "RAB-bja",
+     "mem": "„rab-bánya”: a dühös rab a bányában dörömböl."
+    },
+    {
+     "w": "incrociato",
+     "hu": "keresztbe tett",
+     "pr": "in-kro-CSÁ-to",
+     "mem": "„in-krokodil”: anya karja keresztbe áll, mint két krokodil állkapcsa."
+    },
+    {
+     "w": "impazzire",
+     "hu": "megőrülni",
+     "pr": "im-pac-CÍ-re",
+     "mem": "„pacni-zűr”: aki pacnit pacnira fest, az megőrül."
+    },
+    {
+     "w": "diviso",
+     "hu": "osztott, felosztva",
+     "pr": "di-VÍ-zo",
+     "mem": "rokon: divízió (osztás)."
+    },
+    {
+     "w": "la bancarella",
+     "hu": "piaci stand",
+     "pr": "ban-ka-REL-la",
+     "mem": "„bank-karéj”: a standon karéjnyi kenyér fekszik egy kis padon (banco)."
+    },
+    {
+     "w": "la sciarpa",
+     "hu": "sál",
+     "pr": "SÁR-pa",
+     "mem": "„sál-párna”: a sál olyan puha, mint egy párna – és a hangzása is: sár-pa."
+    },
+    {
+     "w": "il macellaio",
+     "hu": "hentes",
+     "pr": "ma-csel-LÁ-jo",
+     "mem": "„macska-cselló”: a hentes macskáknak csellózik a pult mögött."
+    },
+    {
+     "w": "al sangue",
+     "hu": "véresen (hús)",
+     "pr": "al SZAN-gve",
+     "mem": "„szanga”: a hús a közepén szangria-vörös."
+    },
+    {
+     "w": "lo zaino",
+     "hu": "hátizsák",
+     "pr": "DZÁJ-no",
+     "mem": "„zajos nó”: a hátizsákomban zajos nótát játszik a telefon."
+    },
+    {
+     "w": "spingere",
+     "hu": "lökni, tolni, tolakodni",
+     "pr": "SZPIN-dzse-re",
+     "mem": "„spenót-dzsem”: a tömeg úgy tolakodik, mint a spenót és a dzsem a turmixgépben."
+    },
+    {
+     "w": "la paglia",
+     "hu": "szalma",
+     "pr": "PÁL-ja",
+     "mem": "„pálya”: a szalmakalap olyan, mint egy kis focipálya."
+    },
+    {
+     "w": "dappertutto",
+     "hu": "mindenhol",
+     "pr": "dap-per-TUT-to",
+     "mem": "„dap-per-tutti”: tutti (mindenki) és minden – mindenhol keresem."
+    },
+    {
+     "w": "tremare",
+     "hu": "remegni",
+     "pr": "tre-MÁ-re",
+     "mem": "rokon: tremolo – remegő hang."
+    },
+    {
+     "w": "nonostante",
+     "hu": "ellenére",
+     "pr": "no-no-SZTAN-te",
+     "mem": "„no-no, stand-te”: nem, nem, mégis állva maradsz – mindennek ellenére."
+    },
+    {
+     "w": "il polso",
+     "hu": "csukló",
+     "pr": "POL-szo",
+     "mem": "rokon: pulzus – a csuklón tapintjuk."
+    }
+   ],
+   "quiz": [
+    "Che cosa ha detto Dóra ai genitori la sera?",
+    "Che cosa ha comprato papà al mercato coperto?",
+    "Che cosa è stato rubato dallo zaino di Dóra?",
+    "Che cosa si vede nella foto di Bence?",
+    "Che cosa ha detto il commissario Ferri a papà?"
+   ]
   }
  ]
 }
