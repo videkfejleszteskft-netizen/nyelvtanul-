@@ -431,6 +431,29 @@ body.dr-img #drillBox .bv-q{font-size:1.3rem;min-height:0;padding:6px}
 #rdLib button{text-align:left;display:grid;gap:2px;margin:0;background:#fff;color:#12303A;border:1px solid #D6E2E6;border-radius:12px;padding:12px 14px;box-shadow:none}
 #rdLib button.cur{border-color:#0F6B78;box-shadow:inset 3px 0 0 #0F6B78}
 #rdLib small{color:#5B6B73}
+/* V91 – AI beszélgetőpartner + FSRS a mondatokra */
+#aipBox summary{cursor:pointer;line-height:1.4}
+#aipScene,#aipIn{font-family:inherit;font-size:.95rem;line-height:1.4}
+.aip-steps{margin:10px 0;padding-left:20px}.aip-steps li{margin:4px 0}
+.aip-it{border:1px solid #E1EAED;border-radius:12px;padding:8px 10px;margin:6px 0;display:flex;gap:8px;align-items:flex-start}
+.aip-it s{color:#9AA9AE}.aip-it .it{font-weight:700;color:#0B4F59}
+.aip-it button{margin:0;padding:2px 8px;min-height:0}
+/* V90 – motiváció (cél, „Már tudod”, hangnapló) + formaválasztó */
+#motLine{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
+.mot-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.95rem;background:#F2F8F9;border-radius:12px;padding:8px 10px;line-height:1.35}
+.mot-row>span{flex:1;min-width:180px}.mot-row b{color:#0B4F59}
+.mot-row button{margin:0;padding:4px 10px;min-height:0;font-size:.9rem}
+.mot-sub{display:block;font-size:.85rem;color:#5B7178}
+.mg-f{display:block;margin:12px 0 4px;font-weight:700;color:#0B4F59}
+.mg-in{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #D6E2E6;border-radius:12px;font-size:1rem}
+.mg-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.mg-chips button{margin:0;padding:4px 10px;min-height:0;font-size:.88rem;background:#EAF4F5;color:#0B4F59;border:1px solid #CFE3E6}
+.mg-prev{background:#F2F8F9;border-radius:12px;padding:10px 12px;margin:12px 0;font-style:italic}
+.vj-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.vj-row button{margin:0;padding:4px 10px;min-height:0;font-size:.88rem}
+.vj-row button.rec{background:#C94F5D;color:#fff}
+.wr-pick{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.wr-pick button{min-width:120px;font-size:1.1rem;margin:0}
+.wr-pick button.ok{background:#2FA99F;color:#fff;border-color:#2FA99F}.wr-pick button.bad{background:#C94F5D;color:#fff;border-color:#C94F5D}
+.wr-blank{display:inline-block;min-width:4ch;border-bottom:2px solid #0F6B78;text-align:center;font-weight:700;color:#0B4F59}
 /* V89 – 📐 nyelvtani kapaszkodók, ❓ Miért így?, szórend */
 #gmOv{position:fixed;inset:0;z-index:9998;background:rgba(18,48,58,.45);display:flex;align-items:flex-end;justify-content:center}
 #gmOv.hidden{display:none}
@@ -589,7 +612,7 @@ input,select,textarea{border-radius:10px}
  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#35BCAE"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#127f8c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0e4a6b"/><circle cx="40" cy="24" r="11" fill="url(#lgS)"/><path d="M0 46c8-4 16-4 24 0s16 4 24 0 12-3 16-1v19H0z" fill="url(#lgW)"/><ellipse cx="25" cy="46" rx="15" ry="4.5" fill="#f6d9a0"/><path d="M24 45c0-9 1-15 5-21" stroke="#184B46" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 24c-6-4-12-3-15 1 5-1 9 0 15-1zm0 0c2-6 7-8 12-7-4 2-7 4-12 7zm0 0c6-2 11 0 13 4-5-2-9-2-13-4zm0 0c-3-5-8-6-11-5 4 1 7 2 11 5z" fill="#2fbf71"/><path d="M8 10h17a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-9l-5 4v-4H8a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5z" fill="#fff"/><path d="M11 18a5.5 5.5 0 1 0 2-4.3" stroke="#35BCAE" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 11.5v3.6h3.6" stroke="#35BCAE" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bname">Sayback <span>Island</span></div><div class="blang"><b>EN</b> English</div></div></div>
  <div class="hchips"><span class="hchip" id="hStreak" title="Napos sorozat">🔥 0 nap</span><span class="hchip" id="hGoal" title="Mai cél">🎯 0/50</span></div>
  <button type="button" id="gearBtn" aria-label="SETTINGS – beállítások"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
- <span class="ver" title="Programverzió">EN V67</span>
+ <span class="ver" title="Programverzió">EN V70</span>
 </header>
 <nav class="tabs v71" id="tabs" role="tablist" aria-label="Menü">
  <button type="button" role="tab" class="main plantab" data-tab="terv" title="tanulás"><i class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span class="tl">STUDY</span><span class="ts">tanulás</span><span id="tbPlan" hidden></span></button>
@@ -653,6 +676,7 @@ input,select,textarea{border-radius:10px}
 <section data-tab="terv" class="box" id="planBox"><h3>A mai terv</h3>
  <div class="plan-head"><div class="plan-day" id="planDay"></div><div class="muted" id="planSum"></div></div>
  <div class="plan-prog"><i id="planBar"></i></div>
+ <div id="motLine"></div>
  <div id="homePlayer" class="pl-card hidden"><h4>🎧 LISTEN – a hanganyagod</h4><div id="homePlayerSlot"></div></div>
  <div id="smCard" class="pl-card"><h4>🚀 Okos tanulás – egy gombbal</h4>
   <p class="muted" style="margin:0 0 6px">Válaszd ki a szigetet, és haladj fentről lefelé. Ez a leghatékonyabb sorrend az app eszközeiből – a pipák maguktól kerülnek ki.</p>
@@ -726,6 +750,14 @@ input,select,textarea{border-radius:10px}
   <p class="muted" style="margin:6px 0 0">A számítás: napi új mondat = a mondatokra jutó idő ÷ (első megtanulás + ismétlések terhe). A hátralévő mennyiséget a szigetsorrendből számolja (a még meg nem írt csoportoknál a tervezett mondatszámmal).</p>
  </details>
 </section>
+<section data-tab="terv" class="box" id="aipBox"><details id="aipDet"><summary><b>🗣️ AI beszélgetőpartner</b> <span class="muted">– élő beszélgetés a tanult mondataiddal; a hibáidból holnapi lecke lesz</span></summary>
+ <ol class="aip-steps"><li>Válaszd ki, miről beszélgessetek, és nyomd meg az <b>📋 Utasítás másolása</b> gombot.</li><li>Nyisd meg a Claude (vagy ChatGPT) appot, kezdj új beszélgetést, és illeszd be. Hangos beszélgetéshez kapcsold be a <b>hang módot</b>.</li><li>Beszélgessetek. A végén mondd: <b>„vége”</b> – a hibáidat egy rövid listában összefoglalja.</li><li>A listát másold vissza ide: a javított mondatok a <b>🗣️ AI-beszélgetéseim</b> szigetbe kerülnek, és az Okos tanulásban megtanulod őket.</li></ol>
+ <div class="plan-grid"><label>Miről beszélgessetek?<select id="aipSrc"><option value="isl">A kiválasztott sziget (Okos tanulás)</option><option value="today">A ma tanult és ismételt mondatok</option><option value="mix">Vegyesen a már tanult mondatokból</option></select></label><label>Hossz<select id="aipMin"><option value="5">5 perc</option><option value="10" selected>10 perc</option><option value="15">15 perc</option></select></label></div>
+ <label class="mg-f" for="aipScene">Helyzet <span class="muted" style="font-weight:400">– átírhatod</span></label><textarea id="aipScene" class="mg-in" rows="2"></textarea>
+ <div class="center"><button type="button" id="aipCopy">📋 Utasítás másolása</button></div><p class="muted" id="aipSt"></p>
+ <label class="mg-f" for="aipIn">A beszélgetés végén kapott lista:</label><textarea id="aipIn" class="mg-in" rows="3" placeholder="JAVÍTÁS: … || … || … || …"></textarea>
+ <div class="center"><button type="button" class="alt" id="aipParse">Feldolgozás</button></div><p class="muted" id="aipSt2"></p><div id="aipOut"></div>
+</details></section>
 
 <section data-tab="ma" class="box helpbox"><details class="help"><summary>Súgó – mi ez, miért jó, hogyan használd</summary><div class="help-in"><span class="hb">Mi ez?</span><p>Az esedékes ismétlések minden szigetből, és a statisztikád (sorozat, napi cél, naptár).</p><span class="hb">Miért jó?</span><p>A mondatok pont akkor jönnek vissza, amikor már kezdenéd elfelejteni őket – így maradnak meg hosszú távon, kevés munkával.</p><span class="hb">Hogyan használd?</span><ol><li>Indítsd a napi ismétlést. Előbb mondd ki fejből, hangosan angolul, csak utána fedd fel.</li><li>Értékelj őszintén: Nem ment / Nehéz / Jól ment / Könnyű – ez dönti el, mikor jön vissza a mondat.</li><li>Ha sok ismétlés gyűlt össze, az adósságfék magától kevesebb új mondatot ad, amíg le nem dolgozod.</li></ol></div></details></section>
 <section data-tab="ma" class="box"><h3>Statisztika</h3>
@@ -744,6 +776,8 @@ input,select,textarea{border-radius:10px}
   <p id="heatInfo" class="muted" style="margin:0 0 8px"></p>
   <div class="muted">Esedékes ismétlések a következő 7 napban (új mondatok és kártyák nélkül):</div>
   <div id="forecast" class="fc"></div>
+  <label class="muted">🧠 Ismétlés ütemezése: <select id="schedMode" style="padding:5px"><option value="fsrs">FSRS – személyre szabott (ajánlott)</option><option value="sm2">Klasszikus (SM-2)</option></select></label>
+  <p class="muted" id="schedInfo" style="font-size:.85rem;margin:2px 0 8px"></p>
   <label class="muted">Napi cél (ismétlés naponta, szigetek + szavak + hallgatás): <input id="dailyGoal" type="number" min="5" max="2000" value="50" style="width:80px;padding:6px"></label>
   <label class="muted">🎧 A hallgatás beszámítása a napi célba: 1 perc = <select id="listenRate" style="padding:5px"><option value="0">0 (nem számít)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> pont</label>
  </details>
@@ -755,7 +789,7 @@ input,select,textarea{border-radius:10px}
  <div id="useList"></div></section>
 <section data-tab="beallitas" class="box" id="obBox"><h3>👋 Bemutató</h3>
  <p class="muted">Az első indításkor látott rövid bevezető: mi ez az app, mi a napi menet, és hol mit találsz.</p>
- <div class="center"><button type="button" id="obAgain">▶ Bemutató újra</button><button type="button" class="alt guOpen">📘 Használati útmutató</button></div><p class="muted center" style="font-size:.85rem;margin:6px 0 0">Az útmutató mindent elmagyaráz annak is, aki most látja először az appot.</p></section>
+ <div class="center"><button type="button" id="obAgain">▶ Bemutató újra</button><button type="button" class="alt" id="motGoalBtn">🎯 A célom</button><button type="button" class="alt guOpen">📘 Használati útmutató</button></div><p class="muted center" style="font-size:.85rem;margin:6px 0 0">Az útmutató mindent elmagyaráz annak is, aki most látja először az appot.</p></section>
 <section data-tab="beallitas" class="box"><h3>Felhőszinkronizálás</h3>
  <p class="muted">Jelentkezz be ugyanazzal az e-mail-címmel a számítógépen és az iPhone-on.</p>
  <div class="authrow"><input id="email" type="email" autocomplete="email" placeholder="E-mail-cím"><input id="password" type="password" autocomplete="current-password" placeholder="Jelszó"></div>
@@ -889,7 +923,7 @@ input,select,textarea{border-radius:10px}
  <div id="wrSetup">
   <div class="row">
    <label>Miből?<br><select id="wrSrc" class="move" style="margin:0;width:100%"><option value="daily">Ma esedékes ismétlések</option><option value="today_done">A ma már átvett mondatok</option><option value="new_today">A ma tanult új mondatok</option><option value="new_yesterday">A tegnap tanult új mondatok</option><option value="hard">Nehéz mondataim (🎯 Focus)</option><option value="beves">A 📌 Bevésés mondatai</option><option value="wrong">Írásban korábban elrontott mondataim</option><option value="current">A megnyitott sziget</option><option value="multi">Szigetek / mappák – én választom ki</option></select></label>
-   <label>Miből írod le?<br><select id="wrPrompt" class="move" style="margin:0;width:100%"><option value="hu">🇭🇺 Magyarból – látod a magyart, angolul írod</option><option value="ear">🎧 Csak hallás után – diktálás, magyar nélkül</option><option value="earhu">🎧 + 🇭🇺 Hallás után, a magyar jelentés is látszik</option><option value="gap">🧩 Hiányos mondat – a hiányzó szavakat írod be</option><option value="gapg">🧩 Nyelvtani hézag – ige, névelő, elöljáró hiányzik</option><option value="order">🔀 Szórend – rakd sorba a szavakat</option><option value="mix">🔀 Vegyesen</option></select></label>
+   <label>Miből írod le?<br><select id="wrPrompt" class="move" style="margin:0;width:100%"><option value="hu">🇭🇺 Magyarból – látod a magyart, angolul írod</option><option value="ear">🎧 Csak hallás után – diktálás, magyar nélkül</option><option value="earhu">🎧 + 🇭🇺 Hallás után, a magyar jelentés is látszik</option><option value="gap">🧩 Hiányos mondat – a hiányzó szavakat írod be</option><option value="gapg">🧩 Nyelvtani hézag – ige, névelő, elöljáró hiányzik</option><option value="order">🔀 Szórend – rakd sorba a szavakat</option><option value="pick">⚖️ Formaválasztó – két alak közül a helyes</option><option value="mix">🔀 Vegyesen</option></select></label>
   </div>
   <div id="wrMulti" class="hidden" style="margin:6px 0 10px"><div class="ftools"><button class="alt" id="wrSelAll">Mind</button><button class="alt" id="wrSelNone">Egyik sem</button></div><div id="wrPicker"></div><p id="wrSelInfo" class="muted" style="margin:4px 0 0"></p></div>
   <div class="row">
@@ -1409,7 +1443,53 @@ function speedClass(rt, W) {
   return rt < exp * 0.5 ? 'fast' : rt > exp * 2 ? 'slow' : '';
 }
 function isLeech(c) { return !!c && ((c.lapses || 0) >= 3 || (c.againN || 0) >= 4); }
+// V91: FSRS a mondatokra (ugyanaz a modell, mint a szótanulóban) + személyes kalibráció
+var SENT_RET = 0.9;
+function schedKey() { return REM_KEY.replace(/-remind$/, '') + '-sched'; }
+function schedMode() { try { return localStorage.getItem(schedKey()) || 'fsrs'; } catch { return 'fsrs'; } }
+function fsrsCalObj() { try { return mot.fsrs || null; } catch { return null; } }
+function fsrsK() { const c = fsrsCalObj(); return c && c.n >= 40 ? Math.min(1.6, Math.max(0.6, 1 + 2 * (c.A - c.P))) : 1; }
+function fsrsCal(pr, ok) {
+  try { const c = mot.fsrs || (mot.fsrs = { n: 0, P: SENT_RET, A: SENT_RET }); c.n++; c.P = c.P * 0.98 + pr * 0.02; c.A = c.A * 0.98 + (ok ? 1 : 0) * 0.02; c.at = Date.now();
+    c.P = Math.round(c.P * 1e4) / 1e4; c.A = Math.round(c.A * 1e4) / 1e4; saveJSON(MOT_KEY, mot); markDirty(MOT_ID); } catch {}
+}
+function scheduleF(old, v, now, ctx) {
+  const c = { ease: 2.5, interval: 0, reps: 0, lapses: 0, hist: '', ...(old || {}) };
+  const g = { again: 1, hard: 2, good: 3, easy: 4 }[v] || 3, learning = (Number(c.interval) || 0) < 1, prev = Number(c.interval) || 0;
+  const W = wordCount(c.it || ctx.it), sp = g >= 3 ? speedClass(ctx.rt, W) : '', K = fsrsK();
+  let requeue = 0;
+  if (!c.reps) { c.s = FSRS_W[g - 1]; c.d = vD0(g); }
+  else {
+    if (c.s == null) { c.s = Math.max(0.5, prev || 0.5); c.d = vClampD(5 + (2.5 - (Number(c.ease) || 2.5)) * 4); } // átvétel a klasszikus ütemezőből
+    const t = Math.max(0, (now - (Number(c.lastReviewed) || now)) / 864e5);
+    if (!learning) { const R = vR(t, c.s * K); if (!ctx.preview && t >= 0.5) fsrsCal(R, g >= 2); c.s = g === 1 ? Math.min(c.s, vSForget(c.d, c.s, R)) : vSRecall(c.d, c.s, R, g); }
+    c.d = vNextD(c.d, g);
+  }
+  delete c.relearnTo;
+  if (g === 1) {
+    if (c.reps > 0 && !learning) c.lapses = (c.lapses || 0) + 1;
+    c.ease = Math.max(1.3, c.ease - 0.2); c.interval = 0; c.due = now + 60e3; requeue = W >= 9 ? 2 : 3;
+    c.againN = (c.againN || 0) + 1; c.requeueN = (c.requeueN || 0) + 1;
+  } else if (g === 2 && learning) {
+    c.hardN = (c.hardN || 0) + 1; c.requeueN = (c.requeueN || 0) + 1; c.ease = Math.max(1.3, c.ease - 0.15);
+    c.interval = 0; c.due = now + 10 * 60e3; requeue = 5;
+  } else {
+    if (g === 2) { c.hardN = (c.hardN || 0) + 1; c.ease = Math.max(1.3, c.ease - 0.15); }
+    if (g === 4) c.ease = Math.min(3.2, c.ease + 0.15);
+    let iv = Math.min(VMAX_DAYS, Math.max(1, Math.round(vInterval(c.s * K, SENT_RET) * (sp === 'fast' ? 1.1 : sp === 'slow' ? 0.9 : 1))));
+    if (learning && !c.lapses && (c.reps || 0) < 3) iv = 1; // V92: az új mondat első ismétlése mindig másnap (a legtöbb felejtés az első 24 órában van)
+    if (!learning && g === 2) iv = Math.min(iv, Math.max(prev + 1, Math.round(prev * 1.2)));
+    c.interval = iv; c.due = dueAfterDays(iv, now);
+  }
+  if (ctx.rt && ctx.rt >= 0.4 && ctx.rt <= 60) { const r = Math.round(ctx.rt * 10) / 10; c.rt = r; c.rtAvg = c.rtAvg ? Math.round((c.rtAvg * 0.7 + r * 0.3) * 10) / 10 : r; }
+  if (!c.reps && !c.firstAt) c.firstAt = now;
+  c.reps = (c.reps || 0) + 1; c.last = v; c.lastReviewed = now;
+  c.hist = ((c.hist || '') + v[0]).slice(-5);
+  c.ease = Math.round(c.ease * 100) / 100; c.s = Math.round(c.s * 1000) / 1000; c.d = Math.round(c.d * 1000) / 1000;
+  return { card: c, requeue, speed: sp };
+}
 function schedule(old, v, now, ctx = {}) {
+  if (schedMode() === 'fsrs') return scheduleF(old, v, now, ctx);
   const c = { ease: 2.5, interval: 0, reps: 0, lapses: 0, hist: '', ...(old || {}) };
   const learning = (Number(c.interval) || 0) < 1;
   const W = wordCount(c.it || ctx.it), sp = (v === 'good' || v === 'easy') ? speedClass(ctx.rt, W) : '';
@@ -1568,7 +1648,7 @@ async function flush() {
   const ids = [...dirty]; dirty.clear(); saveJSON('angolsziget-dirty', []);
   try {
     const now = new Date().toISOString();
-    const rows = ids.map(id => ({ user_id: auth.user.id, island_id: ROW + id, progress: id === STATS_ID ? stats : id === FOLDERS_ID ? folderData : id === BEVES_ID ? bv : id === STORY_ID ? stData : id === RD_ID ? rdPos : id === BK_ID ? bkPos : id.startsWith('vocab:') ? vCloudPayload(id) : getProg(id), updated_at: now }));
+    const rows = ids.map(id => ({ user_id: auth.user.id, island_id: ROW + id, progress: id === STATS_ID ? stats : id === FOLDERS_ID ? folderData : id === BEVES_ID ? bv : id === STORY_ID ? stData : id === RD_ID ? rdPos : id === BK_ID ? bkPos : id === MOT_ID ? mot : id.startsWith('vocab:') ? vCloudPayload(id) : getProg(id), updated_at: now }));
     const { error } = await client.from('learning_progress').upsert(rows, { onConflict: 'user_id,island_id' });
     if (error) throw error;
     $('authStatus').textContent = 'Bejelentkezve: ' + auth.user.email + '. Felhőbe mentve: ' + new Date().toLocaleTimeString();
@@ -1595,6 +1675,7 @@ async function pullAll() {
     if (r.island_id === STORY_ID) { stMerge(r.progress); continue; }
     if (r.island_id === RD_ID) { rdMerge(r.progress); continue; }
     if (r.island_id === BK_ID) { bkMerge(r.progress); continue; }
+    if (r.island_id === MOT_ID) { motMerge(r.progress); continue; }
     if (String(r.island_id).startsWith('vocab:')) { vApplyRemote(r.island_id, r.progress); continue; }
     const { merged, remoteStale } = mergeProg(getProg(r.island_id), normalizeRemote(r.progress));
     progress[r.island_id] = merged;
@@ -1609,6 +1690,7 @@ async function pullAll() {
   if (!remoteIds.has(STORY_ID) && Object.keys(stData.isl).length) markDirty(STORY_ID);
   if (!remoteIds.has(RD_ID) && Object.keys(rdPos.books).length) markDirty(RD_ID);
   if (!remoteIds.has(BK_ID) && Object.keys(bkPos.lv).length) markDirty(BK_ID);
+  if (!remoteIds.has(MOT_ID) && motHasData()) markDirty(MOT_ID);
   bvRender();
   vRenderDecks();
   renderStats();
@@ -2989,6 +3071,7 @@ function plClaudePrompt(kind) {
 }
 function renderPlan() {
   if (!$('planList')) return;
+  try { motRender(); } catch {}
   const { tasks, c, sunday } = plTasks(), done = plDone(), host = $('planList'); host.innerHTML = '';
   const names = ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat'], d = new Date(dayStart() + 12 * 36e5);
   $('planDay').textContent = `${d.getMonth() + 1}. ${d.getDate()}., ${names[d.getDay()]}` + (sunday ? ' – pihenőnap: nincs új mondat' : '');
@@ -3258,7 +3341,7 @@ function updateRateLabels() {
   if (!sess || !sess.items[sess.pos]) return;
   if (sess.practice) { document.querySelectorAll('[data-rate]').forEach(b => { b.querySelector('small').textContent = b.dataset.rate === 'again' ? 'újra előjön' : 'csak gyakorlás'; }); return; }
   const it = sess.items[sess.pos], now = Date.now(), old = getProg(it.slug).cards[it.k], ctx = rateCtx();
-  document.querySelectorAll('[data-rate]').forEach(b => { b.querySelector('small').textContent = describeDue(schedule(old, b.dataset.rate, now, ctx).card, now); });
+  document.querySelectorAll('[data-rate]').forEach(b => { b.querySelector('small').textContent = describeDue(schedule(old, b.dataset.rate, now, { ...ctx, preview: true }).card, now); });
 }
 $('hideAnswer').onclick = () => { $('answrap').classList.add('hidden'); $('show').classList.remove('hidden'); };
 $('qAudio').onclick = () => play(qLang());
@@ -5134,6 +5217,7 @@ function drillKor(it) {
     if (redo.length) h += `<p>Ezeket most újra végigvesszük (1–5. lépés), aztán ${it.final ? '<b>újra jön a záró körkérdezés</b>' : 'a következő körkérdezésben visszajönnek'}:</p><ul>${redo.map(w => `<li>${bzEsc(w.hu)} – <i>${bzEsc(w.it)}</i></li>`).join('')}</ul>`;
     else if (it.group) h += `<p>${it.gno < it.gtot ? `Ez a csoport kész! Jön a következő csoport (${it.gno + 1}/${it.gtot}).` : 'Az utolsó csoport is kész!'}</p>`;
     else if (it.final) h += `<p>${it.big ? 'Az <b>egész sziget</b> ment a nagy záró körben – ez a sziget kész!' : 'A mai adag minden mondata ment a körkérdezésben – a mai bevésés kész.'}</p>`;
+    if (it.final && it.big && !redo.length) try { h += motAward((it.list.find(y => y && y.slug) || {}).slug || (current && current.slug)); } catch {}
     h += `<div class="center"><button id="drKorNext">${redo.length ? 'Újra bevésem →' : (it.group ? (it.gno < it.gtot ? 'Következő csoport →' : 'Tovább →') : it.final ? 'A kör befejezése' : 'Tovább →')}</button></div>`;
     box.innerHTML = h;
     $('drKorNext').onclick = () => {
@@ -5305,15 +5389,15 @@ function wrShowInit() {
 function wrHold(v, again) {
   clearInterval(wrTimer);
   if (!v) { again(); return; }
-  const t0 = v.textContent, sec = wrShowSec();
+  const t0 = v.textContent, sec = wrShowSec(), pk = !!(wr && wr.items[wr.pos] && wr.items[wr.pos].mode === 'pick');
   const box = document.createElement('div'); box.className = 'wr-again';
-  const b = document.createElement('button'); b.className = 'alt'; b.textContent = '✍️ Újra írom'; box.append(b); v.after(box);
+  const b = document.createElement('button'); b.className = 'alt'; b.textContent = wr && wr.items[wr.pos] && wr.items[wr.pos].mode === 'pick' ? '⚖️ Újra választok' : '✍️ Újra írom'; box.append(b); v.after(box);
   let done = false;
   const fin = () => { if (done) return; done = true; clearInterval(wrTimer); box.remove(); again(); };
   b.onclick = fin;
   if (sec === 'tap') { v.textContent = t0 + ' Nézd meg nyugodtan, aztán koppints: „Újra írom”.'; return; }
-  let left = Number(sec) || 10; v.textContent = `${t0} Újra írhatod: ${left} mp`;
-  wrTimer = setInterval(() => { if (!v.isConnected) { clearInterval(wrTimer); return; } left--; v.textContent = `${t0} Újra írhatod: ${left} mp`; if (left <= 0) fin(); }, 1000);
+  let left = Number(sec) || 10; v.textContent = `${t0} ${pk ? 'Újra választhatsz:' : 'Újra írhatod:'} ${left} mp`;
+  wrTimer = setInterval(() => { if (!v.isConnected) { clearInterval(wrTimer); return; } left--; v.textContent = `${t0} ${pk ? 'Újra választhatsz:' : 'Újra írhatod:'} ${left} mp`; if (left <= 0) fin(); }, 1000);
 }
 const wrEsc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function wrSaveSet() { saveJSON(WR_SET_KEY, { src: $('wrSrc').value, prompt: $('wrPrompt').value, count: $('wrCount').value, shuffle: $('wrShuffle').checked, srs: $('wrSrs').checked }); }
@@ -5390,7 +5474,7 @@ async function wrStart() { try { useTrack('scrivi'); } catch {}
     if (!items.length) { $('wrStatus').textContent = WR_SRC_EMPTY[$('wrSrc').value] || 'Nincs mondat ehhez a választáshoz.'; return; }
     if ($('wrShuffle').checked) items = bvShuffle(items);
     const cnt = Number($('wrCount').value) || 0; if (cnt) items = items.slice(0, cnt);
-    const pm = $('wrPrompt').value, modes = ['hu', 'ear', 'earhu', 'gap', 'gapg', 'order'];
+    const pm = $('wrPrompt').value, modes = ['hu', 'ear', 'earhu', 'gap', 'gapg', 'order', 'pick'];
     wr = { items: items.map(x => { let m = pm === 'mix' ? modes[Math.floor(Math.random() * modes.length)] : pm; const g = m === 'gapg'; if (g) m = 'gap'; return { ...x, mode: m, gramGap: g }; }), pos: 0, srs: $('wrSrs').checked, res: new Map(), srsN: 0, src: $('wrSrc').value };
     $('wrStatus').textContent = ''; $('wrSetup').classList.add('hidden'); $('wrRun').classList.remove('hidden');
     wrRender();
@@ -5419,13 +5503,19 @@ function wrRender() {
   if (wr.pos >= wr.items.length) return wrEnd();
   const it = wr.items[wr.pos], host = $('wrRun'), total = wr.items.length;
   const st = wr.res.get(wrKey(it)) || { tries: 0, hint: 0, first: null }; wr.res.set(wrKey(it), st);
-  st.hint = 0; it.gap = it.mode === 'gap' ? (it.gap || wrMakeGaps(it.it, it.gramGap)) : null;
+  st.hint = 0; it._sel = null;
+  if (it.mode === 'pick' && !it.pick) { try { it.pick = wrMakePick(it); } catch {} if (!it.pick) { it.mode = 'gap'; it.gramGap = true; } }
+  it.gap = it.mode === 'gap' ? (it.gap || wrMakeGaps(it.it, it.gramGap)) : null;
   const ear = it.mode === 'ear' || it.mode === 'earhu', showHu = it.mode !== 'ear';
-  const label = { order: '🔀 Rakd sorba a szavakat (koppints rájuk)', hu: '🇭🇺 Írd le angolul', ear: '🎧 Hallgasd meg, és írd le', earhu: '🎧 Hallgasd meg, és írd le', gap: '🧩 Írd be a hiányzó szavakat' }[it.mode];
+  const label = { pick: '⚖️ Melyik alak a helyes?', order: '🔀 Rakd sorba a szavakat (koppints rájuk)', hu: '🇭🇺 Írd le angolul', ear: '🎧 Hallgasd meg, és írd le', earhu: '🎧 Hallgasd meg, és írd le', gap: '🧩 Írd be a hiányzó szavakat' }[it.mode];
   let body = `<div class="muted" style="display:flex;justify-content:space-between"><span>${wr.pos + 1} / ${total}${it.again ? ' · 🔁 még egyszer' : ''}</span><span>${wrEsc(niceName(it.slug))}</span></div><div class="wr-bar"><i style="width:${Math.round(wr.pos / total * 100)}%"></i></div>`;
   body += `<p class="wr-sub">${label}</p>`;
   if (showHu) body += `<div class="wr-q">${wrEsc(it.hu)}</div>`; else body += `<div class="wr-q">🎧</div>`;
-  if (it.mode === 'gap') {
+  if (it.mode === 'pick') {
+    const { parts, i: pi, opts } = it.pick;
+    body += '<div class="wr-gap">' + parts.map((w, i) => { if (i !== pi) return wrEsc(w); const [a, , z] = wrSplitWord(w); return `${wrEsc(a)}<span class="wr-blank" id="wrBlank">…</span>${wrEsc(z)}`; }).join('') + '</div>';
+    body += `<div class="wr-pick">${opts.map((o, k) => `<button type="button" class="alt" data-pk="${k}">${wrEsc(o)}</button>`).join('')}</div>`;
+  } else if (it.mode === 'gap') {
     const { parts, gaps } = it.gap;
     body += '<div class="wr-gap">' + parts.map((w, i) => { if (!gaps.includes(i)) return wrEsc(w); const [a, core, z] = wrSplitWord(w); return `${wrEsc(a)}<input data-g="${i}" style="width:${Math.max(3, core.length) + 1}ch" size="${Math.max(3, core.length)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">${wrEsc(z)}`; }).join('') + '</div>';
   } else { if (it.mode === 'order') body += wrOrderHTML(it); body += `<textarea class="vtype grow" rows="2" id="wrIn" placeholder="Írd le angolul…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea>`; }
@@ -5438,6 +5528,7 @@ function wrRender() {
   $('wrHelp').onclick = () => {
     st.hint++;
     const h = $('wrHint');
+    if (it.mode === 'pick') { const pp = wrPickPts(it)[0]; h.textContent = pp ? '📐 ' + pp.t : 'Figyelj a mondat többi szavára: nem, szám, idő – és arra, ki kinek.'; $('wrHelp').disabled = true; return; }
     if (it.mode === 'gap') { h.textContent = 'Kezdőbetűk: ' + it.gap.gaps.map(i => { const c = wrSplitWord(it.gap.parts[i])[1]; return c.slice(0, st.hint >= 2 ? 2 : 1) + '…'; }).join('  ·  '); return; }
     if (st.hint === 1) h.textContent = bvHint(it.it);
     else { const w = it.it.split(/\s+/); h.textContent = w.slice(0, Math.ceil(w.length / 2)).join(' ') + ' …'; $('wrHelp').disabled = true; }
@@ -5447,8 +5538,9 @@ function wrRender() {
   $('wrQuit').onclick = () => wrEnd(true);
   const enter = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!$('wrChk').disabled) wrCheck(it, st, false); } };
   if (it.mode === 'gap') inputs().forEach((x, k, all) => { x.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && k < all.length - 1 && !x.value.trim()) return; enter(e); }; });
-  else { $('wrIn').onkeydown = enter; $('wrIn').oninput = () => { try { growTA($('wrIn')); } catch {} }; }
+  else if ($('wrIn')) { $('wrIn').onkeydown = enter; $('wrIn').oninput = () => { try { growTA($('wrIn')); } catch {} }; }
   if (it.mode === 'order') wrOrderWire(it);
+  if (it.mode === 'pick') { $('wrChk').classList.add('hidden'); host.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { if (b.disabled) return; it._sel = it.pick.opts[+b.dataset.pk]; wrCheck(it, st, false); }); }
   setTimeout(() => { try { first.focus(); } catch {} }, 50);
   if (ear) play();
 }
@@ -5466,6 +5558,14 @@ function wrOrderWire(it) {
   const obs = new MutationObserver(() => { if ($('wrRes') && /újra/.test($('wrRes').textContent)) { used.length = 0; sync(); } }); try { obs.observe($('wrRes'), { childList: true, subtree: true }); } catch {}
 }
 function wrGrade(it) {
+  if (it.mode === 'pick') {
+    if (!it._sel) return { empty: true };
+    const good = it._sel === it.pick.ok;
+    $('wrRun').querySelectorAll('[data-pk]').forEach(b => { const me = it.pick.opts[+b.dataset.pk] === it._sel; b.classList.toggle('ok', good && me); b.classList.toggle('bad', !good && me); });
+    if (good && $('wrBlank')) $('wrBlank').textContent = it.pick.ok;
+    const pp = wrPickPts(it)[0];
+    return { good, perfect: good, pct: good ? 1 : 0, html: `<div><span class="muted">Helyesen: </span>${wrEsc(it.it)}</div>` + (pp ? `<div class="gm-pt hit"><b>📐 ${wrEsc(pp.t)}</b><br>${wrEsc(pp.d)}</div>` : '') };
+  }
   if (it.mode === 'gap') {
     let ok = 0, acc = 0; const all = [...$('wrRun').querySelectorAll('[data-g]')];
     for (const inp of all) {
@@ -5490,7 +5590,7 @@ function wrCheck(it, st, giveUp) {
     st.first = g.good ? (st.hint ? 'hint' : g.perfect ? 'perfect' : 'acc') : 'bad'; st.pct = g.pct;
     if (wr.srs) { const v = g.good ? (st.hint ? 'hard' : 'good') : g.pct >= 0.7 ? 'hard' : 'again'; if (wrApplySrs(it, v)) wr.srsN++; }
   }
-  const res = $('wrRes'), lock = on => { ['wrChk', 'wrHelp', 'wrGive'].forEach(id => { const b = $(id); if (b) b.disabled = on; }); const t = $('wrIn'); if (t) t.disabled = on; $('wrRun').querySelectorAll('[data-g]').forEach(x => { x.disabled = on; }); };
+  const res = $('wrRes'), lock = on => { ['wrChk', 'wrHelp', 'wrGive'].forEach(id => { const b = $(id); if (b) b.disabled = on; }); $('wrRun').querySelectorAll('[data-pk]').forEach(b => { b.disabled = on; }); const t = $('wrIn'); if (t) t.disabled = on; $('wrRun').querySelectorAll('[data-g]').forEach(x => { x.disabled = on; }); };
   if (g.good) {
     if (st.first !== 'bad' && !it.again) wrMarkWrong(it, false);
     res.innerHTML = `<div class="verdict">${g.perfect ? '✓ Hibátlan!' : '≈ Jó – csak ékezet tér el.'}</div>` + g.html + `<div class="cc-line">🎨 ${ccH(it.it)}</div>` + (it.mode === 'ear' ? `<div class="muted">${wrEsc(it.hu)}</div>` : '') + '<div class="center"><button id="wrNext">Következő →</button></div>';
@@ -5499,12 +5599,13 @@ function wrCheck(it, st, giveUp) {
   }
   wrMarkWrong(it, true);
   if (!st.requeued) { st.requeued = true; wr.items.push({ ...it, again: true, gap: null, mode: it.mode }); }
-  res.innerHTML = `<div class="verdict">${giveUp ? 'Itt a megoldás – jegyezd meg.' : `${Math.round(g.pct * 100)}% – nézd meg a hibát.`}</div>` + g.html + `<div class="cc-line">🎨 ${ccH(it.it)}</div>` + (it.mode === 'ear' ? `<div class="muted">${wrEsc(it.hu)}</div>` : '');
+  res.innerHTML = `<div class="verdict">${giveUp ? 'Itt a megoldás – jegyezd meg.' : it.mode === 'pick' ? '✗ Nem ez az alak – nézd meg a helyeset.' : `${Math.round(g.pct * 100)}% – nézd meg a hibát.`}</div>` + g.html + `<div class="cc-line">🎨 ${ccH(it.it)}</div>` + (it.mode === 'ear' ? `<div class="muted">${wrEsc(it.hu)}</div>` : '');
   lock(true);
   wrHold(res.querySelector('.verdict'), () => {
-    lock(false); res.innerHTML = '<div class="verdict">Most írd le újra.</div>';
+    lock(false); res.innerHTML = `<div class="verdict">${it.mode === 'pick' ? 'Most válaszd ki újra.' : 'Most írd le újra.'}</div>`;
+    if (it.mode === 'pick') { it._sel = null; $('wrRun').querySelectorAll('[data-pk]').forEach(b => b.classList.remove('ok', 'bad')); }
     if (it.mode === 'gap') $('wrRun').querySelectorAll('[data-g]').forEach(x => { x.value = ''; x.classList.remove('ok', 'acc', 'bad'); });
-    else { $('wrIn').value = ''; $('wrIn').style.height = ''; }
+    else if ($('wrIn')) { $('wrIn').value = ''; $('wrIn').style.height = ''; }
     try { ($('wrIn') || $('wrRun').querySelector('[data-g]')).focus(); } catch {}
   });
 }
@@ -5524,6 +5625,7 @@ function wrApplySrs(it, v) {
 function wrEnd(early) {
   clearInterval(wrTimer); try { bvStopAudio(); } catch {}
   if (!wr) return;
+  const ydayRun = wr.src === 'yday'; if (ydayRun && !early) try { smSet('yday', studyDay()); } catch {}
   const seen = [...wr.res.entries()].filter(([, s]) => s.first !== null), n = seen.length;
   const perfect = seen.filter(([, s]) => s.first === 'perfect' || s.first === 'acc').length, hint = seen.filter(([, s]) => s.first === 'hint').length;
   const badKeys = new Set(seen.filter(([, s]) => s.first === 'bad').map(([k]) => k));
@@ -5536,6 +5638,7 @@ function wrEnd(early) {
     <div class="center">${bad.length ? '<button class="alt" id="wrToBv">📌 A hibás mondatok a Bevésésbe</button>' : ''}<button id="wrAgain">✍️ Új kör</button></div>`;
   if (bad.length) $('wrToBv').onclick = () => { let a = 0; try { a = bvAdd(bad.map(x => ({ slug: x.slug, n: x.n, hu: x.hu, it: x.it }))).added; } catch {} const b = $('wrToBv'); b.disabled = true; b.textContent = a ? `📌 ${a} mondat bekerült a Bevésésbe` : '📌 Ezek már a Bevésésben vannak'; };
   $('wrAgain').onclick = () => { wr = null; host.classList.add('hidden'); $('wrSetup').classList.remove('hidden'); wrFill(); };
+  if (ydayRun) { const bb = document.createElement('button'); bb.textContent = '🚀 Vissza az Okos tanuláshoz'; bb.onclick = () => { host.classList.add('hidden'); $('wrSetup').classList.remove('hidden'); try { wrFill(); } catch {} document.querySelector('#tabs [data-tab="terv"]').click(); try { smRender(); $('smCard').scrollIntoView({ block: 'start' }); } catch {} }; $('wrAgain').parentNode.prepend(bb); try { smRender(); } catch {} }
   try { renderStats(); loadDailyReview(); renderHard(); } catch {}
   wr = null;
 }
@@ -6707,7 +6810,7 @@ function bkClose() { bkStop(); try { if (typeof mixMeta !== 'undefined' && mixMe
 // ============================================================
 // 📘 HASZNÁLATI ÚTMUTATÓ (V87)
 // ============================================================
-const GU_HTML = "<h2>Mi ez az app?</h2>\n<p>A Sayback Island egy telefonon és gépen is használható nyelvtanuló app: <strong>egész mondatokat</strong> tanulsz vele, anyanyelvi hanggal, kis „nyelvi szigetekben” (egy-egy témához tartozó mondatcsomagokban, pl. étterem, orvos, múzeum).</p>\n<ul>\n<li><strong>Sayback Italiano</strong> – olasz–magyar (a repó főoldalán).</li>\n<li><strong>Sayback English</strong> – angol–magyar (az <code>angol</code> mappában). Ugyanígy működik, csak a fülek angolul vannak (STUDY, REVIEW, LISTEN, READ, WRITE, ISLANDS, SETTINGS).</li>\n</ul>\n<p>A módszer lényege: az új mondatokat lépésenként <strong>bevésed</strong>, utána az app pont akkor kérdezi vissza őket, amikor már kezdenéd elfelejteni (<strong>ismétlés</strong>), közben <strong>hallgatod</strong>, <strong>olvasod</strong> és <strong>leírod</strong> őket. Napi 20–40 perc elég.</p>\n<h2>Első lépések</h2>\n<ol>\n<li><strong>Megnyitás:</strong> böngészőben nyisd meg az app címét (olasz: <code>https://videkfejleszteskft-netizen.github.io/nyelvtanul-/</code>, angol: ugyanez + <code>angol/</code>).</li>\n<li><strong>Telepítés a telefonra</strong> (így úgy működik, mint egy igazi app, internet nélkül is):<ul>\n<li>Android (Chrome): ⋮ menü → <em>Hozzáadás a kezdőképernyőhöz</em> / <em>Alkalmazás telepítése</em>.</li>\n<li>iPhone (Safari): Megosztás gomb → <em>Főképernyőhöz adás</em>.</li>\n</ul>\n</li>\n<li><strong>Bemutató:</strong> az első indításkor 3 rövid kártya mutatja be az appot. Később a SISTEMA fülön a <em>▶ Bemutató újra</em> gombbal visszahozhatod.</li>\n<li><strong>Bejelentkezés</strong> (SISTEMA fül): e-mail címmel. Bejelentkezve a haladásod, a szigetek és az olvasási hely a felhőbe mentődik, így telefonon és gépen ugyanott folytatod. Bejelentkezés nélkül is működik, de akkor minden csak azon az egy eszközön marad.</li>\n<li><strong>Szigetek letöltése:</strong> az ISOLE fülön a szigeteket egyszer meg kell nyitni (vagy a mappát <em>Mappa letöltése offline</em> gombbal letölteni) – utána internet nélkül is megy.</li>\n</ol>\n<p>Minden fül tetején van egy <strong>? Súgó</strong> gomb: röviden elmondja, mi az, miért jó és hogyan használd.</p>\n<h2>A fülek</h2>\n<p>A fülek balról jobbra a napi ajánlott sorrendben állnak. Telefonon lent, gépen fent látod őket; a SISTEMA telefonon a fejléc fogaskerék gombja.</p>\n<table>\n<thead>\n<tr>\n<th>Fül (olasz / angol)</th>\n<th>Magyarul</th>\n<th>Mire való?</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>STUDIO / STUDY</td>\n<td>tanulás</td>\n<td>A mai terv és a 🚀 Okos tanulás: itt tanulod az új mondatokat. Ezzel kezdj.</td>\n</tr>\n<tr>\n<td>RIPASSO / REVIEW</td>\n<td>ismétlés</td>\n<td>A már megtanult mondatok, amelyek ma esedékesek.</td>\n</tr>\n<tr>\n<td>ASCOLTA / LISTEN</td>\n<td>hallgatás</td>\n<td>Hanganyag a mondataidból (pl. séta, autó, főzés közben).</td>\n</tr>\n<tr>\n<td>LEGGI / READ</td>\n<td>olvasás</td>\n<td>Olvasókönyv hangoskönyvként, és a kétnyelvű olvasó.</td>\n</tr>\n<tr>\n<td>SCRIVI / WRITE</td>\n<td>írás</td>\n<td>Írásgyakorlás fejből, és a „Hogyan mondjam?” segéd.</td>\n</tr>\n<tr>\n<td>ISOLE / ISLANDS</td>\n<td>szigetek</td>\n<td>Az összes sziget, mappákban; megnyitás, gyakorlás, feltöltés.</td>\n</tr>\n<tr>\n<td>SISTEMA / SETTINGS</td>\n<td>beállítások</td>\n<td>Bejelentkezés, napi mennyiség, emlékeztető, statisztika.</td>\n</tr>\n</tbody>\n</table>\n<h2>Egy tanulós nap lépésről lépésre</h2>\n<p>Egy átlagos nap kb. 30 perc. Ha kevés az időd, az 1. és a 3. lépés a legfontosabb.</p>\n<ol>\n<li><strong>STUDIO → 🚀 Okos tanulás:</strong> válaszd ki a szigetet, és nyomd meg a <em>Bevésés</em> gombot. Az új mondatokat 3-as csoportokban tanulod meg (részletesen lent).</li>\n<li><strong>STUDIO → 🌅 Ráhangolódás</strong> (nem kötelező, 2 perc): légzés és 5 tegnapi mondat felidézése – jó bemelegítés a bevésés előtt.</li>\n<li><strong>RIPASSO:</strong> vedd át a ma esedékes ismétléseket. Itt csak a már megtanult mondatok vannak.</li>\n<li><strong>ASCOLTA:</strong> készíts hanganyagot a „Mai ismétlések” vagy „A ma tanult új mondatok” forrásból, és hallgasd séta, főzés közben. Mondd ki hangosan a mondatot a szünetben, mielőtt meghallanád.</li>\n<li><strong>LEGGI:</strong> olvass egy fejezetet az olvasókönyvből – hangoskönyvként is.</li>\n<li><strong>SCRIVI</strong> (ha van időd): írd le fejből a mai mondatokat.</li>\n</ol>\n<p>A fejlécben a 🔥 a tanulós napok sorozatát, a 🎯 a napi pontjaidat mutatja. Ha csak 2 perced van: STUDIO → <em>⚡ Csak 2 percem van – mini-nap</em>, így sem szakad meg a sorozat.</p>\n<h2>Okos tanulás és bevésés</h2>\n<p>Az új mondatok mindig az Okos tanulásban jönnek, <strong>3-as csoportokban</strong>: a maradék 1–2 mondat az utolsó csoporthoz kerül (pl. 11 mondat = 3 + 3 + 5). A következő csoport csak akkor jön, ha az előző minden mondata ment.</p>\n<p><strong>Minden mondat 5 lépésben:</strong></p>\n<ol>\n<li><strong>Hallás + árnyékolás:</strong> a mondat 3-szor szól, te halkan vele együtt mondod.</li>\n<li><strong>Kezdőbetűkkel:</strong> csak a szavak első betűit látod, ebből mondod ki az egészet.</li>\n<li><strong>Fejből:</strong> a magyar mondatból hangosan kimondod, aztán felfeded és ellenőrzöd.</li>\n<li><strong>Leírás:</strong> begépeled; hiba után megmutatja a helyeset, és újra leírod.</li>\n<li><strong>Ellenőrzés + értékelés:</strong> jelzed, mennyire ment (a gombok jelentése a következő részben).</li>\n</ol>\n<p><strong>A csoport végén:</strong></p>\n<ul>\n<li>a beállított számú <strong>írás</strong> (1×, 3× vagy 5× helyesen), szétszórva;</li>\n<li><strong>csoport záró kör:</strong> a magyarból fejből mondod a mondatokat. Ha egy mondat kétszer egymás után sem megy, „makacs”: újra végigveszed az 1–5. lépésen, vagy 3 kör után átugorhatod (a következő tanulásnál visszajön);</li>\n<li>a sziget végén <strong>🏁 nagy záró kör</strong> az egész szigetre.</li>\n</ul>\n<p>A fejléc mutatja, hol tartasz (pl. „1/2. csoport · 2. mondat a 3-ból”). Ha közben abbahagyod, az app megjegyzi: legközelebb onnan folytatja, és a félkész csoport kész mondatai a záró körbe kerülnek. A <em>🖼️ Kép is</em> kapcsolóval a mondathoz tartozó kép is látszik, ha van.</p>\n<p><strong>📐 Nyelvtani kapaszkodók:</strong> az Okos tanulás kártyán, a lépések alatt 3–5 rövid pont a sziget legfontosabb szerkezeteiről (pl. „Mi fa male / Mi fanno male”). Érdemes egyszer átfutni a bevésés előtt. Az ISOLE fülön a sziget sorában a <em>📐 Nyelvtan</em> gomb ugyanezt mutatja.</p>\n<h2>Ismétlés (RIPASSO) és az értékelés</h2>\n<p>A RIPASSO fülön szigetenként látod, hány mondat esedékes ma; az <em>Indítás</em> gombbal egy szigetet, a <em>Minden esedékes</em> gombbal az összeset veheted át. Itt csak a már megtanult mondatok vannak – az újak az Okos tanulásba valók.</p>\n<p>Minden mondatnál: nézd a magyart, <strong>mondd ki hangosan</strong>, aztán <em>Felfedés</em>, és őszintén értékeld. Az értékelés dönti el, mikor jön újra:</p>\n<table>\n<thead>\n<tr>\n<th>Gomb</th>\n<th>Mikor nyomd?</th>\n<th>Mikor jön újra?</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Nem ment</td>\n<td>Nem jutott eszedbe, vagy sok hibával.</td>\n<td>Még ma, a kör végén.</td>\n</tr>\n<tr>\n<td>Nehéz</td>\n<td>Kijött, de akadozva, gondolkodva.</td>\n<td>Hamar, pár nap múlva.</td>\n</tr>\n<tr>\n<td>Jól ment</td>\n<td>Kis gondolkodás után helyesen.</td>\n<td>Egyre ritkábban (napok, hetek).</td>\n</tr>\n<tr>\n<td>Könnyű</td>\n<td>Azonnal, gondolkodás nélkül.</td>\n<td>Még ritkábban.</td>\n</tr>\n</tbody>\n</table>\n<p><strong>❓ Miért így?</strong> – a válasz felfedése után ezzel a gombbal megnézheted, melyik nyelvtani pont vonatkozik az adott mondatra (kiemelve). Ha egyik sem, a <em>📋 Kérdezd a Claude-ot</em> gomb kimásol egy rövid kérdést, amit a Claude-ba illesztve 2–3 mondatos magyarázatot kapsz.</p>\n<p>Az ismétléseket ne hagyd felgyűlni: ha sok az esedékes, az app (Adósságfék) kevesebb új mondatot ad, amíg le nem dolgozod őket.</p>\n<h2>Hallgatás (ASCOLTA)</h2>\n<p>Az ASCOLTA a mondataidból hanganyagot készít, amit képernyő nélkül is hallgathatsz (zárolt telefonnal is szól, fülhallgatóval is vezérelhető).</p>\n<ol>\n<li><strong>Miből?</strong> – a leggyakoribbak:<ul>\n<li><em>A ma tanult új mondatok</em> – este elkészítve, másnap reggel hallgatva;</li>\n<li><em>Mai ismétlések</em> – a ma már átvett + a még esedékes mondatok (a még meg nem tanult újak nincsenek benne: azokat előbb az Okos tanulásban vésd be);</li>\n<li><em>A mai lecke</em>, <em>Nehéz mondataim</em>, vagy több sziget / mappa.</li>\n</ul>\n</li>\n<li><strong>Beállítások:</strong> irány (magyar → idegen nyelv ajánlott), szünet a mondatok között, ismétlések száma, hullámzó / térbeli hang (kísérleti).</li>\n<li><strong>Készítés:</strong> a gombra kattintva elkészül, és a lejátszó a STUDIO fül tetején is megjelenik. Le is töltheted MP3-ban.</li>\n</ol>\n<p><strong>Így hallgasd:</strong> a magyar mondat utáni szünetben mondd ki hangosan, mielőtt meghallanád – ez sokkal többet ér, mint a puszta hallgatás. A hallgatott percek belekerülnek a napi pontjaidba.</p>\n<h2>Olvasás (LEGGI)</h2>\n<p><strong>📖 Olvasókönyv</strong> – egy folytatásos krimi a szintednek megfelelő szókincsből (kb. 95% ismert szó), hangoskönyvként is.</p>\n<ul>\n<li>A kártyán látod a fejezeteket és azt, hol tartasz; <em>▶ Olvasás folytatása</em> nyitja meg.</li>\n<li><strong>▶ Felolvasás:</strong> a felolvasott mondat sárgán világít, és a szöveg magától görget. Egy mondatra koppintva onnan olvas tovább; ⏮ / ⏭ mondatot léptet.</li>\n<li><strong>Mód:</strong> <em>Folyamatos</em> (mint egy hangoskönyv) vagy <em>Árnyékolás</em> – minden mondat után szünet (1–3 mp vagy a mondat hosszának megfelelő), hogy hangosan utánamondd. A <em>2×</em> kapcsolóval minden mondat kétszer szól.</li>\n<li><strong>Tempó:</strong> 0,6×–1,25×. <strong>A− / A+:</strong> betűméret.</li>\n<li><strong>🇭🇺 gomb:</strong> a magyar fordítás koppintásra / soha / mindig a mondat alatt látszik.</li>\n<li>A <strong>pontozottan aláhúzott</strong> szavak újak: koppints rájuk a jelentésért, kiejtésért és emlékeztetőért.</li>\n<li>A fejezet végén: az új szavak listája (egy gombbal a Szótanulóba) és kérdések – válaszolj rájuk hangosan, fejből.</li>\n<li>A lejátszás alatt a fülhallgató gombjaival is megállíthatod, és a lejátszási idő a zárolt képernyőn is látszik.</li>\n</ul>\n<p><strong>📚 Kétnyelvű olvasó</strong> – bármilyen kétnyelvű könyv, amit a GitHub <code>konyvek</code> mappájába feltöltenek. Mondatpáronként lapozol (gomb, oldalra húzás vagy nyilak), a magyar elrejthető, a 🔊 felolvassa a mondatot, a 📌 a Bevésésbe teszi.</p>\n<h2>Írás (SCRIVI)</h2>\n<ul>\n<li><strong>Írásgyakorlás:</strong> válaszd ki, miből gyakorolsz (pl. a mai mondatok, a nehéz mondatok, egy sziget) és milyen módon, majd a magyar mondatból írd le fejből az idegen nyelvűt. Hiba után megmutatja a helyeset, és újra leírod. Kapcsolóval az esedékes mondatoknál ismétlésnek is számíthat.</li>\n<li><strong>🧩 Nyelvtani hézag:</strong> a mondatból épp az ige, a névelő vagy az elöljáró hiányzik – ezekre figyelsz.</li>\n<li><strong>🔀 Szórend:</strong> a mondat szavai összekeverve jelennek meg; koppints rájuk a helyes sorrendben (gépelés nélkül, telefonon is kényelmes). A <em>↩ Visszavonás</em> az utolsó szót veszi vissza.</li>\n<li><strong>💬 Hogyan mondjam?</strong> (a fül alján): írd le magyarul, amit mondani szeretnél → <em>Kérés másolása</em> → illeszd be a Claude-ba → a választ másold vissza. 4 természetes változatot kapsz (baráti, udvarias, hétköznapi, választékos), meghallgathatod őket.</li>\n</ul>\n<p>Tipp: az írás lassabb, de pontosabb felidézés – így rögzülnek a névelők, a végződések és az ékezetek.</p>\n<h2>Szigetek (ISOLE)</h2>\n<p>Itt van az összes sziget, mappákba rendezve (pl. „06D · Turista az orvosnál és a gyógyszertárban”). Minden sziget sorában látod, hány mondatot gyakoroltál, mennyi rögzült és mennyi esedékes.</p>\n<ul>\n<li><strong>Megnyitás:</strong> a szigetet a beállított tanulási módban indítja. (A napi tanuláshoz inkább a STUDIO → Okos tanulást használd.)</li>\n<li><strong>🔁 Gyakorlás:</strong> a már tanult szigetet bármikor újra végigveheted; ez nem módosítja az ismétlési rendet.</li>\n<li><strong>Mappa és átnevezés:</strong> a legördülővel másik mappába teheted a szigetet; az <em>Átnevezés</em> csak a megjelenített nevet változtatja.</li>\n<li><strong>Törlés:</strong> a szigetet és a haladását is törli – ezt csak akkor nyomd meg, ha biztos vagy benne.</li>\n<li><strong>Új sziget feltöltése:</strong> a fül alján egy szövegfájl (<code>magyar mondat - idegen nyelvű mondat</code> soronként) és a hozzá tartozó hangfájlok; mappát vagy ZIP-et is feltölthetsz egyszerre.</li>\n</ul>\n<h2>Beállítások (SISTEMA)</h2>\n<table>\n<thead>\n<tr>\n<th>Beállítás</th>\n<th>Mit csinál?</th>\n<th>Javaslat</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Bejelentkezés</td>\n<td>A haladás a felhőbe mentődik, minden eszközön ugyanott tartasz.</td>\n<td>Mindig légy bejelentkezve.</td>\n</tr>\n<tr>\n<td>Új mondat naponta</td>\n<td>Hány új mondatot ad az Okos tanulás egy nap.</td>\n<td>10–20</td>\n</tr>\n<tr>\n<td>Írás 1× / 3× / 5×</td>\n<td>Hányszor kell helyesen leírni egy új mondatot.</td>\n<td>3×</td>\n</tr>\n<tr>\n<td>Adósságfék</td>\n<td>Ha sok az esedékes ismétlés, kevesebb új mondat jön.</td>\n<td>100 esedékes</td>\n</tr>\n<tr>\n<td>🔔 Napi emlékeztető</td>\n<td>Értesítést küld a telefonra, amíg nincs meg a napi cél (kedves, poénos vagy szigorú).</td>\n<td>Reggel 8-ra</td>\n</tr>\n<tr>\n<td>🎨 Színkódolás</td>\n<td>Ige kék, főnév barna, névelő zöld, elöljáró piros, névmás bíbor.</td>\n<td>Bekapcsolva</td>\n</tr>\n<tr>\n<td>🖼️ Képek</td>\n<td>Kép a kártyán: kép + magyar, csak kép, vagy ki.</td>\n<td>Kép + magyar</td>\n</tr>\n<tr>\n<td>Hangsebesség</td>\n<td>A magyar és az idegen nyelvű hang tempója.</td>\n<td>1×</td>\n</tr>\n</tbody>\n</table>\n<p>A SISTEMA alján a statisztikát (hőtérkép, sorozat) is látod, és itt van a <em>▶ Bemutató újra</em> gomb.</p>\n<h2>Tippek és gyakori kérdések</h2>\n<ul>\n<li><strong>Mindig mondd ki hangosan</strong> a mondatot, mielőtt felfednéd vagy meghallanád. A néma „tudom” nem elég.</li>\n<li><strong>Inkább naponta 20 perc</strong>, mint hetente egyszer 2 óra.</li>\n<li><strong>Előbb bevésés, utána hallgatás:</strong> az új mondatokat előbb az Okos tanulásban vedd át, csak utána hallgasd.</li>\n<li><strong>Őszintén értékelj:</strong> ha csak akadozva ment, nyomd a <em>Nehéz</em>-et – így jön vissza időben.</li>\n<li><strong>Nem frissül az app?</strong> Gépen Ctrl+Shift+R (akár kétszer), telefonon zárd be teljesen az appot és nyisd meg újra. A verziószám a fejléc jobb alsó sarkában látszik.</li>\n<li><strong>Nem szól a hang?</strong> Nézd meg, nincs-e némítva a telefon, és koppints egyszer a képernyőre – a telefon csak érintés után enged hangot lejátszani.</li>\n<li><strong>Internet nélkül:</strong> a már megnyitott szigetek és az app is működik; a felhőmentés ilyenkor később történik meg.</li>\n<li><strong>Elvesz a haladásom?</strong> Bejelentkezve nem: minden a felhőben van. Bejelentkezés nélkül a böngészőadatok törlése mindent töröl.</li>\n</ul>";
+const GU_HTML = "<h2>Mi ez az app?</h2>\n<p>A Sayback Island egy telefonon és gépen is használható nyelvtanuló app: <strong>egész mondatokat</strong> tanulsz vele, anyanyelvi hanggal, kis „nyelvi szigetekben” (egy-egy témához tartozó mondatcsomagokban, pl. étterem, orvos, múzeum).</p>\n<ul>\n<li><strong>Sayback Italiano</strong> – olasz–magyar (a repó főoldalán).</li>\n<li><strong>Sayback English</strong> – angol–magyar (az <code>angol</code> mappában). Ugyanígy működik, csak a fülek angolul vannak (STUDY, REVIEW, LISTEN, READ, WRITE, ISLANDS, SETTINGS).</li>\n</ul>\n<p>A módszer lényege: az új mondatokat lépésenként <strong>bevésed</strong>, utána az app pont akkor kérdezi vissza őket, amikor már kezdenéd elfelejteni (<strong>ismétlés</strong>), közben <strong>hallgatod</strong>, <strong>olvasod</strong> és <strong>leírod</strong> őket. Napi 20–40 perc elég.</p>\n<h2>Első lépések</h2>\n<ol>\n<li><strong>Megnyitás:</strong> böngészőben nyisd meg az app címét (olasz: <code>https://videkfejleszteskft-netizen.github.io/nyelvtanul-/</code>, angol: ugyanez + <code>angol/</code>).</li>\n<li><strong>Telepítés a telefonra</strong> (így úgy működik, mint egy igazi app, internet nélkül is):<ul>\n<li>Android (Chrome): ⋮ menü → <em>Hozzáadás a kezdőképernyőhöz</em> / <em>Alkalmazás telepítése</em>.</li>\n<li>iPhone (Safari): Megosztás gomb → <em>Főképernyőhöz adás</em>.</li>\n</ul>\n</li>\n<li><strong>Bemutató:</strong> az első indításkor 3 rövid kártya mutatja be az appot. Később a SISTEMA fülön a <em>▶ Bemutató újra</em> gombbal visszahozhatod.</li>\n<li><strong>Bejelentkezés</strong> (SISTEMA fül): e-mail címmel. Bejelentkezve a haladásod, a szigetek és az olvasási hely a felhőbe mentődik, így telefonon és gépen ugyanott folytatod. Bejelentkezés nélkül is működik, de akkor minden csak azon az egy eszközön marad.</li>\n<li><strong>Szigetek letöltése:</strong> az ISOLE fülön a szigeteket egyszer meg kell nyitni (vagy a mappát <em>Mappa letöltése offline</em> gombbal letölteni) – utána internet nélkül is megy.</li>\n</ol>\n<p>Minden fül tetején van egy <strong>? Súgó</strong> gomb: röviden elmondja, mi az, miért jó és hogyan használd.</p>\n<h2>A fülek</h2>\n<p>A fülek balról jobbra a napi ajánlott sorrendben állnak. Telefonon lent, gépen fent látod őket; a SISTEMA telefonon a fejléc fogaskerék gombja.</p>\n<table>\n<thead>\n<tr>\n<th>Fül (olasz / angol)</th>\n<th>Magyarul</th>\n<th>Mire való?</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>STUDIO / STUDY</td>\n<td>tanulás</td>\n<td>A mai terv és a 🚀 Okos tanulás: itt tanulod az új mondatokat. Ezzel kezdj.</td>\n</tr>\n<tr>\n<td>RIPASSO / REVIEW</td>\n<td>ismétlés</td>\n<td>A már megtanult mondatok, amelyek ma esedékesek.</td>\n</tr>\n<tr>\n<td>ASCOLTA / LISTEN</td>\n<td>hallgatás</td>\n<td>Hanganyag a mondataidból (pl. séta, autó, főzés közben).</td>\n</tr>\n<tr>\n<td>LEGGI / READ</td>\n<td>olvasás</td>\n<td>Olvasókönyv hangoskönyvként, és a kétnyelvű olvasó.</td>\n</tr>\n<tr>\n<td>SCRIVI / WRITE</td>\n<td>írás</td>\n<td>Írásgyakorlás fejből, és a „Hogyan mondjam?” segéd.</td>\n</tr>\n<tr>\n<td>ISOLE / ISLANDS</td>\n<td>szigetek</td>\n<td>Az összes sziget, mappákban; megnyitás, gyakorlás, feltöltés.</td>\n</tr>\n<tr>\n<td>SISTEMA / SETTINGS</td>\n<td>beállítások</td>\n<td>Bejelentkezés, napi mennyiség, emlékeztető, statisztika.</td>\n</tr>\n</tbody>\n</table>\n<h2>Egy tanulós nap lépésről lépésre</h2>\n<p>Egy átlagos nap kb. 30 perc. Ha kevés az időd, az 1. és a 3. lépés a legfontosabb.</p>\n<ol>\n<li><strong>STUDIO → 🚀 Okos tanulás:</strong> válaszd ki a szigetet, és nyomd meg a <em>Bevésés</em> gombot. Az új mondatokat 3-as csoportokban tanulod meg (részletesen lent).</li>\n<li><strong>STUDIO → 🌅 Ráhangolódás</strong> (nem kötelező, 2 perc): légzés és 5 tegnapi mondat felidézése – jó bemelegítés a bevésés előtt.\n   Utána <strong>🌄 Tegnapi mondatok:</strong> a tegnap tanult összes új mondatot egyszer leírod fejből, a magyarból. Ami hibás, azt addig írod, amíg jó nem lesz, és ez egyben a mondat első ismétlése is. Ez a legfontosabb védelem a másnapi felejtés ellen: a legtöbbet az első 24 órában felejtjük, és az alvás utáni első előhívás rögzít a legjobban.</li>\n<li><strong>RIPASSO:</strong> vedd át a ma esedékes ismétléseket. Itt csak a már megtanult mondatok vannak.</li>\n<li><strong>ASCOLTA:</strong> készíts hanganyagot a „Mai ismétlések” vagy „A ma tanult új mondatok” forrásból, és hallgasd séta, főzés közben. Mondd ki hangosan a mondatot a szünetben, mielőtt meghallanád.</li>\n<li><strong>LEGGI:</strong> olvass egy fejezetet az olvasókönyvből – hangoskönyvként is.</li>\n<li><strong>SCRIVI</strong> (ha van időd): írd le fejből a mai mondatokat.</li>\n</ol>\n<p>A fejlécben a 🔥 a tanulós napok sorozatát, a 🎯 a napi pontjaidat mutatja. Ha csak 2 perced van: STUDIO → <em>⚡ Csak 2 percem van – mini-nap</em>, így sem szakad meg a sorozat.</p>\n<h2>Okos tanulás és bevésés</h2>\n<p>Az új mondatok mindig az Okos tanulásban jönnek, <strong>3-as csoportokban</strong>: a maradék 1–2 mondat az utolsó csoporthoz kerül (pl. 11 mondat = 3 + 3 + 5). A következő csoport csak akkor jön, ha az előző minden mondata ment.</p>\n<p><strong>Minden mondat 5 lépésben:</strong></p>\n<ol>\n<li><strong>Hallás + árnyékolás:</strong> a mondat 3-szor szól, te halkan vele együtt mondod.</li>\n<li><strong>Kezdőbetűkkel:</strong> csak a szavak első betűit látod, ebből mondod ki az egészet.</li>\n<li><strong>Fejből:</strong> a magyar mondatból hangosan kimondod, aztán felfeded és ellenőrzöd.</li>\n<li><strong>Leírás:</strong> begépeled; hiba után megmutatja a helyeset, és újra leírod.</li>\n<li><strong>Ellenőrzés + értékelés:</strong> jelzed, mennyire ment (a gombok jelentése a következő részben).</li>\n</ol>\n<p><strong>A csoport végén:</strong></p>\n<ul>\n<li>a beállított számú <strong>írás</strong> (1×, 3× vagy 5× helyesen), szétszórva;</li>\n<li><strong>csoport záró kör:</strong> a magyarból fejből mondod a mondatokat. Ha egy mondat kétszer egymás után sem megy, „makacs”: újra végigveszed az 1–5. lépésen, vagy 3 kör után átugorhatod (a következő tanulásnál visszajön);</li>\n<li>a sziget végén <strong>🏁 nagy záró kör</strong> az egész szigetre.</li>\n</ul>\n<p>A fejléc mutatja, hol tartasz (pl. „1/2. csoport · 2. mondat a 3-ból”). Ha közben abbahagyod, az app megjegyzi: legközelebb onnan folytatja, és a félkész csoport kész mondatai a záró körbe kerülnek. A <em>🖼️ Kép is</em> kapcsolóval a mondathoz tartozó kép is látszik, ha van.</p>\n<p><strong>📐 Nyelvtani kapaszkodók:</strong> az Okos tanulás kártyán, a lépések alatt 3–5 rövid pont a sziget legfontosabb szerkezeteiről (pl. „Mi fa male / Mi fanno male”). Érdemes egyszer átfutni a bevésés előtt. Az ISOLE fülön a sziget sorában a <em>📐 Nyelvtan</em> gomb ugyanezt mutatja.</p>\n<h2>Ismétlés (RIPASSO) és az értékelés</h2>\n<p>A RIPASSO fülön szigetenként látod, hány mondat esedékes ma; az <em>Indítás</em> gombbal egy szigetet, a <em>Minden esedékes</em> gombbal az összeset veheted át. Itt csak a már megtanult mondatok vannak – az újak az Okos tanulásba valók.</p>\n<p>Minden mondatnál: nézd a magyart, <strong>mondd ki hangosan</strong>, aztán <em>Felfedés</em>, és őszintén értékeld. Az értékelés dönti el, mikor jön újra:</p>\n<table>\n<thead>\n<tr>\n<th>Gomb</th>\n<th>Mikor nyomd?</th>\n<th>Mikor jön újra?</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Nem ment</td>\n<td>Nem jutott eszedbe, vagy sok hibával.</td>\n<td>Még ma, a kör végén.</td>\n</tr>\n<tr>\n<td>Nehéz</td>\n<td>Kijött, de akadozva, gondolkodva.</td>\n<td>Hamar, pár nap múlva.</td>\n</tr>\n<tr>\n<td>Jól ment</td>\n<td>Kis gondolkodás után helyesen.</td>\n<td>Egyre ritkábban (napok, hetek).</td>\n</tr>\n<tr>\n<td>Könnyű</td>\n<td>Azonnal, gondolkodás nélkül.</td>\n<td>Még ritkábban.</td>\n</tr>\n</tbody>\n</table>\n<p><strong>❓ Miért így?</strong> – a válasz felfedése után ezzel a gombbal megnézheted, melyik nyelvtani pont vonatkozik az adott mondatra (kiemelve). Ha egyik sem, a <em>📋 Kérdezd a Claude-ot</em> gomb kimásol egy rövid kérdést, amit a Claude-ba illesztve 2–3 mondatos magyarázatot kapsz.</p>\n<p>Az ismétléseket ne hagyd felgyűlni: ha sok az esedékes, az app (Adósságfék) kevesebb új mondatot ad, amíg le nem dolgozod őket.</p>\n<p><strong>🧠 Személyre szabott ütemezés (FSRS):</strong> az app minden mondatnál külön méri, mennyire nehéz neked és mennyire tartós az emléke, és akkor kérdezi újra, amikor kb. 90% eséllyel még tudod. Az új mondat első ismétlése mindig másnap van. Kb. 40 ismétlés után a saját emlékezetedhez is igazítja magát: ha a vártnál jobban emlékszel, hosszabbak a közök, ha többet felejtesz, rövidebbek. Ezért fontos az őszinte értékelés. (A SISTEMA fülön visszaállítható a klasszikus ütemezésre.)</p>\n<h2>Hallgatás (ASCOLTA)</h2>\n<p>Az ASCOLTA a mondataidból hanganyagot készít, amit képernyő nélkül is hallgathatsz (zárolt telefonnal is szól, fülhallgatóval is vezérelhető).</p>\n<ol>\n<li><strong>Miből?</strong> – a leggyakoribbak:<ul>\n<li><em>A ma tanult új mondatok</em> – este elkészítve, másnap reggel hallgatva;</li>\n<li><em>Mai ismétlések</em> – a ma már átvett + a még esedékes mondatok (a még meg nem tanult újak nincsenek benne: azokat előbb az Okos tanulásban vésd be);</li>\n<li><em>A mai lecke</em>, <em>Nehéz mondataim</em>, vagy több sziget / mappa.</li>\n</ul>\n</li>\n<li><strong>Beállítások:</strong> irány (magyar → idegen nyelv ajánlott), szünet a mondatok között, ismétlések száma, hullámzó / térbeli hang (kísérleti).</li>\n<li><strong>Készítés:</strong> a gombra kattintva elkészül, és a lejátszó a STUDIO fül tetején is megjelenik. Le is töltheted MP3-ban.</li>\n</ol>\n<p><strong>Így hallgasd:</strong> a magyar mondat utáni szünetben mondd ki hangosan, mielőtt meghallanád – ez sokkal többet ér, mint a puszta hallgatás. A hallgatott percek belekerülnek a napi pontjaidba.</p>\n<h2>Olvasás (LEGGI)</h2>\n<p><strong>📖 Olvasókönyv</strong> – egy folytatásos krimi a szintednek megfelelő szókincsből (kb. 95% ismert szó), hangoskönyvként is.</p>\n<ul>\n<li>A kártyán látod a fejezeteket és azt, hol tartasz; <em>▶ Olvasás folytatása</em> nyitja meg.</li>\n<li><strong>▶ Felolvasás:</strong> a felolvasott mondat sárgán világít, és a szöveg magától görget. Egy mondatra koppintva onnan olvas tovább; ⏮ / ⏭ mondatot léptet.</li>\n<li><strong>Mód:</strong> <em>Folyamatos</em> (mint egy hangoskönyv) vagy <em>Árnyékolás</em> – minden mondat után szünet (1–3 mp vagy a mondat hosszának megfelelő), hogy hangosan utánamondd. A <em>2×</em> kapcsolóval minden mondat kétszer szól.</li>\n<li><strong>Tempó:</strong> 0,6×–1,25×. <strong>A− / A+:</strong> betűméret.</li>\n<li><strong>🇭🇺 gomb:</strong> a magyar fordítás koppintásra / soha / mindig a mondat alatt látszik.</li>\n<li>A <strong>pontozottan aláhúzott</strong> szavak újak: koppints rájuk a jelentésért, kiejtésért és emlékeztetőért.</li>\n<li>A fejezet végén: az új szavak listája (egy gombbal a Szótanulóba) és kérdések – válaszolj rájuk hangosan, fejből.</li>\n<li>A lejátszás alatt a fülhallgató gombjaival is megállíthatod, és a lejátszási idő a zárolt képernyőn is látszik.</li>\n</ul>\n<p><strong>📚 Kétnyelvű olvasó</strong> – bármilyen kétnyelvű könyv, amit a GitHub <code>konyvek</code> mappájába feltöltenek. Mondatpáronként lapozol (gomb, oldalra húzás vagy nyilak), a magyar elrejthető, a 🔊 felolvassa a mondatot, a 📌 a Bevésésbe teszi.</p>\n<h2>Írás (SCRIVI)</h2>\n<ul>\n<li><strong>Írásgyakorlás:</strong> válaszd ki, miből gyakorolsz (pl. a mai mondatok, a nehéz mondatok, egy sziget) és milyen módon, majd a magyar mondatból írd le fejből az idegen nyelvűt. Hiba után megmutatja a helyeset, és újra leírod. Kapcsolóval az esedékes mondatoknál ismétlésnek is számíthat.</li>\n<li><strong>🧩 Nyelvtani hézag:</strong> a mondatból épp az ige, a névelő vagy az elöljáró hiányzik – ezekre figyelsz.</li>\n<li><strong>🔀 Szórend:</strong> a mondat szavai összekeverve jelennek meg; koppints rájuk a helyes sorrendben (gépelés nélkül, telefonon is kényelmes). A <em>↩ Visszavonás</em> az utolsó szót veszi vissza.</li>\n<li><strong>⚖️ Formaválasztó:</strong> a mondatból egy szó hiányzik, és két hasonló alak közül kell kiválasztanod a helyeset (pl. <em>ho / sono</em>, <em>il / lo</em>, <em>fa / fanno</em>). A válasz után a hozzá tartozó nyelvtani kapaszkodó is megjelenik, ha van. A <em>💡 Segítség</em> elárulja, melyik szabályra figyelj.</li>\n<li><strong>💬 Hogyan mondjam?</strong> (a fül alján): írd le magyarul, amit mondani szeretnél → <em>Kérés másolása</em> → illeszd be a Claude-ba → a választ másold vissza. 4 természetes változatot kapsz (baráti, udvarias, hétköznapi, választékos), meghallgathatod őket.</li>\n</ul>\n<p>Tipp: az írás lassabb, de pontosabb felidézés – így rögzülnek a névelők, a végződések és az ékezetek.</p>\n<h2>Szigetek (ISOLE)</h2>\n<p>Itt van az összes sziget, mappákba rendezve (pl. „06D · Turista az orvosnál és a gyógyszertárban”). Minden sziget sorában látod, hány mondatot gyakoroltál, mennyi rögzült és mennyi esedékes.</p>\n<ul>\n<li><strong>Megnyitás:</strong> a szigetet a beállított tanulási módban indítja. (A napi tanuláshoz inkább a STUDIO → Okos tanulást használd.)</li>\n<li><strong>🔁 Gyakorlás:</strong> a már tanult szigetet bármikor újra végigveheted; ez nem módosítja az ismétlési rendet.</li>\n<li><strong>Mappa és átnevezés:</strong> a legördülővel másik mappába teheted a szigetet; az <em>Átnevezés</em> csak a megjelenített nevet változtatja.</li>\n<li><strong>Törlés:</strong> a szigetet és a haladását is törli – ezt csak akkor nyomd meg, ha biztos vagy benne.</li>\n<li><strong>Új sziget feltöltése:</strong> a fül alján egy szövegfájl (<code>magyar mondat - idegen nyelvű mondat</code> soronként) és a hozzá tartozó hangfájlok; mappát vagy ZIP-et is feltölthetsz egyszerre.</li>\n</ul>\n<h2>Beállítások (SISTEMA)</h2>\n<table>\n<thead>\n<tr>\n<th>Beállítás</th>\n<th>Mit csinál?</th>\n<th>Javaslat</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Bejelentkezés</td>\n<td>A haladás a felhőbe mentődik, minden eszközön ugyanott tartasz.</td>\n<td>Mindig légy bejelentkezve.</td>\n</tr>\n<tr>\n<td>Új mondat naponta</td>\n<td>Hány új mondatot ad az Okos tanulás egy nap.</td>\n<td>10–20</td>\n</tr>\n<tr>\n<td>Írás 1× / 3× / 5×</td>\n<td>Hányszor kell helyesen leírni egy új mondatot.</td>\n<td>3×</td>\n</tr>\n<tr>\n<td>Adósságfék</td>\n<td>Ha sok az esedékes ismétlés, kevesebb új mondat jön.</td>\n<td>100 esedékes</td>\n</tr>\n<tr>\n<td>🔔 Napi emlékeztető</td>\n<td>Értesítést küld a telefonra, amíg nincs meg a napi cél (kedves, poénos vagy szigorú).</td>\n<td>Reggel 8-ra</td>\n</tr>\n<tr>\n<td>🎨 Színkódolás</td>\n<td>Ige kék, főnév barna, névelő zöld, elöljáró piros, névmás bíbor.</td>\n<td>Bekapcsolva</td>\n</tr>\n<tr>\n<td>🖼️ Képek</td>\n<td>Kép a kártyán: kép + magyar, csak kép, vagy ki.</td>\n<td>Kép + magyar</td>\n</tr>\n<tr>\n<td>Hangsebesség</td>\n<td>A magyar és az idegen nyelvű hang tempója.</td>\n<td>1×</td>\n</tr>\n<tr>\n<td>🧠 Ismétlés ütemezése</td>\n<td>FSRS (személyre szabott) vagy klasszikus.</td>\n<td>FSRS</td>\n</tr>\n</tbody>\n</table>\n<p>A SISTEMA alján a statisztikát (hőtérkép, sorozat) is látod, és itt van a <em>▶ Bemutató újra</em> gomb.</p>\n<h2>🗣️ AI beszélgetőpartner</h2>\n<p>A STUDIO fülön, a mai terv alatt. Élő beszélgetés a Claude-dal (vagy ChatGPT-vel) a <strong>saját tanult mondataiddal</strong> – a hibáidból pedig holnapi lecke lesz.</p>\n<ol>\n<li>Válaszd ki, miről beszélgessetek (a kiválasztott sziget, a ma tanult mondatok vagy vegyesen), és milyen hosszan. A helyzetet átírhatod (pl. „orvosnál vagyok, te vagy az orvos”).</li>\n<li><strong>📋 Utasítás másolása</strong> → nyisd meg a Claude appot, új beszélgetés, illeszd be. Hangos beszélgetéshez kapcsold be a hang módot.</li>\n<li>Beszélgessetek. A partner rövid kérdésekkel visz előre; ha hibázol, nem magyaráz, csak természetesen visszamondja a helyes formát.</li>\n<li>A végén mondd: <strong>„vége”</strong> – rövid listát kapsz a legfontosabb hibáidról („JAVÍTÁS: …” sorok).</li>\n<li>A listát másold vissza az appba → <strong>Feldolgozás</strong> → pipáld ki, amit meg akarsz tanulni → a mondatok a <strong>🗣️ AI-beszélgetéseim</strong> szigetbe kerülnek. A <strong>🚀 Megtanulom</strong> gomb azonnal megnyitja őket az Okos tanulásban.</li>\n</ol>\n<h2>Cél, „Már tudod” és hangnapló</h2>\n<p>A STUDIO fül tetején, a mai terv alatt néhány rövid sor segít, hogy a tanulás szokássá váljon:</p>\n<ul>\n<li><strong>🎯 A célom:</strong> egyszer beállítod, <em>miért</em> tanulsz, <em>mikor</em> és <em>mi után</em> (pl. „a reggeli kávé után, 7:30-kor, 20 percet”). Aki előre eldönti, mikor és mihez kötve tanul, sokkal nagyobb eséllyel meg is teszi. A napi emlékeztető is erre az időre állítható. Később a ✏️ gombbal vagy a SISTEMA fülön módosíthatod.</li>\n<li><strong>💪 Ma fejből:</strong> hány mondatot mondtál ma fejből (ami ment az ismétlésben és a bevésésben).</li>\n<li><strong>🏅 Amit már tudsz:</strong> a végigtanult szigetek listája, mindegyiknél 3 mondattal, amit már biztosan tudsz. Egy sziget nagy záró köre után az app külön is gratulál.</li>\n<li><strong>🎙 Havi hangnapló:</strong> havonta egyszer felveszed ugyanazt a 3 mondatot (2 perc). Hónapok múlva visszahallgatva hallod, mennyit fejlődött a kiejtésed és a folyékonyságod; az <em>⇄ Első + mostani</em> gomb egymás után lejátssza a kettőt. A felvételek csak azon a készüléken vannak, ahol készültek.</li>\n</ul>\n<h2>Tippek és gyakori kérdések</h2>\n<ul>\n<li><strong>Mindig mondd ki hangosan</strong> a mondatot, mielőtt felfednéd vagy meghallanád. A néma „tudom” nem elég.</li>\n<li><strong>Inkább naponta 20 perc</strong>, mint hetente egyszer 2 óra.</li>\n<li><strong>Előbb bevésés, utána hallgatás:</strong> az új mondatokat előbb az Okos tanulásban vedd át, csak utána hallgasd.</li>\n<li><strong>Őszintén értékelj:</strong> ha csak akadozva ment, nyomd a <em>Nehéz</em>-et – így jön vissza időben.</li>\n<li><strong>Nem frissül az app?</strong> Gépen Ctrl+Shift+R (akár kétszer), telefonon zárd be teljesen az appot és nyisd meg újra. A verziószám a fejléc jobb alsó sarkában látszik.</li>\n<li><strong>Nem szól a hang?</strong> Nézd meg, nincs-e némítva a telefon, és koppints egyszer a képernyőre – a telefon csak érintés után enged hangot lejátszani.</li>\n<li><strong>Internet nélkül:</strong> a már megnyitott szigetek és az app is működik; a felhőmentés ilyenkor később történik meg.</li>\n<li><strong>Elvesz a haladásom?</strong> Bejelentkezve nem: minden a felhőben van. Bejelentkezés nélkül a böngészőadatok törlése mindent töröl.</li>\n</ul>";
 function guOpen() {
   let ov = $('guOv');
   if (!ov) {
@@ -7385,7 +7488,7 @@ function imgPrepare(it, dict) {
 // 📊 FUNKCIÓHASZNÁLAT – melyik funkciót hány napon használtad (csak a készüléken)
 // ============================================================
 var USE_KEY = 'angolsziget-usage';
-var USE_NAMES = { lesson: '📅 Mai lecke', island: '🏝️ Szigetgyakorlás (értékeléssel)', drill: '📌 Bevéséses tanulás (szigeten)', beves: '📌 MEMORIZZA fül', multi: '🔁 Napi ismétlés / vegyes / Focus', mini: '⚡ Mini-nap', vocab: '🧠 VOCABOLI (szavak)', mix: '🎧 ASCOLTA – hanganyag készítése', listen: '🎧 Hallgatás (meghallgatott percek)', parla: '🗣️ PARLA – Beszélj!', scrivi: '✍️ SCRIVI – írás', warm: '🌅 Ráhangolódás', walk: '🏛️ Palota-séta', vmap: '🗺️ Szókincstérkép', img: '🖼️ Képes kártyák', ai: '🤖 Claude-segéd (történet, Hogyan mondjam?)', week: '📊 Heti visszatekintés', reader: '📚 Kétnyelvű olvasó', book: '📖 Olvasókönyv', guide: '📘 Használati útmutató', gram: '📐 Nyelvtan / Miért így?' };
+var USE_NAMES = { lesson: '📅 Mai lecke', island: '🏝️ Szigetgyakorlás (értékeléssel)', drill: '📌 Bevéséses tanulás (szigeten)', beves: '📌 MEMORIZZA fül', multi: '🔁 Napi ismétlés / vegyes / Focus', mini: '⚡ Mini-nap', vocab: '🧠 VOCABOLI (szavak)', mix: '🎧 ASCOLTA – hanganyag készítése', listen: '🎧 Hallgatás (meghallgatott percek)', parla: '🗣️ PARLA – Beszélj!', scrivi: '✍️ SCRIVI – írás', warm: '🌅 Ráhangolódás', walk: '🏛️ Palota-séta', vmap: '🗺️ Szókincstérkép', img: '🖼️ Képes kártyák', ai: '🤖 Claude-segéd (történet, Hogyan mondjam?)', week: '📊 Heti visszatekintés', reader: '📚 Kétnyelvű olvasó', book: '📖 Olvasókönyv', guide: '📘 Használati útmutató', gram: '📐 Nyelvtan / Miért így?', cel: '🎯 A célom', aipart: '🗣️ AI beszélgetőpartner', yday: '🌄 Tegnapi mondatok', cando: '🏅 Amit már tudsz', voice: '🎙 Havi hangnapló' };
 function useLoad() { try { return JSON.parse(localStorage.getItem(USE_KEY) || '{}') || {}; } catch { return {}; } }
 function useTrack(k, oncePerDay) {
   try {
@@ -7580,6 +7683,7 @@ async function smRender() {
   const mixDone = st.mix === today && st.mixSlug === slug, mapDone = (() => { try { const k = vmAll(); return Object.entries(k).some(([kk, v]) => (kk === slug || kk.startsWith('f:')) && v && v.at && studyDay(v.at) === today); } catch { return false; } })();
   const steps = [
     { id: 'wu', done: wuDoneToday(), t: '🌅 Ráhangolódás', s: '2 perc · a tegnapi mondatok felidézése', b: 'Indítom' },
+    (() => { const y = ydayItems(), left = y.filter(x => !ydayDoneCard(x)).length, ok = !y.length || !left || st.yday === today; return { id: 'yday', done: ok, t: '🌄 Tegnapi mondatok – leírás fejből', s: !y.length ? 'tegnap nem volt új mondat' : ok ? `${y.length} mondat ✓` : `${left} mondat a tegnapiakból · magyarból fejből, egyszer`, b: 'Írom' }; })(),
     { id: 'drill', done: !!pairs && fresh === 0 && rev === 0 && st.korPend !== today + '|' + slug, t: '📌 Bevésés lépésenként', s: st.korPend === today + '|' + slug && !fresh && !rev ? 'a záró körkérdezés még hátravan – folytasd!' : pairs ? (fresh || rev ? `${fresh} új mondat${rev ? ' + ' + rev + ' esedékes ebből a szigetből' : ''} · hangosan mondd!` : (newLeftToday() <= 0 ? 'ma elérted a napi új mondat keretet ✓' : 'ebben a szigetben mára nincs több ✓')) : 'a sziget még nincs letöltve – az indítás letölti', b: 'Tanulom' },
     { id: 'mix', done: mixDone, t: '📼 Bevéső hanganyag a mai mondatokból', s: 'lépcsőzetes + teszt-kör a végén', b: 'Elkészítem' },
     { id: 'listen', done: lm >= 5, t: '🎧 Hallgatás ma este és holnap reggel', s: lm ? `ma eddig ${lm} perc` : 'a szünetekben mondd előre angolul', b: 'Lejátszó' },
@@ -7613,6 +7717,7 @@ async function smGo(id, slug) {
   }
   if (id === 'listen') { plGo('hallgatas', () => { const a = $('mixAudio'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); return; }
   if (id === 'due') { try { startDailyAll(); } catch (e) { console.warn(e); } return; }
+  if (id === 'yday') { try { ydayStart(); } catch (e) { console.warn(e); } return; }
   if (id === 'map') { vmOpen(slug); return; }
 }
 
@@ -7721,6 +7826,305 @@ function smPickOpen() {
 (() => { if ($('smIslBtn')) $('smIslBtn').onclick = smPickOpen; })();
 
 
+
+// ============================================================
+// ⚖️ FORMAVÁLASZTÓ (V90) – két hasonló alak közül a helyes; a sziget kapaszkodójához kötve
+// ============================================================
+const WR_PK = {"a": ["an", "the"], "an": ["a"], "the": ["a"], "in": ["on", "at"], "on": ["in", "at"], "at": ["in", "on"], "is": ["are"], "are": ["is"], "was": ["were"], "were": ["was"], "has": ["have"], "have": ["has"], "do": ["does"], "does": ["do"], "don't": ["doesn't"], "doesn't": ["don't"], "much": ["many"], "many": ["much"], "this": ["these"], "these": ["this"], "some": ["any"], "any": ["some"], "for": ["since"], "since": ["for"], "few": ["little"]};
+function wrPickPts(it) { try { return gmPoints(it.slug).filter(p => gmHit(p, it.it)); } catch { return []; } }
+function wrMakePick(it) {
+  const text = String(it.it), parts = text.split(/(\s+)/), cand = []; let off = 0;
+  const offs = parts.map(p => { const o = off; off += p.length; return o; });
+  parts.forEach((w, i) => { if (/^\s+$/.test(w)) return; const [a, core] = wrSplitWord(w), alts = WR_PK[wrNorm(core)]; if (alts && core) cand.push({ i, core, alts, o: offs[i] + a.length }); });
+  if (!cand.length) return null;
+  const spans = [];
+  wrPickPts(it).forEach(p => { try { const re = new RegExp(p.m, 'gi'); let m, g = 0; while ((m = re.exec(text)) && g++ < 20) { spans.push([m.index, m.index + m[0].length]); if (!m[0].length) re.lastIndex++; } } catch {} });
+  const pref = cand.filter(c => spans.some(([a, b]) => c.o < b && c.o + c.core.length > a));
+  const c = bvShuffle(pref.length ? pref : cand)[0];
+  let alt = bvShuffle(c.alts)[0]; if (/^\p{Lu}/u.test(c.core)) alt = alt.charAt(0).toLocaleUpperCase() + alt.slice(1);
+  return { parts, i: c.i, ok: c.core, opts: bvShuffle([c.core, alt]) };
+}
+
+// ============================================================
+// 🎯 CÉL · 💪 MA FEJBŐL · 🏅 MÁR TUDOD · 🎙 HAVI HANGNAPLÓ (V90)
+// ============================================================
+var MOT_PFX = REM_KEY.replace(/-remind$/, ''), MOT_ID = '__cel__', MOT_KEY = MOT_PFX + '-cel';
+var mot = (function () { const o = loadJSON(MOT_KEY, null); return o && typeof o === 'object' ? Object.assign({ goal: null, cando: {}, voice: null }, o) : { goal: null, cando: {}, voice: null }; })();
+const motEsc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function motSave(cloud = true) { mot.at = Date.now(); saveJSON(MOT_KEY, mot); if (cloud) try { markDirty(MOT_ID); } catch {} try { motRender(); } catch {} }
+function motMerge(r) {
+  if (!r || typeof r !== 'object') return; let ch = false, mine = false;
+  if (r.goal && (!mot.goal || (r.goal.at || 0) > (mot.goal.at || 0))) { mot.goal = r.goal; ch = true; } else if (mot.goal && (!r.goal || (mot.goal.at || 0) > (r.goal.at || 0))) mine = true;
+  if (r.voice && (!mot.voice || (r.voice.at || 0) > (mot.voice.at || 0))) { mot.voice = r.voice; ch = true; } else if (mot.voice && (!r.voice || (mot.voice.at || 0) > (r.voice.at || 0))) mine = true;
+  for (const [k, v] of Object.entries(r.cando || {})) if (!mot.cando[k]) { mot.cando[k] = v; ch = true; }
+  if (r.fsrs && (!mot.fsrs || (r.fsrs.n || 0) > (mot.fsrs.n || 0))) mot.fsrs = r.fsrs; else if (mot.fsrs && (!r.fsrs || (mot.fsrs.n || 0) > (r.fsrs.n || 0))) mine = true;
+  if (Object.keys(mot.cando).some(k => !(r.cando || {})[k])) mine = true;
+  saveJSON(MOT_KEY, mot); if (mine) markDirty(MOT_ID); if (ch) try { motRender(); } catch {}
+}
+function motHasData() { return !!(mot.goal || mot.voice || Object.keys(mot.cando).length); }
+function motOv(title) {
+  let ov = $('gmOv');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'gmOv'; ov.className = 'hidden'; ov.innerHTML = '<div id="gmSheet" role="dialog" aria-modal="true"></div>'; ov.addEventListener('click', e => { if (e.target === ov) { ov.classList.add('hidden'); try { vjStop(); } catch {} } }); document.body.append(ov); }
+  return h => { $('gmSheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${title}</b><button type="button" class="alt" id="gmX" style="margin:0">✕</button></div>` + h; ov.classList.remove('hidden'); $('gmX').onclick = () => { ov.classList.add('hidden'); try { vjStop(); } catch {} }; };
+}
+// ---- 🎯 cél + megvalósítási szándék („ha X, akkor Y”)
+const MG_WHY = ['Hogy beszélgetni tudjak utazáskor', 'Hogy megértsem a filmeket, könyveket', 'A munkámhoz', 'A családdal, barátokkal', 'Agytorna, a magam örömére'];
+const MG_AFTER = ['a reggeli kávé után', 'reggeli után', 'ebéd után', 'munkába menet', 'hazaérés után', 'vacsora után'];
+function motGoalText(g) { return `Ha ${g.after || '…'}, akkor ${g.time || '…'}-kor ${g.min || 20} percet tanulok – mert ${(g.why || '…').replace(/^./, c => c.toLocaleLowerCase('hu'))}.`; }
+function motGoalOpen() {
+  const g = Object.assign({ why: '', time: (typeof rem !== 'undefined' && rem.first) || '08:00', after: '', min: 20 }, mot.goal || {});
+  motOv('🎯 A célom')(`<p class="muted" style="margin:8px 0 0">Egy perc, és sokkal valószínűbb, hogy napi szokás lesz belőle: aki előre eldönti, <b>mikor</b> és <b>mi után</b> tanul, az sokkal gyakrabban meg is teszi.</p>
+    <label class="mg-f" for="mgWhy">Miért tanulod a nyelvet?</label><input class="mg-in" id="mgWhy" value="${motEsc(g.why)}" placeholder="pl. hogy beszélgetni tudjak Olaszországban"><div class="mg-chips" data-for="mgWhy">${MG_WHY.map(x => `<button type="button">${motEsc(x)}</button>`).join('')}</div>
+    <label class="mg-f" for="mgAfter">Mi után tanulsz? <span class="muted" style="font-weight:400">– egy napi szokásod, amihez kötöd</span></label><input class="mg-in" id="mgAfter" value="${motEsc(g.after)}" placeholder="pl. a reggeli kávé után"><div class="mg-chips" data-for="mgAfter">${MG_AFTER.map(x => `<button type="button">${motEsc(x)}</button>`).join('')}</div>
+    <div class="row" style="margin-top:8px"><label class="mg-f" style="flex:1">Hánykor?<br><input class="mg-in" type="time" id="mgTime" value="${motEsc(g.time)}"></label><label class="mg-f" style="flex:1">Hány percet?<br><select class="mg-in" id="mgMin">${[10, 15, 20, 30, 45].map(m => `<option value="${m}"${m === Number(g.min) ? ' selected' : ''}>${m} perc</option>`).join('')}</select></label></div>
+    <div class="mg-prev" id="mgPrev"></div>
+    <label class="muted"><input type="checkbox" id="mgRem" checked> A napi emlékeztető első jelzése is erre az időre szóljon</label>
+    <div class="center" style="margin-top:10px"><button type="button" id="mgSave">Mentés</button></div><p class="muted" id="mgSt"></p>`);
+  const prev = () => { $('mgPrev').textContent = motGoalText({ why: $('mgWhy').value.trim(), after: $('mgAfter').value.trim(), time: $('mgTime').value, min: $('mgMin').value }); };
+  $('gmSheet').querySelectorAll('.mg-chips').forEach(c => c.querySelectorAll('button').forEach(b => b.onclick = () => { $(c.dataset.for).value = b.textContent; prev(); }));
+  ['mgWhy', 'mgAfter', 'mgTime', 'mgMin'].forEach(id => { $(id).oninput = prev; $(id).onchange = prev; }); prev();
+  $('mgSave').onclick = async () => {
+    const ng = { why: $('mgWhy').value.trim(), after: $('mgAfter').value.trim(), time: $('mgTime').value || '08:00', min: Number($('mgMin').value) || 20, at: Date.now() };
+    if (!ng.why || !ng.after) { $('mgSt').textContent = 'Töltsd ki a „miért” és a „mi után” mezőt is (vagy koppints egy javaslatra).'; return; }
+    mot.goal = ng; motSave(); try { useTrack('cel', true); } catch {}
+    let note = '';
+    if ($('mgRem').checked && typeof rem !== 'undefined') { rem.first = ng.time; try { await remSavePrefs(); } catch {} note = rem.enabled ? ' Az emlékeztető is erre az időre áll.' : ' Az értesítést a SISTEMA fülön, a 🔔 Napi emlékeztető résznél kapcsolhatod be.'; }
+    $('gmSheet').innerHTML = `<div class="center"><h3>🎯 Megvan!</h3><p class="mg-prev">${motEsc(motGoalText(ng))}</p><p class="muted">${note.trim()}</p><button type="button" id="gmX">Rendben</button></div>`;
+    $('gmX').onclick = () => $('gmOv').classList.add('hidden');
+  };
+}
+// ---- 💪 ma fejből + 🏅 már tudod
+function motTodayN() { const t = stats.days[studyDay()] || {}; return Math.max(0, (t.reviews || 0) - (t.again || 0)); }
+function motSlugs() { let a = []; try { a = a.concat(lastLibrary.slugs || [], [...(lastLibrary.cached || [])]); } catch {} try { a = a.concat(allProgSlugs()); } catch {} return [...new Set(a)].filter(x => x && !/^__|^vocab:|^en:__/.test(x)); }
+function motTopic(slug) { return String(niceName(slug)).replace(/^\s*T?[A-Z]?\d{1,2}[a-z]?\s*[·.\-–_:]\s*/i, '') || niceName(slug); }
+function motCandoList() {
+  const out = [];
+  for (const sl of motSlugs()) { let c = null; try { c = countDue(sl); } catch {} if (mot.cando[sl] || (c && c.total && c.seen >= c.total)) out.push(sl); }
+  return out.sort((a, b) => niceName(a).localeCompare(niceName(b), 'hu', { numeric: true }));
+}
+function motBest(slug, n = 3) {
+  let cards = []; try { cards = Object.values(getProg(slug).cards).filter(c => c && c.it && c.reps > 0); } catch {}
+  return cards.sort((a, b) => (b.interval || 0) - (a.interval || 0)).slice(0, n);
+}
+function motCandoHtml(slug) {
+  const ex = motBest(slug);
+  return `<div class="gm-pt hit"><b>🏅 Már tudod: ${motEsc(motTopic(slug))}</b>${ex.length ? `<br><span class="muted">Ezeket már fejből mondod, például:</span>${ex.map(c => `<br>• <i>${motEsc(c.it)}</i>`).join('')}` : ''}</div>`;
+}
+function motAward(slug) { if (!slug) return ''; if (!mot.cando[slug]) { mot.cando[slug] = studyDay(); motSave(); } return motCandoHtml(slug); }
+function motCandoOpen() {
+  const l = motCandoList();
+  motOv('🏅 Amit már tudsz')(`<p class="muted" style="margin:8px 0 0">${l.length} helyzet, amelyben már boldogulsz – mindegyikből 3 mondat, ami a legjobban megy. Mondd ki őket hangosan!</p>` + (l.length ? l.map(motCandoHtml).join('') : '<p>Még nincs végigtanult sziget. Az első után itt jelenik meg.</p>'));
+  try { useTrack('cando', true); } catch {}
+}
+// ---- 🎙 havi hangnapló (a felvételek csak ezen a készüléken, IndexedDB)
+const VJ_DB = 'sayback-hangnaplo-' + REM_APP;
+let vjRec = null, vjAudio = null, vjTok = 0;
+function vjDb() { return new Promise((res, rej) => { const r = indexedDB.open(VJ_DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('rec'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function vjTx(mode, fn) { const db = await vjDb(); return new Promise((res, rej) => { const tx = db.transaction('rec', mode), q = fn(tx.objectStore('rec')); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); }); }
+const vjPut = (k, v) => vjTx('readwrite', s => s.put(v, k));
+const vjGet = k => vjTx('readonly', s => s.get(k));
+const vjKeys = () => vjTx('readonly', s => s.getAllKeys()).then(a => a || []).catch(() => []);
+const vjMonth = (ts = Date.now()) => { const d = new Date(ts); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
+const vjMonthHu = m => { const [y, mo] = m.split('-'); return `${y}. ${['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'][+mo - 1]}`; };
+function vjLearnedN() { let n = 0; for (const sl of motSlugs()) try { for (const c of Object.values(getProg(sl).cards)) if (c && c.reps > 0) n++; } catch {} return n; }
+function vjPickSet() {
+  const all = []; for (const sl of motSlugs()) try { for (const c of Object.values(getProg(sl).cards)) if (c && c.it && c.hu && c.reps > 0) all.push({ slug: sl, n: c.n, hu: c.hu, it: c.it, w: String(c.it).split(/\s+/).length, iv: c.interval || 0 }); } catch {}
+  if (all.length < 3) return null;
+  const by = (lo, hi) => bvShuffle(all.filter(x => x.w >= lo && x.w <= hi).sort((a, b) => b.iv - a.iv).slice(0, 12))[0];
+  let set = [by(2, 5), by(6, 9), by(10, 99)].filter(Boolean);
+  for (const x of bvShuffle(all)) { if (set.length >= 3) break; if (!set.includes(x)) set.push(x); }
+  return set.slice(0, 3).map(({ slug, n, hu, it }) => ({ slug, n, hu, it }));
+}
+function vjStop() { vjTok++; try { if (vjAudio) vjAudio.pause(); } catch {} vjAudio = null; try { bvStopAudio(); } catch {} if (vjRec) try { vjRec.stop(); } catch {} }
+function vjPlayBlob(b) { return new Promise(res => { try { if (vjAudio) vjAudio.pause(); } catch {} const u = URL.createObjectURL(b), a = new Audio(u); vjAudio = a; a.onended = a.onerror = () => { URL.revokeObjectURL(u); res(); }; a.play().catch(() => res()); }); }
+async function vjOpen() {
+  if (!mot.voice || !(mot.voice.set || []).length) { const set = vjPickSet(); if (!set) { motOv('🎙 Havi hangnapló')('<p>Ehhez legalább 3 megtanult mondat kell. Tanulj még egy kicsit, és gyere vissza!</p>'); return; } mot.voice = { set, at: Date.now() }; motSave(); }
+  const keys = await vjKeys(), set = mot.voice.set, cur = vjMonth();
+  const months = [...new Set(keys.map(k => String(k).split('|')[0]))].sort(), has = (m, i) => keys.includes(m + '|' + i);
+  const any = keys.length > 0, first = months[0];
+  let h = `<p class="muted" style="margin:8px 0 0">Havonta egyszer felveszed <b>ugyanazt a 3 mondatot</b> (2 perc). Hónapok múlva visszahallgatva <b>hallod</b>, mennyit fejlődött a kiejtésed és a folyékonyságod. Előbb hallgasd meg az eredetit, aztán mondd fejből. A felvételek csak ezen a készüléken vannak.</p>`;
+  set.forEach((x, i) => {
+    h += `<div class="gm-pt"><b>${i + 1}. ${motEsc(x.it)}</b><br><span class="muted">${motEsc(x.hu)}</span>
+      <div class="vj-row"><button type="button" class="alt" data-vo="${i}">🔊 Eredeti</button><button type="button" data-vr="${i}">🎙 ${has(cur, i) ? 'Újra felveszem' : 'Felvétel'}</button></div>
+      <div class="vj-row">${months.filter(m => has(m, i)).map(m => `<button type="button" class="alt" data-vp="${m}|${i}">▶ ${vjMonthHu(m)}${m === cur ? ' (most)' : ''}</button>`).join('')}</div></div>`;
+  });
+  if (months.length >= 2) h += `<div class="center"><button type="button" class="alt" id="vjCmp">⇄ Első (${vjMonthHu(first)}) + mostani – mind a 3</button></div>`;
+  if (!any) h += `<div class="center"><button type="button" class="alt" id="vjNew">🔄 Másik 3 mondatot kérek</button></div>`;
+  h += `<p class="muted center" id="vjSt">${months.includes(cur) ? `Ebben a hónapban: ${set.filter((_, i) => has(cur, i)).length}/3 felvétel kész.` : ''}</p>`;
+  motOv('🎙 Havi hangnapló')(h);
+  const sh = $('gmSheet');
+  sh.querySelectorAll('[data-vo]').forEach(b => b.onclick = async () => { vjStop(); b.disabled = true; try { await bvPlay(set[+b.dataset.vo], 'it', 1); } catch {} b.disabled = false; });
+  sh.querySelectorAll('[data-vp]').forEach(b => b.onclick = async () => { vjStop(); const r = await vjGet(b.dataset.vp).catch(() => null); if (r && r.blob) vjPlayBlob(r.blob); });
+  sh.querySelectorAll('[data-vr]').forEach(b => b.onclick = () => vjRecord(+b.dataset.vr, b));
+  if ($('vjCmp')) $('vjCmp').onclick = async () => { vjStop(); const tok = vjTok; for (let i = 0; i < set.length; i++) for (const m of [first, cur]) { if (tok !== vjTok) return; const r = await vjGet(m + '|' + i).catch(() => null); if (r && r.blob) { $('vjSt').textContent = `${i + 1}. mondat – ${vjMonthHu(m)}`; await vjPlayBlob(r.blob); await new Promise(z => setTimeout(z, 500)); } } if (tok === vjTok) $('vjSt').textContent = 'Hallod a különbséget? 🙂'; };
+  if ($('vjNew')) $('vjNew').onclick = () => { const set2 = vjPickSet(); if (set2) { mot.voice = { set: set2, at: Date.now() }; motSave(); } vjOpen(); };
+  try { useTrack('voice', true); } catch {}
+}
+async function vjRecord(i, btn) {
+  if (vjRec) { try { vjRec.stop(); } catch {} return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { $('vjSt').textContent = 'Ez a böngésző nem támogatja a hangfelvételt.'; return; }
+  vjStop();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+    const mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined), chunks = [];
+    vjRec = mr; btn.classList.add('rec'); btn.textContent = '⏹ Leállítás'; $('vjSt').textContent = 'Felvétel… mondd ki a mondatot, aztán nyomd meg a Leállítást.';
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop()); vjRec = null;
+      const blob = new Blob(chunks, { type: mr.mimeType || type || 'audio/webm' });
+      if (blob.size > 500) { try { await vjPut(vjMonth() + '|' + i, { blob, at: Date.now(), it: mot.voice.set[i].it }); } catch (e) { $('vjSt').textContent = '⚠️ Nem sikerült menteni: ' + (e && e.message || e); return; } }
+      try { motRender(); } catch {} vjOpen();
+    };
+    mr.start();
+    setTimeout(() => { if (vjRec === mr) try { mr.stop(); } catch {} }, 30000);
+  } catch (e) { vjRec = null; $('vjSt').textContent = '⚠️ A mikrofon nem érhető el: ' + (e && e.message || e); }
+}
+// ---- a sorok a mai terv alatt
+async function motRender() {
+  const host = $('motLine'); if (!host) return;
+  const g = mot.goal, n = motTodayN(); let cd = 0; try { cd = motCandoList().length; } catch {}
+  let h = g ? `<div class="mot-row"><span>🎯 <b>${motEsc(g.time)}</b>, ${motEsc(g.after)} · ${motEsc(g.min)} perc<span class="mot-sub">mert ${motEsc(String(g.why).replace(/^./, c => c.toLocaleLowerCase('hu')))}</span></span><button type="button" class="alt" data-mot="goal" title="A célom módosítása">✏️</button></div>`
+    : `<div class="mot-row"><span>🎯 Döntsd el, <b>mikor</b> és <b>mi után</b> tanulsz – így sokkal könnyebb kitartani.</span><button type="button" data-mot="goal">Beállítom (1 perc)</button></div>`;
+  if (n) h += `<div class="mot-row"><span>💪 Ma eddig <b>${n}</b> mondatot mondtál fejből.</span></div>`;
+  if (cd) h += `<div class="mot-row"><span>🏅 Amit már tudsz: <b>${cd}</b> helyzet</span><button type="button" class="alt" data-mot="cando">Megnézem</button></div>`;
+  let ln = 0; try { ln = vjLearnedN(); } catch {}
+  if (ln >= 10) {
+    const keys = await vjKeys(), cur = vjMonth(), done = keys.filter(k => String(k).startsWith(cur + '|')).length;
+    h += done >= 3 ? `<div class="mot-row"><span>🎙 Havi hangnapló: ebben a hónapban kész ✓</span><button type="button" class="alt" data-mot="voice">Meghallgatom</button></div>`
+      : `<div class="mot-row"><span>🎙 <b>Havi hangnapló</b>: ${done ? `${done}/3 felvétel kész ebben a hónapban.` : 'ebben a hónapban még nincs felvétel (2 perc).'}<span class="mot-sub">3 mondat, havonta – így hallod a fejlődésed.</span></span><button type="button" data-mot="voice">${done ? 'Folytatom' : 'Felveszem'}</button></div>`;
+  }
+  host.innerHTML = h;
+  host.querySelectorAll('[data-mot]').forEach(b => b.onclick = () => ({ goal: motGoalOpen, cando: motCandoOpen, voice: vjOpen }[b.dataset.mot])());
+}
+(() => { if ($('motGoalBtn')) $('motGoalBtn').onclick = motGoalOpen; setTimeout(() => { try { motRender(); } catch {} }, 800); })();
+
+
+// ============================================================
+// 🧠 ÜTEMEZŐ-BEÁLLÍTÁS (V91)
+// ============================================================
+function schedInfo() {
+  const el = $('schedInfo'); if (!el) return;
+  if (schedMode() !== 'fsrs') { el.textContent = 'Klasszikus ütemezés: minden mondat a saját könnyűségi értéke szerint távolodik.'; return; }
+  const c = fsrsCalObj(), n = c ? c.n : 0, k = fsrsK();
+  el.textContent = 'Minden mondatnál külön méri, mennyire nehéz neked és mennyire tartós az emléke, és akkor kérdezi újra, amikor kb. 90% eséllyel még tudod. ' +
+    (n < 40 ? `Személyes kalibráció: még gyűjti az adatokat (${n}/40 ismétlés).` : Math.abs(k - 1) < 0.03 ? `Személyes kalibráció (${n} ismétlés): pont az átlag szerint felejtesz – nincs szükség igazításra.` : `Személyes kalibráció (${n} ismétlés): ${k > 1 ? 'a vártnál jobban emlékszel, ezért kicsit hosszabbak a közök' : 'a vártnál többet felejtesz, ezért kicsit rövidebbek a közök'} (×${k.toFixed(2)}).`);
+}
+(() => { const sel = $('schedMode'); if (!sel) return; sel.value = schedMode(); sel.onchange = () => { try { localStorage.setItem(schedKey(), sel.value); } catch {} schedInfo(); try { updateRateLabels(); } catch {} }; schedInfo(); })();
+
+// ============================================================
+// 🗣️ AI BESZÉLGETŐPARTNER (V91) – utasítás a tanult mondatokkal, a hibák visszajönnek egy saját szigetbe
+// ============================================================
+const AIP_SLUG = 'ai-beszelgeteseim', AIP_NAME = '🗣️ AI-beszélgetéseim', AIP_KEY = MOT_PFX + '-aipart';
+let aipScene = '', aipEdited = false, aipLast = [];
+function aipSmSlug() { try { return smLoad().slug || ''; } catch { return ''; } }
+function aipCards(src) {
+  const slugs = src === 'isl' ? [aipSmSlug()].filter(Boolean) : motSlugs(), today = studyDay(), out = [];
+  for (const sl of slugs) { let cs = []; try { cs = Object.values(getProg(sl).cards); } catch {}
+    for (const c of cs) { if (!c || !c.it || !c.reps) continue; if (src === 'today' && !((c.lastReviewed && studyDay(c.lastReviewed) === today) || (c.firstAt && studyDay(c.firstAt) === today))) continue; out.push(c); } }
+  const seen = new Set(); return bvShuffle(out.filter(c => !seen.has(c.it) && seen.add(c.it))).slice(0, 15);
+}
+function aipDefScene() {
+  const src = $('aipSrc').value, sl = aipSmSlug();
+  if (src === 'isl' && sl) return `Szerepjáték ebben a helyzetben: ${motTopic(sl)}. Te játszod a másik szereplőt (aki illik a helyzethez – pl. eladó, orvos, pincér, recepciós), én önmagamat.`;
+  return 'Kötetlen beszélgetés a mindennapjaimról (család, otthon, kert, munka, utazás), mintha egy barátom lennél, aki kíváncsi rám.';
+}
+function aipFillScene(force) { if (force || !aipEdited) { $('aipScene').value = aipDefScene(); aipEdited = false; } }
+function aipPrompt() {
+  const lv = (typeof plan !== 'undefined' && plan && plan.level) || 'B1', min = Number($('aipMin').value) || 10, cs = aipCards($('aipSrc').value);
+  return `Légy a beszélgetőpartnerem angol nyelvgyakorláshoz. A szintem: ${lv}.\n` +
+    `Helyzet: ${$('aipScene').value.trim() || aipDefScene()}\n` +
+    (cs.length ? `\nEzeket a mondatokat már megtanultam. Teremts olyan helyzeteket, hogy használhassam őket vagy a változataikat – de ne mondd elő őket:\n${cs.map(c => '- ' + c.it).join('\n')}\n` : '') +
+    `\nSzabályok:\n1. Csak angolul beszélj, rövid (1–2 mondatos) fordulókkal, a szintemnek megfelelően. Minden fordulót egy kérdéssel zárj.\n` +
+    `2. Ha hibázom, ne magyarázd és ne szakítsd meg a beszélgetést: a válaszodban egyszer, természetesen mondd vissza a helyes formát, és menj tovább.\n` +
+    `3. Ha elakadok vagy magyarul szólok, segíts egy rövid kezdéssel, amit folytathatok.\n` +
+    `4. Kb. ${min} perc (${Math.round(min * 1.5)} forduló) után, vagy ha azt mondom: „vége” vagy „stop”, fejezd be, és írd le PONTOSAN ebben a formában, más szöveg nélkül, legfeljebb 6 sorban a legfontosabb hibáimat:\n` +
+    `JAVÍTÁS: amit mondtam || helyesen angolul || magyarul || rövid ok (max. 8 szó, magyarul)\n` +
+    `Ha nem hibáztam, ugyanebben a formában adj 2–3 természetesebb, hasznos megfogalmazást ahhoz, amit mondtam.\n` +
+    `\nKezdd te: köszönj, és tedd fel az első kérdést.`;
+}
+function aipParse(raw) {
+  return String(raw).replace(/\*\*/g, '').split(/\r?\n/).map(l => l.match(/^\s*(?:[-•*]\s*)?(?:\d+[.)]\s*)?JAV[IÍ]T[AÁ]S\s*:?\s*(.+)$/i)).filter(Boolean)
+    .map(m => m[1].split('||').map(x => x.trim().replace(/^[„"“]|[”"“]$/g, ''))).filter(a => a[1]).map(a => ({ said: a[0] || '', it: a[1], hu: a[2] || '', why: a[3] || '' }));
+}
+function aipRender(list) {
+  const out = $('aipOut'); aipLast = list;
+  out.innerHTML = list.map((x, i) => `<div class="aip-it"><input type="checkbox" data-ai="${i}" checked><div style="flex:1">${x.said && x.said !== x.it ? `<s>${motEsc(x.said)}</s><br>` : ''}<span class="it">${motEsc(x.it)}</span><br><span class="muted">${motEsc(x.hu)}${x.why ? ' · ' + motEsc(x.why) : ''}</span></div><button type="button" class="alt" data-ap="${i}">🔊</button></div>`).join('') +
+    `<div class="center"><button type="button" id="aipAdd">🏝️ A kijelöltek a „${AIP_NAME}” szigetbe</button></div><p class="muted" id="aipSt3"></p>`;
+  out.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => aiSay(list[+b.dataset.ap].it));
+  $('aipAdd').onclick = async () => {
+    const pick = [...out.querySelectorAll('[data-ai]:checked')].map(c => list[+c.dataset.ai]);
+    if (!pick.length) { $('aipSt3').textContent = 'Pipáld ki, melyiket szeretnéd megtanulni.'; return; }
+    $('aipAdd').disabled = true; $('aipSt3').textContent = 'Mentés…';
+    let n = 0; try { n = await aipAddToIsland(pick); } catch (e) { $('aipSt3').textContent = '⚠️ ' + (e && e.message || e); $('aipAdd').disabled = false; return; }
+    $('aipSt3').innerHTML = (n ? `✅ ${n} mondat bekerült a „${AIP_NAME}” szigetbe.` : 'Ezek már mind benne vannak a szigetben.') + ` <button type="button" class="alt" id="aipGo" style="margin:4px 0 0">🚀 Megtanulom (Okos tanulás)</button>`;
+    $('aipGo').onclick = aipGoLearn; try { useTrack('aipart', true); } catch {}
+  };
+}
+async function aipAddToIsland(list) {
+  let rec = await idb.get('islands', AIP_SLUG).catch(() => null), txt = (rec && rec.txt) || '';
+  if (signedIn() && online()) { try { txt = await (await download(AIP_SLUG + '/tananyag.txt')).text(); } catch {} }
+  if (!txt.trim()) txt = '# NYELVI SZIGET – AI-beszélgetéseim\n';
+  let have = new Set(); try { have = new Set(parse(txt).pairs.map(p => wrNorm(p.it))); } catch {}
+  const one = t => String(t || '').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim(), add = [];
+  for (const x of list) { const it = one(x.it); if (it && !have.has(wrNorm(it))) { have.add(wrNorm(it)); add.push({ hu: one(x.hu || x.it).replace(/\s-\s/g, ' – '), it }); } }
+  if (!add.length) return 0;
+  const topic = one($('aipScene').value).slice(0, 60).replace(/\s-\s/g, ' – ');
+  txt = txt.replace(/\s*$/, '\n') + `\n# ${studyDay()} – ${topic || 'beszélgetés'}\n` + add.map(x => `${x.hu} - ${x.it}`).join('\n') + '\n';
+  rec = Object.assign({ files: {}, source: 'local' }, rec || {}, { slug: AIP_SLUG, txt, txtUpdated: 'local-' + Date.now(), cachedAt: Date.now() });
+  await idb.put('islands', AIP_SLUG, rec);
+  if (signedIn() && online()) try { await client.storage.from(BUCKET).upload(AIP_SLUG + '/tananyag.txt', new Blob([txt], { type: 'text/plain' }), { upsert: true, contentType: 'text/plain' }); } catch {}
+  try { if (!folderData.names[AIP_SLUG]) { folderData.names[AIP_SLUG] = { name: AIP_NAME, at: Date.now() }; saveFolders(); } } catch {}
+  try { await listLibrary(); } catch {} try { await smFill(); } catch {}
+  return add.length;
+}
+function aipGoLearn() {
+  try { smSet('slug', AIP_SLUG); smSet('day', studyDay()); const sel = $('smIsl'); if (sel) { if (![...sel.options].some(o => o.value === AIP_SLUG)) sel.add(new Option(AIP_NAME, AIP_SLUG)); sel.value = AIP_SLUG; } smIslLabel(); smRender(); } catch {}
+  try { $('smCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch {}
+}
+(() => {
+  if (!$('aipBox')) return;
+  const st = loadJSON(AIP_KEY, {}) || {};
+  if (st.src) $('aipSrc').value = st.src; if (st.min) $('aipMin').value = st.min;
+  const save = () => saveJSON(AIP_KEY, { src: $('aipSrc').value, min: $('aipMin').value });
+  $('aipDet').addEventListener('toggle', () => { if ($('aipDet').open) aipFillScene(false); });
+  $('aipSrc').onchange = () => { save(); aipFillScene(false); };
+  $('aipMin').onchange = save;
+  $('aipScene').oninput = () => { aipEdited = true; };
+  $('aipCopy').onclick = async () => {
+    save(); if (!$('aipScene').value.trim()) aipFillScene(true);
+    const n = aipCards($('aipSrc').value).length, ok = await aiCopy(aipPrompt(), $('aipSt'));
+    if (ok) $('aipSt').textContent = `📋 Az utasítás a vágólapon van${n ? ` (${n} tanult mondatoddal)` : ''}. Illeszd be egy új Claude-beszélgetésbe, kapcsold be a hang módot, és beszélgessetek. A végén mondd: „vége”, és a kapott listát másold vissza ide.`;
+    try { useTrack('aipart', true); } catch {}
+  };
+  $('aipParse').onclick = () => {
+    const l = aipParse($('aipIn').value);
+    if (!l.length) { $('aipSt2').textContent = '⚠️ Nem találtam „JAVÍTÁS:” kezdetű sort. A beszélgetés végén kapott teljes listát másold be.'; $('aipOut').innerHTML = ''; return; }
+    $('aipSt2').textContent = `${l.length} javítás. Pipáld ki, amelyiket meg szeretnéd tanulni (alapból mind ki van jelölve).`; aipRender(l);
+  };
+})();
+
+
+// ============================================================
+// 🌄 TEGNAPI MONDATOK (V92) – másnap minden új mondat egyszer leírva fejből; ami hibás, addig, amíg jó nem lesz
+// ============================================================
+function ydayItems() {
+  const y = studyDay(dayStart() - 12 * 36e5), out = [];
+  for (const slug of allProgSlugs()) { if (/^__|^vocab:/.test(slug)) continue; let cs = {}; try { cs = getProg(slug).cards; } catch {}
+    for (const c of Object.values(cs)) { if (!c || !c.reps || !c.it || !c.hu) continue; if (c.firstDay === y || (!c.firstDay && c.firstAt && studyDay(c.firstAt) === y)) out.push({ slug, n: c.n, hu: c.hu, it: c.it, k: cardKey(c.hu, c.it) }); } }
+  return out.sort((a, b) => a.slug.localeCompare(b.slug) || a.n - b.n);
+}
+function ydayDoneCard(x) { try { const c = getProg(x.slug).cards[x.k]; return !!(c && c.lastReviewed && studyDay(c.lastReviewed) === studyDay()); } catch { return false; } }
+function ydayStart() {
+  let items = ydayItems(); const left = items.filter(x => !ydayDoneCard(x)); if (left.length) items = left;
+  if (!items.length) { try { smSet('yday', studyDay()); smRender(); } catch {} return; }
+  document.querySelector('#tabs [data-tab="scrivi"]').click();
+  wr = { items: bvShuffle(items).map(x => ({ ...x, mode: 'hu', gramGap: false })), pos: 0, srs: true, res: new Map(), srsN: 0, src: 'yday' };
+  $('wrStatus').textContent = ''; $('wrSetup').classList.add('hidden'); $('wrRun').classList.remove('hidden');
+  wrRender(); try { useTrack('scrivi'); useTrack('yday', true); } catch {}
+  try { $('wrRun').scrollIntoView({ block: 'start' }); } catch {}
+}
+
 // V74: első indítási bemutató
 var OB_KEY = 'angolsziget-onboard', OB_SLIDES = ["<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\"/><path d=\"M12 16V7\"/><path d=\"M12 7c-3 0-5 1-6 3 2 0 4 0 6-1\"/><path d=\"M12 7c3 0 5 1 6 3-2 0-4 0-6-1\"/></svg></div><h2>Üdv a Sayback Islandben!</h2><p>Itt <b>kifejezéseket</b> tanulsz <b>nyelvi szigeteken</b> – valós helyzeteken keresztül: boltban, étteremben, telefonon, beszélgetésben.</p><p>A módszer lényege: <b>fejből előhívod és hangosan kimondod</b> a mondatot – nem csak olvasod. Ez rögzít a legjobban.</p>", "<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/></svg></div><h2>A napi menet: 🚀 Okos tanulás</h2><ol><li><b>Ráhangolódás</b> – 2 perc, a tegnapi mondatok.</li><li><b>Bevésés lépésenként</b> – hallás, kezdőbetűk, fejből, írás, értékelés; közben körkérdezés.</li><li><b>Bevéső hanganyag</b> a mai mondatokból.</li><li><b>Hallgatás</b> este és reggel.</li><li><b>Esedékes ismétlések</b> minden szigetből.</li></ol><p class=\"muted\">Csak haladj fentről lefelé – a kiemelt lépés mindig a következő.</p>", "<div class=\"ob-ico\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M3 15h18\"/><path d=\"M8 18h.01M12 18h.01M16 18h.01\"/></svg></div><h2>Hol mit találsz?</h2><ul><li><b>PLAN</b> – terv: a napi tanulás és a lejátszó</li><li><b>REVIEW</b> – ismétlés és statisztika</li><li><b>LISTEN</b> – hanganyag készítése</li><li><b>ISLANDS</b> – a szigeteid</li><li><b>WRITE</b> – írásgyakorlás</li><li><b>⚙️ SETTINGS</b> – beállítások</li></ul><p>Minden fül tetején ott a <b>? Súgó</b>: mi ez, miért jó, hogyan használd.</p>"];
 function obShow(i) {
@@ -7729,7 +8133,7 @@ function obShow(i) {
   $('obCard').innerHTML = OB_SLIDES[i] + '<div class="ob-dots">' + OB_SLIDES.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('') + '</div>' +
     `<div class="ob-nav">${i ? '<button type="button" class="alt" id="obPrev">Vissza</button>' : '<button type="button" class="alt" id="obSkip">Kihagyom</button>'}<button type="button" id="obNext">${last ? 'Kezdjük!' : 'Tovább'}</button></div>`;
   ov.classList.remove('hidden');
-  const done = () => { try { localStorage.setItem(OB_KEY, '1'); } catch {} ov.classList.add('hidden'); };
+  const done = () => { try { localStorage.setItem(OB_KEY, '1'); } catch {} ov.classList.add('hidden'); try { if (!mot.goal) setTimeout(motGoalOpen, 350); } catch {} };
   if ($('obPrev')) $('obPrev').onclick = () => obShow(i - 1);
   if ($('obSkip')) $('obSkip').onclick = done;
   $('obNext').onclick = () => last ? done() : obShow(i + 1);
