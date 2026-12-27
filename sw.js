@@ -1,8 +1,8 @@
 // Nyelvi sziget V9 – service worker (offline működés)
 // V30: szigetsorrend a tervben, Claude-utasítás, saját feladatok.
-const CACHE = 'nyelvisziget-v102-1';
+const CACHE = 'nyelvisziget-v103-1';
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'bg-head.jpg', 'bg-done.jpg'];
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'bg-head.jpg', 'bg-done.jpg', 'bg-full.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
